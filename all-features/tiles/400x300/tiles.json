@@ -1,0 +1,293 @@
+{
+ "model-and-sprite": {
+  "file": "model-and-sprite.webp",
+  "size": [
+   400,
+   300
+  ],
+  "pointer": null,
+  "on_settings": false,
+  "panes": [
+   {
+    "state": "",
+    "box": [
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  ]
+ },
+ "baked-textures": {
+  "file": "baked-textures.webp",
+  "size": [
+   400,
+   300
+  ],
+  "pointer": null,
+  "on_settings": false,
+  "panes": [
+   {
+    "state": "diffuse",
+    "box": [
+     0.0,
+     0,
+     0.2,
+     1
+    ]
+   },
+   {
+    "state": "normal",
+    "box": [
+     0.2,
+     0,
+     0.4,
+     1
+    ]
+   },
+   {
+    "state": "mask",
+    "box": [
+     0.4,
+     0,
+     0.6,
+     1
+    ]
+   },
+   {
+    "state": "emission",
+    "box": [
+     0.6,
+     0,
+     0.8,
+     1
+    ]
+   },
+   {
+    "state": "geometry",
+    "box": [
+     0.8,
+     0,
+     1.0,
+     1
+    ]
+   }
+  ]
+ },
+ "light-you-drag": {
+  "file": "light-you-drag.webp",
+  "size": [
+   400,
+   300
+  ],
+  "pointer": [
+   0.8189,
+   0.4946
+  ],
+  "on_settings": false,
+  "panes": [
+   {
+    "state": "left",
+    "box": [
+     0.0,
+     0,
+     0.5,
+     1
+    ]
+   },
+   {
+    "state": "right",
+    "box": [
+     0.5,
+     0,
+     1.0,
+     1
+    ]
+   }
+  ]
+ },
+ "surface-colors": {
+  "file": "surface-colors.webp",
+  "size": [
+   400,
+   300
+  ],
+  "pointer": [
+   0.6776,
+   0.8553
+  ],
+  "on_settings": true,
+  "panes": [
+   {
+    "state": "rest",
+    "box": [
+     0.0,
+     0,
+     0.5,
+     1
+    ]
+   },
+   {
+    "state": "",
+    "box": [
+     0.5,
+     0,
+     1.0,
+     1
+    ]
+   }
+  ]
+ },
+ "glow-light": {
+  "file": "glow-light.webp",
+  "size": [
+   400,
+   300
+  ],
+  "pointer": [
+   0.6085,
+   0.916
+  ],
+  "on_settings": true,
+  "panes": [
+   {
+    "state": "rest",
+    "box": [
+     0.0,
+     0,
+     0.5,
+     1
+    ]
+   },
+   {
+    "state": "",
+    "box": [
+     0.5,
+     0,
+     1.0,
+     1
+    ]
+   }
+  ]
+ },
+ "marker-on-the-preview": {
+  "file": "marker-on-the-preview.webp",
+  "size": [
+   400,
+   300
+  ],
+  "pointer": [
+   0.75,
+   0.8507
+  ],
+  "on_settings": true,
+  "panes": [
+   {
+    "state": "rest",
+    "box": [
+     0.0,
+     0,
+     0.5,
+     1
+    ]
+   },
+   {
+    "state": "",
+    "box": [
+     0.5,
+     0,
+     1.0,
+     1
+    ]
+   }
+  ]
+ },
+ "marker-bone": {
+  "file": "marker-bone.webp",
+  "size": [
+   400,
+   300
+  ],
+  "pointer": [
+   0.5709,
+   0.916
+  ],
+  "on_settings": true,
+  "panes": [
+   {
+    "state": "rest",
+    "box": [
+     0.0,
+     0,
+     0.5,
+     1
+    ]
+   },
+   {
+    "state": "",
+    "box": [
+     0.5,
+     0,
+     1.0,
+     1
+    ]
+   }
+  ]
+ },
+ "directions-ring": {
+  "file": "directions-ring.webp",
+  "size": [
+   400,
+   300
+  ],
+  "pointer": [
+   0.8714,
+   0.3128
+  ],
+  "on_settings": true,
+  "panes": [
+   {
+    "state": "",
+    "box": [
+     0,
+     0,
+     0.53,
+     1
+    ]
+   }
+  ]
+ },
+ "sun-dials": {
+  "file": "sun-dials.webp",
+  "size": [
+   400,
+   300
+  ],
+  "pointer": [
+   0.6767,
+   0.895
+  ],
+  "on_settings": true,
+  "panes": [
+   {
+    "state": "rest",
+    "box": [
+     0.0,
+     0,
+     0.5,
+     1
+    ]
+   },
+   {
+    "state": "",
+    "box": [
+     0.5,
+     0,
+     1.0,
+     1
+    ]
+   }
+  ]
+ }
+}

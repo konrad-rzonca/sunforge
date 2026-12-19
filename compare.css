@@ -1,0 +1,79 @@
+/* What a page to read that compares things shows beside its text (read.css): a figure whose switch picks its pictures
+   (switches.js), tables, a chart, and the marks of a draft. This sheet reads the tokens of landing.css. */
+.read .compare, .read .wide, .read .chart { max-width: var(--wide); }
+.read figure { margin-block: 2em 0; }
+.read figcaption { margin: 0.9em auto 0; max-width: var(--column); font-size: 0.92em; color: var(--ink-quiet); }
+.compare .choices { display: flex; justify-content: center; margin-bottom: 14px; }
+.compare .switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(12px, 2vw, 26px); }
+.compare .switch button, .compare .switch > span { padding: 12px 0; font-family: var(--label-face); font-size: 15px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; }
+.compare .switch > span { color: var(--ink-quiet); }
+.compare .switch button { position: relative; min-width: 24px; border: 0; background: none; color: var(--link); cursor: pointer; }
+.compare .switch button:hover { color: var(--ink); }
+.compare .switch button[aria-pressed="true"] { color: var(--accent); }
+.compare .switch button[aria-pressed="true"]::before { content: ""; position: absolute; left: 50%; bottom: 2px; width: 6px; height: 6px; margin-left: -3px; background: var(--accent); transform: rotate(45deg); }
+.pair .names:focus { outline: none; }
+.compare :is(button, a):focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+/* The pictures of a switch, one over another, the picked one shown. */
+.compare .shown { display: grid; border-radius: 8px; overflow: hidden; }
+.compare .shown > * { grid-area: 1 / 1; margin: 0; max-width: none; }
+.compare .shown img, .battle img { display: block; width: 100%; height: auto; }
+.battle img { border-radius: 8px; }
+.compare .shown img:not(.on) { visibility: hidden; }
+.compare .reads { text-align: center; font-variant-numeric: tabular-nums; }
+.compare .reads b { margin-right: 0.6em; font-size: 1.5em; }
+
+/* The two knights, side by side, and the names a press shows. The script hides the names (compare.js), so a reader
+   without it has them. */
+.pair .names { display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-weight: 600; color: var(--ink); }
+.pair .names > span { padding-top: 12px; }
+.pair.asks .names { visibility: hidden; }
+.pair .ask { display: flex; justify-content: center; align-items: center; gap: 18px; flex-wrap: wrap; margin-block: 0 14px; text-align: center; }
+.pair .ask button { padding: 10px 18px; border: 1px solid var(--accent); border-radius: 999px; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.pair:not(.asks) .ask button { visibility: hidden; }
+
+.read .maps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: var(--wide); margin: 1.6em auto 0; padding: 0; list-style: none; }
+.read .maps img { display: block; width: 100%; height: auto; }
+.read .maps.three { grid-template-columns: repeat(3, 1fr); }
+.read .maps span { display: block; margin-top: 8px; text-align: center; font-size: 0.86em; color: var(--ink-quiet); }
+
+.read .wide { margin: 1.6em auto 0; overflow-x: auto; }
+.read table { width: 100%; border-collapse: collapse; font-size: 0.94em; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.read caption { padding-bottom: 8px; text-align: left; font-size: 0.94em; color: var(--ink-quiet); }
+.read :is(th, td) { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.read thead th { font-weight: 600; color: var(--ink-quiet); }
+.read tbody th { font-weight: 600; color: var(--ink); }
+.read .figures :is(td, thead th:not(:first-child)) { text-align: right; padding: 11px 0 11px 14px; }
+.read tr.ours th { color: var(--accent); }
+
+/* The chart: the sprites in the site's gold, and a blue and a green that stand apart from it and from each other for
+   a colorblind reader too. */
+.read svg.chart { display: block; width: 100%; margin: 1.6em auto 0; font-family: var(--text-face); font-size: 13px; }
+.read svg.phone-chart { display: none; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .tick { fill: var(--ink-quiet); }
+.chart .name { fill: var(--ink); font-weight: 600; }
+.chart polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart circle { stroke: var(--night); stroke-width: 2; }
+.chart .level { stroke: var(--accent); stroke-width: 2; }
+.chart circle.flipbook { fill: var(--accent); }
+.chart polyline.vat { stroke: #5b9bea; }
+.chart circle.vat { fill: #5b9bea; }
+.chart polyline.bones { stroke: #2fa58a; }
+.chart circle.bones { fill: #2fa58a; }
+
+/* On a draft alone (tools/crowd_page.py): a figure the bench has not taken, and one from a busy machine. */
+.lacks { display: inline-block; padding: 0 8px; border: 1px dashed var(--ink-quiet); border-radius: 4px; font-size: 0.82em; color: var(--ink-quiet); }
+.shown > .lacks, p.lacks.chart { display: grid; place-items: center; min-height: 260px; }
+.busy { border-bottom: 1px dotted var(--ink-quiet); }
+[hidden] { display: none !important; }
+
+@media (max-width: 720px) {
+  .read .maps { grid-template-columns: repeat(3, 1fr); }
+  .read svg.wide-chart { display: none; }
+  .read svg.phone-chart { display: block; }
+  .read .figures table { font-size: 0.8em; }
+  .read #every ~ .figures table { font-size: 0.7em; }
+  .read .figures :is(td, thead th:not(:first-child)) { padding-left: 8px; }
+  .pair.asks .names { display: none; }
+}

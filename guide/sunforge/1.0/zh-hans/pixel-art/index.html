@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何在 Unity 中把 3D 模型转成像素画 | Sun Forge 指南</title>
+<meta name="description" content="烘焙能被场景光照照亮的像素画，并用 Pixel Perfect Camera 绘制。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/zh-hans/pixel-art/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/zh-hans/pixel-art/">
+<meta property="og:title" content="如何在 Unity 中把 3D 模型转成像素画 | Sun Forge 指南">
+<meta property="og:description" content="烘焙能被场景光照照亮的像素画，并用 Pixel Perfect Camera 绘制。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-012e6322-00ae9b2a.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="如何在 Unity 中把 3D 模型转成像素画">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/zh-hans/"}, {"@type": "ListItem", "position": 2, "name": "像素画", "item": "https://sunforgetools.com/guide/sunforge/zh-hans/pixel-art/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "如何在 Unity 中把 3D 模型转成像素画 | Sun Forge 指南", "description": "烘焙能被场景光照照亮的像素画，并用 Pixel Perfect Camera 绘制。", "image": ["https://sunforgetools.com/assets/share/guide-012e6322-00ae9b2a.16x9.jpg", "https://sunforgetools.com/assets/share/guide-012e6322-00ae9b2a.4x3.jpg", "https://sunforgetools.com/assets/share/guide-012e6322-00ae9b2a.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/zh-hans/pixel-art/", "inLanguage": "zh-Hans"}
+</script>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="网站">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">功能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/zh-hans/#features">全部功能</a>
+<a href="/zh-hans/sprite-baker/">精灵烘焙</a>
+<a href="/zh-hans/2d-lighting/">2D 光照</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans">指南</a>
+<button type="button" class="support" popovertarget="support-address">技术支持</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a><div class="languages" role="group" aria-label="语言"><a href="/guide/sunforge/1.0/en/pixel-art/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/pixel-art/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/pixel-art/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/pixel-art/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="语言"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/1.0/en/pixel-art/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/pixel-art/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/pixel-art/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/pixel-art/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="指南的各部分"><a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans" aria-current=true><span translate="no">Sun Forge</span></a><a href="/zh-hans/guide/unity/">Unity 2D</a></nav><label class="search"><span>搜索</span><input type="search" placeholder="搜索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="没有匹配的结果。" hidden></div></div><details open><summary>目录</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目录"><p class="label">入门</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans">概述</a></li><li><a href="/guide/sunforge/1.0/zh-hans/requirements/" hreflang="zh-Hans">系统要求</a></li><li><a href="/guide/sunforge/1.0/zh-hans/troubleshooting/" hreflang="zh-Hans">故障排除</a></li></ul><p class="label">烘焙</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/first-bake/" hreflang="zh-Hans">首次烘焙</a></li><li><a href="/guide/sunforge/1.0/zh-hans/bake-window/" hreflang="zh-Hans">烘焙窗口</a></li><li><a href="/guide/sunforge/1.0/zh-hans/bake-output/" hreflang="zh-Hans">烘焙输出</a></li><li><a href="/guide/sunforge/1.0/zh-hans/rebaking/" hreflang="zh-Hans">重新烘焙</a></li><li><a href="/guide/sunforge/1.0/zh-hans/animations/" hreflang="zh-Hans">动画</a></li><li><a href="/guide/sunforge/1.0/zh-hans/adjust-a-prefab/" hreflang="zh-Hans">调整预制件</a></li><li><a href="/guide/sunforge/1.0/zh-hans/gameplay/" hreflang="zh-Hans">玩法</a></li><li><a href="/guide/sunforge/1.0/zh-hans/model-materials/" hreflang="zh-Hans">模型材质</a></li><li><a href="/guide/sunforge/1.0/zh-hans/baked-textures/" hreflang="zh-Hans">烘焙纹理</a></li><li><a href="/guide/sunforge/1.0/zh-hans/characters-in-props/" hreflang="zh-Hans">道具中的角色</a></li></ul><p class="label">光照</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/set-up-lighting/" hreflang="zh-Hans">设置场景</a></li><li><a href="/guide/sunforge/1.0/zh-hans/lights/" hreflang="zh-Hans">光源</a></li><li><a href="/guide/sunforge/1.0/zh-hans/styles/" hreflang="zh-Hans">风格</a></li><li><a href="/guide/sunforge/1.0/zh-hans/tune-a-style/" hreflang="zh-Hans">调整风格</a></li><li><a href="/guide/sunforge/1.0/zh-hans/time-of-day/" hreflang="zh-Hans">一天中的时间</a></li><li><a href="/guide/sunforge/1.0/zh-hans/shadows/" hreflang="zh-Hans">阴影</a></li><li><a href="/guide/sunforge/1.0/zh-hans/mist/" hreflang="zh-Hans">薄雾</a></li><li><a href="/guide/sunforge/1.0/zh-hans/your-sprites/" hreflang="zh-Hans">手绘的精灵</a></li><li><a href="/guide/sunforge/1.0/zh-hans/baked-sprites/" hreflang="zh-Hans">场景中的烘焙精灵</a></li><li><a href="/guide/sunforge/1.0/zh-hans/performance/" hreflang="zh-Hans">性能</a></li></ul><p class="label">按游戏类型</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/pixel-art/" hreflang="zh-Hans" aria-current=page>像素画</a></li><li><a href="/guide/sunforge/1.0/zh-hans/isometric/" hreflang="zh-Hans">等距</a></li><li><a href="/guide/sunforge/1.0/zh-hans/side-view/" hreflang="zh-Hans">侧视</a></li></ul><p class="label">参考</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/menus/" hreflang="zh-Hans">菜单</a></li><li><a href="/guide/sunforge/1.0/zh-hans/scene-view/" hreflang="zh-Hans">“场景”视图</a></li><li><a href="/guide/sunforge/1.0/zh-hans/components/" hreflang="zh-Hans">组件</a></li><li><a href="/guide/sunforge/1.0/zh-hans/changelog/" hreflang="zh-Hans">变更日志</a></li></ul><p class="label">脚本编程与着色器</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/scripting/" hreflang="zh-Hans">脚本编程</a></li><li><a href="/guide/sunforge/1.0/zh-hans/behaviors/" hreflang="zh-Hans">行为</a></li><li><a href="/guide/sunforge/1.0/zh-hans/platformers-and-physics/" hreflang="zh-Hans">平台跳跃游戏与物理</a></li><li><a href="/guide/sunforge/1.0/zh-hans/extending-a-bake/" hreflang="zh-Hans">扩展烘焙</a></li><li><a href="/guide/sunforge/1.0/zh-hans/baking-from-code/" hreflang="zh-Hans">从代码烘焙</a></li><li><a href="/guide/sunforge/1.0/zh-hans/lighting-from-code/" hreflang="zh-Hans">从代码设置光照</a></li><li><a href="/guide/sunforge/1.0/zh-hans/custom-shaders/" hreflang="zh-Hans">自定义着色器</a></li><li><a href="/guide/sunforge/1.0/zh-hans/geometry-texture-format/" hreflang="zh-Hans">几何信息纹理格式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-pixel-art"><p class="notice" hidden data-other="本指南适用于 1.0 版本。{asked} 版本没有指南。" data-missing="此版本在该地址下没有条目。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="面包屑导航"><ol><li><a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans"><span translate="no">Sun Forge</span></a></li><li aria-current="page">像素画</li></ol></nav><h1 id="pixel-art">如何<wbr>在 Unity 中<wbr>把 3D 模型<wbr>转成像<wbr>素画</h1><p class="lead">烘焙能被场景光照照亮的像素画，并用 Pixel Perfect Camera 绘制。</p></div><nav class="onpage" aria-label="本页内容"><details open><summary>本页内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#bake-a-model-as-pixel-art">把模型烘焙成像素画</a></li><li><a href="#give-the-ground-shadow-hard-pixels">让地面阴影呈现硬边像素</a></li><li><a href="#lower-the-animation-frame-rate">降低动画帧速率</a></li><li><a href="#outline-a-bake-s-sprites">为某次烘焙的所有精灵描边</a></li><li><a href="#outline-every-sprite-of-a-style">为风格中的所有精灵描边</a></li><li><a href="#turn-off-bloom">关闭泛光</a></li><li><a href="#pixel-perfect-camera">Pixel Perfect Camera</a></li></ul></details></nav><article class="doc"><p>要把 3D 模型烘焙成像素画，请按下面第一组步骤操作。自己绘制的像素画无需烘焙：请选择 <strong>游戏对象 &gt; Sun Forge &gt; Set Up for Lighting</strong>（GameObject &gt; Sun Forge &gt; Set Up for Lighting），单击<strong>应用</strong>（Apply），然后从“为风格中的所有精灵描边”继续。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-pixel-art-first-lit-012e6322.scene.webp" srcset="/guide/pictures/guide-pixel-art-first-lit-012e6322.scene.768w.webp 768w, /guide/pictures/guide-pixel-art-first-lit-012e6322.scene.960w.webp 960w, /guide/pictures/guide-pixel-art-first-lit-012e6322.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="bake-a-model-as-pixel-art">把<wbr>模型<wbr>烘焙成像<wbr>素画</h2>
+<ol>
+<li>在烘焙（Bake）选项卡上，单击<strong>类型模板</strong>（Archetype）旁边的<strong>编辑</strong>（Edit）。类型模板（Archetypes）选项卡随即打开，并显示该烘焙的类型模板。</li>
+<li>在摄像机（CAMERA）部分，将<strong>每单位像素数</strong>（Pixels Per Unit）设为美术资源的像素密度，例如 32。<figure class="shot" aria-hidden="true" style="--own:454px;--ratio:0.3612"><div class="canvas" style="aspect-ratio:454/164"><img src="/guide/pictures/guide-step-archetype-camera-36ad5990-652x251x454x164.webp" width="454" height="164" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>在质量（QUALITY）部分（高级（Advanced）视图）中，禁用<strong>超采样</strong>（Supersampling），使每个像素只用一个采样烘焙，适合像素画。</li>
+<li>在输出（OUTPUT）部分（高级视图）中，将<strong>过滤模式</strong>（Filter Mode）设为<strong>点</strong>（Point），使每个精灵像素都绘制成清晰的方块。<figure class="shot" aria-hidden="true" style="--own:454px;--ratio:0.6520"><div class="canvas" style="aspect-ratio:454/296"><img src="/guide/pictures/guide-step-archetype-output-point-64a3961a-652x157x454x296.webp" width="454" height="296" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>单击选项卡顶部的<strong>保存</strong>（Save）。</li>
+<li>打开<strong>烘焙</strong>选项卡，然后单击<strong>烘焙</strong>（Bake）。预制件的精灵即为按所设大小绘制的像素画。<figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1920/1080"><img src="/guide/pictures/guide-pixel-art-pair-lit-0ab40bf6.scene.webp" srcset="/guide/pictures/guide-pixel-art-pair-lit-0ab40bf6.scene.768w.webp 768w, /guide/pictures/guide-pixel-art-pair-lit-0ab40bf6.scene.960w.webp 960w, /guide/pictures/guide-pixel-art-pair-lit-0ab40bf6.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1920px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1920" height="1080" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<p>场景中各个烘焙所用的类型模板，都要把这三项设为相同的值，这样所有精灵的像素大小才会一致。</p>
+<h2 id="give-the-ground-shadow-hard-pixels">让<wbr>地<wbr>面<wbr>阴影<wbr>呈现硬边<wbr>像<wbr>素</h2>
+<ol>
+<li>在类型模板（Archetypes）选项卡的阴影（SHADOW）部分（高级（Advanced）视图）中，将<strong>柔和度</strong>（Softness）设为 0。<figure class="shot" aria-hidden="true" style="--own:454px;--ratio:1.1278"><div class="canvas" style="aspect-ratio:454/512"><img src="/guide/pictures/guide-step-archetype-shadow-8a22b5ec-652x157x454x512.webp" width="454" height="512" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>在<strong>地面投影</strong>（Ground-Projected）下，将<strong>分辨率缩放</strong>（Resolution Scale）设为 1。</li>
+<li>单击<strong>保存</strong>（Save），然后在烘焙（Bake）选项卡上单击<strong>烘焙</strong>（Bake）。禁用<strong>超采样</strong>（Supersampling）时，每个阴影像素都对应一个精灵像素，要么完全是阴影，要么完全透明。<figure class="shot" aria-hidden="true" style="--own:1928px;--ratio:0.5602"><div class="canvas" style="aspect-ratio:1928/1080"><img src="/guide/pictures/guide-pixel-art-shadow-lit-b89cf4f3.scene.webp" srcset="/guide/pictures/guide-pixel-art-shadow-lit-b89cf4f3.scene.768w.webp 768w, /guide/pictures/guide-pixel-art-shadow-lit-b89cf4f3.scene.960w.webp 960w, /guide/pictures/guide-pixel-art-shadow-lit-b89cf4f3.scene.webp 1928w" sizes="(max-width: 860px) min(1928px, 100vw - 2px), (max-width: 1347px) min(1928px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1928px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1928" height="1080" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="lower-the-animation-frame-rate">降<wbr>低动画帧速率</h2>
+<ol>
+<li>在类型模板（Archetypes）选项卡的质量（QUALITY）部分（高级（Advanced）视图）中，设置<strong>动画帧速率</strong>（Animation Frame Rate），例如 12。每个动画都以该速率烘焙，除非其条目设置了自己的<strong>速率</strong>（Rate，烘焙（Bake）选项卡动画（ANIMATION）部分）。</li>
+<li>单击<strong>保存</strong>（Save），然后在烘焙（Bake）选项卡上单击<strong>烘焙</strong>（Bake）。</li>
+</ol>
+<h2 id="outline-a-bake-s-sprites">为<wbr>某次<wbr>烘焙<wbr>的<wbr>所有<wbr>精灵<wbr>描边</h2>
+<ol>
+<li>在烘焙（Bake）选项卡的源与输出（SOURCE &amp; OUTPUT）部分（高级（Advanced）视图）中，单击<strong>预制件材质</strong>（Prefab Material）末端的 <strong>▾</strong>。</li>
+<li>在<strong>光照风格</strong>（Lighting Styles）下，根据场景的风格选择 <strong>Regular（带像素描边）</strong>（Regular with Pixel Outline）或 <strong>Cinematic（带像素描边）</strong>（Cinematic with Pixel Outline）。</li>
+<li>单击<strong>烘焙</strong>（Bake）。预制件的每个精灵周围都会出现一圈描边，宽一个精灵像素。<figure class="shot" aria-hidden="true" style="--own:1928px;--ratio:0.5602"><div class="canvas" style="aspect-ratio:1928/1080"><img src="/guide/pictures/guide-pixel-art-outline-lit-ef96b6b3.scene.webp" srcset="/guide/pictures/guide-pixel-art-outline-lit-ef96b6b3.scene.768w.webp 768w, /guide/pictures/guide-pixel-art-outline-lit-ef96b6b3.scene.960w.webp 960w, /guide/pictures/guide-pixel-art-outline-lit-ef96b6b3.scene.webp 1928w" sizes="(max-width: 860px) min(1928px, 100vw - 2px), (max-width: 1347px) min(1928px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1928px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1928" height="1080" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<p>此后，无论场景使用哪种风格，预制件在任何场景中都使用所选风格的材质绘制。要让预制件重新跟随场景，请在同一菜单中选择<strong>场景风格</strong>（Scene's Style），然后再次烘焙。</p>
+<h2 id="outline-every-sprite-of-a-style">为<wbr>风格<wbr>中<wbr>的<wbr>所有<wbr>精灵<wbr>描边</h2>
+<ol>
+<li>创建自己的风格（参见 <a href="/guide/sunforge/1.0/zh-hans/tune-a-style/#make-a-style-of-your-own" hreflang="zh-Hans">调整风格 › 创建自己的风格</a>）。</li>
+<li>在项目（Project）窗口中选择自己的风格，然后单击其精灵（Sprite）材质旁的<strong>打开</strong>（Open）。</li>
+<li>启用 <strong>Pixel Outline</strong>。使用此材质绘制的每个精灵都会带有这圈描边，无论是烘焙出的还是自己绘制的。要更改描边的颜色，设置 <strong>Pixel Outline Color</strong>。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:1.3728"><div class="canvas" style="aspect-ratio:507/696"><img src="/guide/pictures/guide-pixel-art-style-outline-empty-5013cd20.webp" width="507" height="696" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<ul>
+<li>地面和地面小物件使用风格的其他材质绘制，不带这圈描边。</li>
+<li>使用 Flat 风格时不绘制这圈描边，因为 Flat 自带描边。</li>
+<li>这圈描边绘制在精灵的矩形范围内，因此自己绘制的美术四周需要留出一个透明像素（参见 <a href="/guide/sunforge/1.0/zh-hans/tune-a-style/#look-rows" hreflang="zh-Hans">调整风格 › 外观中的行</a>）。</li>
+<li>要只为一个精灵描边，请参阅 <a href="/guide/sunforge/1.0/zh-hans/styles/#give-one-sprite-its-own-material" hreflang="zh-Hans">风格 › 为单个精灵指定专属材质</a>。</li>
+</ul>
+<h2 id="turn-off-bloom">关闭<wbr>泛光</h2>
+<ol>
+<li>选择场景的 Lighting Setup（参见 <a href="/guide/sunforge/1.0/zh-hans/styles/#pick-a-style" hreflang="zh-Hans">风格 › 选择风格</a>）。</li>
+<li>在<strong>显示</strong>（Show）下，禁用<strong>启用后处理</strong>（Post Processing Enabled）。明亮部分（例如火焰）的光晕不再扩散到自身像素之外。<figure class="shot" aria-hidden="true" style="--own:1928px;--ratio:0.5602"><div class="canvas" style="aspect-ratio:1928/1080"><img src="/guide/pictures/guide-pixel-art-bloom-lit-54c5215d.scene.webp" srcset="/guide/pictures/guide-pixel-art-bloom-lit-54c5215d.scene.768w.webp 768w, /guide/pictures/guide-pixel-art-bloom-lit-54c5215d.scene.960w.webp 960w, /guide/pictures/guide-pixel-art-bloom-lit-54c5215d.scene.webp 1928w" sizes="(max-width: 860px) min(1928px, 100vw - 2px), (max-width: 1347px) min(1928px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1928px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1928" height="1080" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<p>这会关闭风格的全部后处理，包括其调色。要只去掉泛光，请在自己的 Volume 上覆盖泛光，并将该 Volume 的优先级设为 1 或更高（参见 <a href="/guide/sunforge/1.0/zh-hans/tune-a-style/#post-processing" hreflang="zh-Hans">调整风格 › 后处理</a>）。</p>
+<h2 id="pixel-perfect-camera">Pixel Perfect Camera</h2>
+<p>URP 的 Pixel Perfect Camera 把每个精灵像素绘制成由整数个屏幕像素组成的方块。添加步骤如下：</p>
+<ol>
+<li>选择场景的摄像机，然后选择 <strong>添加组件 &gt; 渲染 &gt; 2D &gt; Pixel Perfect Camera</strong>（Add Component &gt; Rendering &gt; 2D &gt; Pixel Perfect Camera）。</li>
+<li>将其 <strong>Assets Pixels Per Unit</strong> 设为精灵的<strong>每单位像素数</strong>（Pixels Per Unit）。这样，每个精灵像素在游戏（Game）视图中都以同一大小绘制。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.2623"><div class="canvas" style="aspect-ratio:507/133"><img src="/guide/pictures/guide-pixel-art-camera-empty-682c0a50.webp" width="507" height="133" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>选择 Lighting Setup，然后单击<strong>检查设置</strong>（Check Setup）。检查结果会报告像素以其他大小绘制的烘焙精灵，并给出重新烘焙这些精灵时应使用的<strong>每单位像素数</strong>。</li>
+</ol>
+<p>每单位像素数与此不同的精灵，或经过缩放的精灵，绘制出的像素大小也不同。该摄像机在 2D Renderer 和 Universal Renderer 下都可使用。使用该摄像机时，光、薄雾和投射阴影会在每个精灵像素内平滑过渡，除非在 2D Renderer 下将其 <strong>Grid Snapping</strong> 设为 <strong>Upscale Render Texture</strong>。</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/1.0/zh-hans/isometric/" hreflang="zh-Hans"><span class="label">按游戏类型</span><b>等距</b><span>用烘焙出的地面瓦片绘制等距 Tilemap，用方块搭建带台阶的地面，并在其上放置预制件和光源。</span></a><a class="door" href="/guide/sunforge/1.0/zh-hans/side-view/" hreflang="zh-Hans"><span class="label">按游戏类型</span><b>侧视</b><span>为从侧面绘制的场景打光，在墙上放一支火把，并烘焙能朝左和朝右的角色。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="页脚">
+<a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans">指南</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/zh-hans/credits/">致谢</a><span class="languages" role="group" aria-label="语言"><a href="/guide/sunforge/1.0/en/pixel-art/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/pixel-art/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/pixel-art/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/pixel-art/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/1.0/zh-hans/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

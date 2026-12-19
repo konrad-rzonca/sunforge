@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity の 2D ライト: ポイント、スポット、ライン、矩形のライト | Sun Forge ガイド</title>
+<meta name="description" content="Light Source を追加し、その光の形を整え、既存の Light 2D のライトもそのまま使います。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/lights/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/lights/">
+<meta property="og:title" content="Unity の 2D ライト: ポイント、スポット、ライン、矩形のライト | Sun Forge ガイド">
+<meta property="og:description" content="Light Source を追加し、その光の形を整え、既存の Light 2D のライトもそのまま使います。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-ccad6fc0-cc224ee7.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unity の 2D ライト: ポイント、スポット、ライン、矩形のライト">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ライティング", "item": "https://sunforgetools.com/guide/sunforge/ja/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "ライト", "item": "https://sunforgetools.com/guide/sunforge/ja/lights/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity の 2D ライト: ポイント、スポット、ライン、矩形のライト | Sun Forge ガイド", "description": "Light Source を追加し、その光の形を整え、既存の Light 2D のライトもそのまま使います。", "image": ["https://sunforgetools.com/assets/share/guide-ccad6fc0-cc224ee7.16x9.jpg", "https://sunforgetools.com/assets/share/guide-ccad6fc0-cc224ee7.4x3.jpg", "https://sunforgetools.com/assets/share/guide-ccad6fc0-cc224ee7.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/lights/", "inLanguage": "ja"}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/sunforge/en/lights/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/guide/sunforge/ja/lights/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/guide/sunforge/ko/lights/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/guide/sunforge/zh-hans/lights/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/sunforge/en/lights/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/lights/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/lights/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/lights/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/lights/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/en/lights/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/lights/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/lights/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/lights/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/ja/rebaking/" hreflang="ja">再ベイク</a></li><li><a href="/guide/sunforge/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/ja/baked-textures/" hreflang="ja">ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/ja/characters-in-props/" hreflang="ja">小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/ja/lights/" hreflang="ja" aria-current=page>ライト</a></li><li><a href="/guide/sunforge/ja/styles/" hreflang="ja">スタイル</a></li><li><a href="/guide/sunforge/ja/tune-a-style/" hreflang="ja">スタイルの調整</a></li><li><a href="/guide/sunforge/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/ja/mist/" hreflang="ja">霧</a></li><li><a href="/guide/sunforge/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/ja/performance/" hreflang="ja">パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/ja/isometric/" hreflang="ja">アイソメトリック</a></li><li><a href="/guide/sunforge/ja/side-view/" hreflang="ja">サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-lights"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">ライティング</a></li><li aria-current="page">ライト</li></ol></nav><h1 id="light-source">Unity の 2D ライト: ポイント、<wbr>スポット、<wbr>ライン、<wbr>矩形の<wbr>ライト</h1><p class="lead">Light Source を追加し、その光の形を整え、既存の Light 2D のライトもそのまま使います。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#add-a-light">ライトの追加</a></li><li><a href="#make-a-pool-larger">照射範囲の拡大</a></li><li><a href="#aim-a-spot">スポットライトの照射方向の調整</a></li><li><a href="#light-a-line-or-a-rectangle">線状または矩形の光</a></li><li><a href="#make-a-flame-flicker">炎のちらつき</a></li><li><a href="#light-a-lamp-you-already-have">既存のランプのライティング</a></li><li><a href="#use-your-light-2d-lights">Light 2D の利用</a></li><li><a href="#dim-every-light-at-once">すべてのライトの一括調光</a></li><li><a href="#see-where-every-light-ends">各ライトの光が届く範囲の確認</a></li><li><a href="#how-many-lights-a-camera-lights">カメラがライティングに使うライトの数</a></li><li><a href="#a-sprite-s-own-glow-light">スプライト自身の発光ライト</a></li></ul></details></nav><article class="doc"><p>Light Source は、<strong>ライティング用にセットアップ</strong> (Set Up for Lighting) でシーンをセットアップすると、URP の 2D レンダラーとユニバーサルレンダラーのどちらでもスプライトを照らします (<a href="/guide/sunforge/ja/set-up-lighting/#first-lit-scene" hreflang="ja">シーンのセットアップ</a>を参照)。光の照射範囲は、ライトの下の地面に広がります。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-lights-first-lit-ccad6fc0.scene.webp" srcset="/guide/pictures/guide-lights-first-lit-ccad6fc0.scene.768w.webp 768w, /guide/pictures/guide-lights-first-lit-ccad6fc0.scene.960w.webp 960w, /guide/pictures/guide-lights-first-lit-ccad6fc0.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="add-a-light">ライトの<wbr>追加</h2>
+<ol>
+<li><strong>ゲームオブジェクト &gt; Sun Forge &gt; Light Source</strong> (GameObject &gt; Sun Forge &gt; Light Source) を選択し、ライトを選びます。<strong>Light</strong> は、ちらつかない円形のライトです。<strong>Fire</strong>、<strong>Lamps</strong>、<strong>Magic</strong>、<strong>Windows and Doors</strong> には、たいまつ、街灯、窓など、見た目があらかじめ設定されたライトがあります。</li>
+<li>作成したライトを、ランプの炎など、光が出る位置に移動します。</li>
+<li>シーンビューで、ライトの真上にある四角をドラッグして、<strong>地面からの高さ</strong> (Height Above Ground) を設定します。ライトが上下に動き、照射範囲は地面の元の位置にとどまります。ライトの周りにある四角にポインターを合わせると、その名前と値が表示されます。<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-lights-handles-lit-b7fb47bf.scene.webp" srcset="/guide/pictures/guide-lights-handles-lit-b7fb47bf.scene.768w.webp 768w, /guide/pictures/guide-lights-handles-lit-b7fb47bf.scene.960w.webp 960w, /guide/pictures/guide-lights-handles-lit-b7fb47bf.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>Lighting Setup を選択し、<strong>スタイル</strong> (Style) の下にある<strong>時刻</strong> (Time Of Day) を、22 など夜の時刻に設定します。これで、ライトの照射範囲が、地面と、光が届く各スプライトに表示されます。昼間は小さなライトの光が太陽の光にかき消され、Flat スタイルでは、<strong>値</strong> (Values) の下にある<strong>太陽光下の Light Source</strong> (Light Sources In Sunlight) を上げるまで、すべてのライトの光がかき消されます。<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-lights-pool-lit-3620453a.scene.webp" srcset="/guide/pictures/guide-lights-pool-lit-3620453a.scene.768w.webp 768w, /guide/pictures/guide-lights-pool-lit-3620453a.scene.960w.webp 960w, /guide/pictures/guide-lights-pool-lit-3620453a.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="make-a-pool-larger">照射範囲の<wbr>拡大</h2>
+<ol>
+<li>ライトを選択し、インスペクターで<strong>内側半径</strong> (Inner Radius) を上げます。その半径の内側では地面が均一に照らされ、シーンビューではこの半径が地面上の円として描画されます。<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.2488"><div class="canvas" style="aspect-ratio:1728/430"><img src="/guide/pictures/guide-lights-inner-lit-faf1c536.scene.webp" srcset="/guide/pictures/guide-lights-inner-lit-faf1c536.scene.768w.webp 768w, /guide/pictures/guide-lights-inner-lit-faf1c536.scene.960w.webp 960w, /guide/pictures/guide-lights-inner-lit-faf1c536.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="430" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>照射範囲を明るくするには、<strong>強さ</strong> (Intensity) を上げます。</li>
+<li>シーンビューの破線のアウトラインは、光が届かなくなる位置を示します。明るいライトの光をより遠くまで届かせるには、アウトライン上の四角をドラッグして<strong>地面での半径</strong> (Ground Radius) を上げます。<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.2488"><div class="canvas" style="aspect-ratio:1728/430"><img src="/guide/pictures/guide-lights-reach-lit-7aed8e6c.scene.webp" srcset="/guide/pictures/guide-lights-reach-lit-7aed8e6c.scene.768w.webp 768w, /guide/pictures/guide-lights-reach-lit-7aed8e6c.scene.960w.webp 960w, /guide/pictures/guide-lights-reach-lit-7aed8e6c.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="430" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="aim-a-spot">スポットライトの<wbr>照射方向の<wbr>調整</h2>
+<ol>
+<li><strong>ゲームオブジェクト &gt; Sun Forge &gt; Light Source &gt; Spot Light</strong> (GameObject &gt; Sun Forge &gt; Light Source &gt; Spot Light) を選択します。</li>
+<li>シーンビューで、照射範囲の弧の中央より外にある<strong>照射方向</strong> (Aim) の四角をドラッグして、円錐の向きを決めます。</li>
+<li>弧の一端にある<strong>外側スポット角度</strong> (Outer Spot Angle) の四角をドラッグして、円錐を広げたり狭めたりします。これで、光が地面に扇形に当たります。<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-lights-spot-lit-000f166c.scene.webp" srcset="/guide/pictures/guide-lights-spot-lit-000f166c.scene.768w.webp 768w, /guide/pictures/guide-lights-spot-lit-000f166c.scene.960w.webp 960w, /guide/pictures/guide-lights-spot-lit-000f166c.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="light-a-line-or-a-rectangle">線状または<wbr>矩形の<wbr>光</h2>
+<ol>
+<li><strong>ゲームオブジェクト &gt; Sun Forge &gt; Light Source &gt; Line Light</strong> (GameObject &gt; Sun Forge &gt; Light Source &gt; Line Light) または <strong>Rectangle Light</strong> を選択します。既存のライトでは、インスペクターで<strong>形状</strong> (Shape) を設定します。</li>
+<li>シーンビューで、形状の端と側面にある四角をドラッグして<strong>形状の長さ</strong> (Shape Length) と、矩形の場合は<strong>幅</strong> (Width) を設定し、<strong>照射方向</strong> (Aim) をドラッグして向きを変えます。これで、管から出る光や窓から差し込む光のように、線全体または矩形全体から光が出ます。<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-lights-shapes-lit-f691584e.scene.webp" srcset="/guide/pictures/guide-lights-shapes-lit-f691584e.scene.768w.webp 768w, /guide/pictures/guide-lights-shapes-lit-f691584e.scene.960w.webp 960w, /guide/pictures/guide-lights-shapes-lit-f691584e.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="make-a-flame-flicker">炎の<wbr>ちらつき</h2>
+<ol>
+<li>ライトを選択し、<strong>種類</strong> (Kind) を<strong>炎</strong> (Flame) に設定します。Light Source メニューの <strong>Fire</strong> の下にあるライトは、最初から炎として設定されています。</li>
+<li>スプライトの発光をライトと一緒にちらつかせるには、そのスプライトをライトの<strong>発光レンダラー</strong> (Glow Renderers) に追加します。発光ライトには、自身のスプライトがすでに登録されています。<figure class="shot" aria-hidden="true" style="--own:520px;--ratio:0.2962"><div class="canvas" style="aspect-ratio:520/154"><img src="/guide/pictures/guide-lights-flicker-lit-96c40478.webp" width="520" height="154" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:2.8846%;top:51.9481%;width:97.1154%;height:16.2338%"></i></div></figure></li>
+<li>再生モードに入ります。照射範囲と発光が、炎のように強くなったり弱くなったりします。編集モードでは、炎はちらつきません。</li>
+</ol>
+<h2 id="light-a-lamp-you-already-have">既存の<wbr>ランプの<wbr>ライティング</h2>
+<ol>
+<li>ランプのプレハブを開きます。1 つのランプだけを光らせるには、代わりにシーンでそのランプを選択します。</li>
+<li><strong>コンポーネントを追加 &gt; Sun Forge &gt; Lighting &gt; Light Source</strong> (Add Component &gt; Sun Forge &gt; Lighting &gt; Light Source) を選択します。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.6844"><div class="canvas" style="aspect-ratio:507/347"><img src="/guide/pictures/guide-lights-lamp-lit-d1e1f7bc.webp" width="507" height="347" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>新しいライトと同じように、<strong>地面からの高さ</strong> (Height Above Ground) と<strong>強さ</strong> (Intensity) を設定します。これで、そのプレハブから作った各ランプが周りの地面を照らします。</li>
+</ol>
+<p>3D のポイントライトやスポットライトは、スタイルが適用されたスプライトを照らしません。こうしたライトに Light Source を付けるには、そのライトを選択し、インスペクターの上部にある<strong>ここに Sun Forge のライトを追加</strong> (Add a Sun Forge Light Here) をクリックしてください。追加した Light Source には独自の設定があり、Unity のライトの設定には連動しません。</p>
+<h2 id="use-your-light-2d-lights">Light 2D の<wbr>利用</h2>
+<p>2D ライトは、Unity Lights マテリアルを通常どおり照らします。スタイルが適用されたスプライトも 2D ライトで照らすには、次のようにしてください。</p>
+<ol>
+<li><strong>ゲームオブジェクト &gt; Sun Forge &gt; Set Up for Lighting</strong> (GameObject &gt; Sun Forge &gt; Set Up for Lighting) を選択し、<strong>適用する</strong> (Apply) をクリックします。すべてのソートレイヤーを対象にしている各 Light 2D に、その Light 2D が制御する Light Source が追加されます。スクリプトやアニメーションで Light 2D を変更すると、Light Source にも反映されます。</li>
+<li>後から追加した Light 2D では、その Light 2D を選択し、インスペクターの上部にある<strong>このライトを Sun Forge で使用</strong> (Use This Light with Sun Forge) をクリックします。<figure class="shot" aria-hidden="true" style="--own:520px;--ratio:0.8942"><div class="canvas" style="aspect-ratio:520/465"><img src="/guide/pictures/guide-lights-light2d-button-lit-dab3a233.webp" width="520" height="465" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>対象から外しているソートレイヤーがある Light 2D については、Lighting Setup を選択し、<strong>セットアップを確認</strong> (Check Setup) をクリックしてから、そのライトに関する指摘の横にある<strong>修正</strong> (Fix) をクリックします。</li>
+<li>街灯のように高い位置にある Light 2D では、その Light Source の<strong>地面からの高さ</strong> (Height Above Ground) を上げます。照射範囲は画面上を下へ移動して、ライトの下の地面に広がります。照射範囲が薄くなった場合は、Light 2D の<strong>外側</strong> (Outer) の半径も大きくします。<figure class="shot" aria-hidden="true" style="--own:520px;--ratio:0.7712"><div class="canvas" style="aspect-ratio:520/401"><img src="/guide/pictures/guide-lights-light2d-driven-lit-74bafe15.webp" width="520" height="401" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:2.1154%;top:33.4165%;width:97.5000%;height:6.9825%"></i></div></figure></li>
+</ol>
+<p>スタイルが適用されたスプライトでは、Light 2D の照射範囲が地面に広がるため、アートに描かれた地面と同じように平たく見えます。</p>
+<h2 id="dim-every-light-at-once">すべての<wbr>ライトの<wbr>一括調光</h2>
+<ol>
+<li>Lighting Setup を選択し、<strong>値</strong> (Values) を開きます。<strong>太陽</strong> (Sun) で、<strong>太陽光下の Light Source</strong> (Light Sources In Sunlight) の下にある <strong>Scene Lights を追加</strong> (Add Scene Lights) をクリックします。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.3846"><div class="canvas" style="aspect-ratio:507/195"><img src="/guide/pictures/guide-lights-values-lit-196a9048.webp" width="507" height="195" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:5.7199%;top:84.6154%;width:93.2939%;height:14.3590%"></i></div></figure></li>
+<li>追加された Scene Lights で<strong>強さ</strong> (Intensity) を設定します。1 未満にするとすべての Light Source が暗くなり、0 にするとすべて消え、1 を超えると明るくなります。<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.2905"><div class="canvas" style="aspect-ratio:1728/502"><img src="/guide/pictures/guide-lights-dim-lit-d1efd1da.scene.webp" srcset="/guide/pictures/guide-lights-dim-lit-d1efd1da.scene.768w.webp 768w, /guide/pictures/guide-lights-dim-lit-d1efd1da.scene.960w.webp 960w, /guide/pictures/guide-lights-dim-lit-d1efd1da.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="502" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>独自の明るさを保つライトでは、その Light Source の<strong>特殊なケース</strong> (Special Cases) にある <strong>Scene Lights で明るさを調整</strong> (Scaled By Scene Lights) をオフにします。</li>
+</ol>
+<h2 id="see-where-every-light-ends">各ライトの<wbr>光が<wbr>届く<wbr>範囲の<wbr>確認</h2>
+<ol>
+<li>シーンビューの右下にある <strong>Sun Forge ギズモ</strong> (Sun Forge Gizmos) パネルを見つけます。表示されていない場合は、シーンビュー上にカーソルを置いて ` キーを押し、開いたメニューでパネルをオンにします。</li>
+<li>パネルの<strong>ライト</strong> (Lights) をオンにして、ランプなど、ライトを含むオブジェクトを選択します。そのオブジェクトの各ライトの光が届かなくなる位置が、破線のアウトラインで表示されます。</li>
+<li><strong>ライト</strong>の行の右端にあるアイコンをクリックして、<strong>ビュー内のすべて</strong> (All in View) に切り替えます。これで、ビュー内のすべてのライトにアウトラインが表示され、何も照らしていないライトについては、その理由を示す行がパネルに表示されます。<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-lights-outlines-lit-ba52d055.scene.webp" srcset="/guide/pictures/guide-lights-outlines-lit-ba52d055.scene.768w.webp 768w, /guide/pictures/guide-lights-outlines-lit-ba52d055.scene.960w.webp 960w, /guide/pictures/guide-lights-outlines-lit-ba52d055.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:85.3125%;top:90.2778%;width:14.6094%;height:4.0278%"></i></div></figure></li>
+</ol>
+<h2 id="how-many-lights-a-camera-lights">カメラが<wbr>ライティングに<wbr>使う<wbr>ライトの<wbr>数</h2>
+<p>ライティングに使うライトは、カメラごとに最大 512 個、WebGL 2 プレイヤーでは最大 128 個です。メインカメラから見えていても使われていないライトは、シーンビューに灰色の電球アイコンで表示されます。そのライトが常に使われるようにするには、ライトの<strong>特殊なケース</strong> (Special Cases) にある<strong>優先</strong> (Is Prioritized) をオンにしてください。</p>
+<h2 id="a-sprite-s-own-glow-light">スプライト自身の<wbr>発光ライト</h2>
+<p>発光ライトは、Sun Forge がスプライトの発光部分のために作成した Light Source です (<a href="/guide/sunforge/ja/your-sprites/#make-a-color-glow" hreflang="ja">自分で描いたスプライト › 発光色の設定</a>を参照)。発光ライトが自身のスプライトをどう照らすかは、Lighting Setup の<strong>値</strong> (Values) の下にある<strong>発光</strong> (Glow) の 2 つの値で決まり、発光ライトの<strong>特殊なケース</strong> (Special Cases) にある<strong>所属オブジェクトへの光のシフト</strong> (Light On Its Object Shift) と<strong>発光部分の光の倍率</strong> (Glow Parts Light Scale) で、そのスプライトに限って変更できます。</p>
+<p>Regular のシーンで Flat のマテリアルを使う場合のように、スプライトのマテリアルがシーンとは別のスタイルのものである場合、発光ライトがそのスプライトをどう照らすかはマテリアルのスタイルで決まり、Lighting Setup の<strong>発光</strong>の 2 つの値を変更しても変わりません。この場合、Realistic は Regular として扱われ、自作のスタイルは、その元になったスタイルとして扱われます。</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/ja/styles/" hreflang="ja"><span class="label">ライティング</span><b>スタイル</b><span>シーンのスタイルを切り替え、部屋をライティングし、1 つのスプライトに専用のマテリアルを与え、各品質レベルで何を描画するかを選びます。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/lights/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/lights/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/lights/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/lights/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

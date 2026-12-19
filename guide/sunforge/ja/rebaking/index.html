@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モデルや設定を変更したあとのプレハブの再ベイク | Sun Forge ガイド</title>
+<meta name="description" content="プレハブを再ベイクし、複数をまとめてベイクし、再ベイクで残るものと上書きされるものを確認します。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/rebaking/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/rebaking/">
+<meta property="og:title" content="モデルや設定を変更したあとのプレハブの再ベイク | Sun Forge ガイド">
+<meta property="og:description" content="プレハブを再ベイクし、複数をまとめてベイクし、再ベイクで残るものと上書きされるものを確認します。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-af846e63-14925056.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="モデルや設定を変更したあとのプレハブの再ベイク">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ベイク", "item": "https://sunforgetools.com/guide/sunforge/ja/first-bake/"}, {"@type": "ListItem", "position": 3, "name": "再ベイク", "item": "https://sunforgetools.com/guide/sunforge/ja/rebaking/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "モデルや設定を変更したあとのプレハブの再ベイク | Sun Forge ガイド", "description": "プレハブを再ベイクし、複数をまとめてベイクし、再ベイクで残るものと上書きされるものを確認します。", "image": ["https://sunforgetools.com/assets/share/guide-af846e63-14925056.16x9.jpg", "https://sunforgetools.com/assets/share/guide-af846e63-14925056.4x3.jpg", "https://sunforgetools.com/assets/share/guide-af846e63-14925056.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/rebaking/", "inLanguage": "ja"}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/sunforge/en/rebaking/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/guide/sunforge/ja/rebaking/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/guide/sunforge/ko/rebaking/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/guide/sunforge/zh-hans/rebaking/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/sunforge/en/rebaking/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/rebaking/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/rebaking/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/rebaking/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/rebaking/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/en/rebaking/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/rebaking/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/rebaking/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/rebaking/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/ja/rebaking/" hreflang="ja" aria-current=page>再ベイク</a></li><li><a href="/guide/sunforge/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/ja/baked-textures/" hreflang="ja">ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/ja/characters-in-props/" hreflang="ja">小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/ja/lights/" hreflang="ja">ライト</a></li><li><a href="/guide/sunforge/ja/styles/" hreflang="ja">スタイル</a></li><li><a href="/guide/sunforge/ja/tune-a-style/" hreflang="ja">スタイルの調整</a></li><li><a href="/guide/sunforge/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/ja/mist/" hreflang="ja">霧</a></li><li><a href="/guide/sunforge/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/ja/performance/" hreflang="ja">パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/ja/isometric/" hreflang="ja">アイソメトリック</a></li><li><a href="/guide/sunforge/ja/side-view/" hreflang="ja">サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-rebaking"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/ja/first-bake/" hreflang="ja">ベイク</a></li><li aria-current="page">再ベイク</li></ol></nav><h1 id="rebaking">モデルや<wbr>設定を<wbr>変更した<wbr>あとの<wbr>プレハブの<wbr>再ベイク</h1><p class="lead">プレハブを再ベイクし、複数をまとめてベイクし、再ベイクで残るものと上書きされるものを確認します。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#bake-a-prefab-again">プレハブの再ベイク</a></li><li><a href="#bake-many-presets-at-once">複数のプリセットの一括ベイク</a></li><li><a href="#change-a-baked-prefab-s-size">ベイクしたプレハブのサイズ変更</a></li><li><a href="#bake-a-copy-under-another-name">別名でのコピーのベイク</a></li><li><a href="#give-a-value-back-to-the-bake">ベイクの値の再適用</a></li><li><a href="#what-keeps-a-reference-working">参照を有効に保つ条件</a></li><li><a href="#what-a-rebake-keeps">再ベイクで残るもの</a></li><li><a href="#what-a-rebake-writes-over">再ベイクで上書きされるもの</a></li><li><a href="#moving-or-deleting-the-output-folder">出力フォルダーの移動と削除</a></li><li><a href="#turning-leaves-the-ground-on-or-off">地面から離れる設定のオンとオフの切り替え</a></li></ul></details></nav><article class="doc"><p>すべてのファイルは、再ベイクしても GUID が変わらないため、プレハブやそのベイクデータを参照するシーンとスクリプトはそのまま動作します。</p><figure class="shot" aria-hidden="true" style="--own:1120px;--ratio:0.6429"><div class="canvas" style="aspect-ratio:1120/720"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-step-save-and-bake-63f418a3.phone.webp" type="image/webp"><img src="/guide/pictures/guide-step-save-and-bake-63f418a3.webp" width="1120" height="720" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></picture><i class="ring" style="left:58.6607%;top:91.9444%;width:20.0893%;height:5.5556%"></i></div></figure>
+<h2 id="bake-a-prefab-again">プレハブの<wbr>再ベイク</h2>
+<ol>
+<li>プレハブ、またはシーン内のそのインスタンスを選択し、インスペクターの上部にある <strong>Open in Bake Window</strong> をクリックします。インスタンスを選択しているときは、<strong>ゲームオブジェクト &gt; Sun Forge &gt; Open in Bake Window</strong> (GameObject &gt; Sun Forge &gt; Open in Bake Window) でも同じことができます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.2643"><div class="canvas" style="aspect-ratio:507/134"><img src="/guide/pictures/guide-rebake-open-empty-f183d748.webp" width="507" height="134" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>必要な設定を変更します。アーキタイプ (Archetypes) タブの設定を変更した場合は、そのタブで<strong>保存</strong> (Save) をクリックします。モデルだけが変わった場合は、設定はそのままにしておきます。ベイクは今の状態のモデルを読み取ります。</li>
+<li>ベイク (Bake) タブで、<strong>ベイク</strong> (Bake) の隣にある<strong>プリセットを保存してベイク</strong> (Save Preset &amp; Bake) をクリックします。ベイクプリセットが保存されてから、ベイクが始まります。プレハブと、すべてのシーンにあるそのインスタンスが、その場で変わります。</li>
+</ol>
+<p><strong>ベイク</strong>は画面上の設定でベイクし、その設定を保存しないため、次にベイクを開いたときは最後に保存した設定で開きます。</p>
+<h2 id="bake-many-presets-at-once">複数の<wbr>プリセットの<wbr>一括ベイク</h2>
+<ol>
+<li><strong>バッチ</strong> (Batch) タブを開きます。保存したベイクプリセットが、それぞれのアーキタイプの下に一覧表示されます。</li>
+<li>ベイク (Bake) タブとアーキタイプ (Archetypes) タブで変更した内容を保存します。バッチタブで <strong>Ctrl+S</strong> (Mac では <strong>Cmd+S</strong>) を押すか、各タブで<strong>保存</strong> (Save) をクリックします。バッチでは、各プリセットとアーキタイプが保存済みの設定でベイクされます。</li>
+<li>ベイクするプリセットを選択します。すべてをベイクするには、リストの一番上にあるボックスを選択します。</li>
+<li><strong>選択項目をベイク</strong> (Bake Selected) をクリックします。ベイク中のプリセットが終わったところで止めるには、<strong>キャンセル</strong> (Cancel) をクリックします。<figure class="shot" aria-hidden="true" style="--own:1120px;--ratio:0.6429"><div class="canvas" style="aspect-ratio:1120/720"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-step-batch-selected-11f7d36e.phone.webp" type="image/webp"><img src="/guide/pictures/guide-step-batch-selected-11f7d36e.webp" width="1120" height="720" alt="" loading="lazy" aria-hidden="true"></picture><i class="ring" style="left:58.6607%;top:91.9444%;width:39.8214%;height:5.5556%"></i></div></figure></li>
+<li>バッチが終わると、ベイクしたプリセットとベイクできなかったプリセットの数がタブに表示され、ベイクできなかった各行にその理由が表示されます。その行の<strong>開く</strong> (Open) をクリックし、行に表示された問題をベイクタブで修正します。そのあと、それらのプリセットだけをベイクするには、<strong>未ベイクの項目を選択</strong> (Select Not Baked)、<strong>選択項目をベイク</strong>の順にクリックします。<figure class="shot" aria-hidden="true" style="--own:1120px;--ratio:0.6429"><div class="canvas" style="aspect-ratio:1120/720"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-step-batch-results-9c94418e.phone.webp" type="image/webp"><img src="/guide/pictures/guide-step-batch-results-9c94418e.webp" width="1120" height="720" alt="" loading="lazy" aria-hidden="true"></picture><i class="ring" style="left:87.2321%;top:17.0833%;width:11.8750%;height:4.1667%"></i></div></figure></li>
+</ol>
+<h2 id="change-a-baked-prefab-s-size">ベイクした<wbr>プレハブの<wbr>サイズ変更</h2>
+<ol>
+<li>プレハブを選択し、インスペクターの上部にある <strong>Open in Bake Window</strong> をクリックします。</li>
+<li>ベイク元と出力 (SOURCE &amp; OUTPUT) セクションの<strong>ワールド上の目標の高さ</strong> (Target World Height) に、モデルが立ったときの高さをワールド単位で入力します。その隣の<strong>自動</strong> (Auto) で、モデル自身のサイズに戻せます。</li>
+<li><strong>プリセットを保存してベイク</strong> (Save Preset &amp; Bake) をクリックします。<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-rebake-half-height-lit-ef21955b.scene.webp" srcset="/guide/pictures/guide-rebake-half-height-lit-ef21955b.scene.768w.webp 768w, /guide/pictures/guide-rebake-half-height-lit-ef21955b.scene.960w.webp 960w, /guide/pictures/guide-rebake-half-height-lit-ef21955b.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="bake-a-copy-under-another-name">別名での<wbr>コピーの<wbr>ベイク</h2>
+<p>1 つのモデルから、独自の設定を持つ 2 つ目のプレハブを作るための手順です。</p>
+<ol>
+<li>プレハブを選択し、インスペクターの上部にある <strong>Open in Bake Window</strong> をクリックします。</li>
+<li><strong>保存</strong> (Save) の隣にある ⋯ をクリックして<strong>別名で保存...</strong> (Save As…) を選ぶか、<strong>Ctrl+Shift+S</strong> (Mac では <strong>Cmd+Shift+S</strong>) を押し、コピーを新しいベイクプリセット (Sun Forge Bake Preset) として保存します。</li>
+<li>コピーが専用のフォルダーにベイクされるように、<strong>出力名</strong> (Output Name) を変更します。<figure class="shot" aria-hidden="true" style="--own:1120px;--ratio:0.6429"><div class="canvas" style="aspect-ratio:1120/720"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-step-copy-output-name-21859cb4.phone.webp" type="image/webp"><img src="/guide/pictures/guide-step-copy-output-name-21859cb4.webp" width="1120" height="720" alt="" loading="lazy" aria-hidden="true"></picture><i class="ring" style="left:59.0179%;top:35.0000%;width:36.6071%;height:4.7222%"></i></div></figure></li>
+<li>ベイク (Bake) タブで、コピーだけで変えたい設定を変更し、<strong>プリセットを保存してベイク</strong> (Save Preset &amp; Bake) をクリックします。アーキタイプ (Archetypes) タブの設定を変更すると、コピー元も変わります。コピーの設定だけを変えるには、先に<strong>アーキタイプ</strong> (Archetype) をクリックし、次にそのアーキタイプのタイルにあるコピーボタンをクリックします。</li>
+</ol>
+<h2 id="give-a-value-back-to-the-bake">ベイクの<wbr>値の<wbr>再適用</h2>
+<p>再ベイクしても、プレハブで変更した値はそれぞれ保たれます。その値についてベイク側の値も変わった場合は、ベイクのあとでコンソールウィンドウに両方の値が表示されます。値を再びベイクに従わせる手順は次のとおりです。</p>
+<ol>
+<li>プロジェクトウィンドウでプレハブを選択するか、プレハブモードで開きます。ベイクが設定する値のうち変更したものには、その行の左側に印が付きます。Baked Prefab の<strong>変更した値</strong> (Your Values) には、そのような値を持つコンポーネントが一覧表示されます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.5444"><div class="canvas" style="aspect-ratio:507/276"><img src="/guide/pictures/guide-rebake-values-empty-2efc42e2.webp" width="507" height="276" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:2.1696%;top:71.7391%;width:97.4359%;height:19.9275%"></i></div></figure></li>
+<li>印の付いた行を右クリックし、<strong>ベイクの値を使用</strong> (Use the bake's value) を選択します。メニューにはその値が表示されます。</li>
+<li>コンポーネントのすべての値をまとめて戻すには、<strong>変更した値</strong>の下にあるそのコンポーネントの行で<strong>ベイクの値を使用</strong> (Use the Bake's Values) をクリックします。</li>
+</ol>
+<p>Unity の <strong>Edit Collider</strong> でサイズを変えたコライダーは、Baked Prefab の<strong>ベイクのサイズを使用</strong> (Use the Bake's Size) でベイクのサイズに戻ります。調整したアンカーは<strong>リセット</strong> (Reset) で戻ります (<a href="/guide/sunforge/ja/adjust-a-prefab/#adjusting-a-prefab" hreflang="ja">プレハブの調整</a>を参照)。</p>
+<h2 id="what-keeps-a-reference-working">参照を<wbr>有効に<wbr>保つ条件</h2>
+<div class="table" tabindex="0" role="group" aria-labelledby="what-keeps-a-reference-working"><table>
+<thead>
+<tr>
+<th>参照先</th>
+<th>参照が有効な条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スプライトまたはクリップ</td>
+<td>そのアニメーションエントリーの出力名と方向数が変わらず、そのスプライトやクリップの方向がオンになっていること</td>
+</tr>
+<tr>
+<td>Animator のステート</td>
+<td>そのアニメーションエントリーの出力名が変わらないこと</td>
+</tr>
+<tr>
+<td>レストポーズのスプライト</td>
+<td><strong>モード</strong> (Mode) が<strong>待機</strong> (Idle) のアニメーションエントリーがなく、レストポーズの方向数が変わらず、スプライトの方向がオンになっていること</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-a-rebake-keeps">再ベイクで<wbr>残る<wbr>もの</h2>
+<ul>
+<li>プレハブのヒットボックス、コライダー、HP バー、VFX ボックス、頭上アンカー、発光ポイント、向きに加えた調整 (<a href="/guide/sunforge/ja/adjust-a-prefab/#adjusting-a-prefab" hreflang="ja">プレハブの調整</a>を参照)。それぞれの調整は、ベイクが計測した位置からの距離として保たれるため、サイズが変わったモデルにも合わせて動きます。</li>
+<li>プレハブに追加した子やコンポーネント、プレハブで変更した値、テクスチャやアトラスで変更したインポート設定、プラットフォームオーバーライド。ただし、「再ベイクで上書きされるもの」に挙げた値は除きます。</li>
+<li><code>Shadow</code>、<code>Glow</code>、<code>Body</code> など、ベイクが追加した子と、その子に付けた名前、プレハブ内で移動した位置。</li>
+<li>出力フォルダー内の変更したファイルと、フォルダーに追加したそれ以外のもの。ベイクのファイルに戻すには、変更したファイルを削除してからベイクしてください。</li>
+<li>Animator の編集。自作のコントローラー、または生成されたコントローラーをもとにしたアニメーターオーバーライドコントローラーを、プレハブの Animator に設定している場合に残ります。</li>
+</ul>
+<h2 id="what-a-rebake-writes-over">再ベイクで<wbr>上書きされる<wbr>もの</h2>
+<ul>
+<li>同じ出力の以前のベイクが書き出したファイルのうち、そのベイクが残したままの状態のもの。再ベイクで作られなくなったファイルは削除されます。</li>
+<li><strong>テクスチャタイプ</strong> (Texture Type)、<strong>sRGB (カラーテクスチャ)</strong> (sRGB (Color Texture))、各スプライトの矩形とピボット、アトラスの<strong>パディング</strong> (Padding)、<strong>回転を許可</strong> (Allow Rotation)、<strong>タイトパッキング</strong> (Tight Packing) など、シェーダーとパッカーが読み取るもの。</li>
+<li>本体、影、発光の間のつながりと、プレハブのスプライト。ただし、プレハブの発光ライトで変更した<strong>発光レンダラー</strong> (Glow Renderers) リストは上書きされません。</li>
+<li>コライダーや <code>Shadow</code> 子オブジェクトなど、ベイクが追加したパーツのうち、プレハブから削除したもの。パーツを含めないようにするには、<strong>物理コンポーネントを追加</strong> (Add Physics Components、アーキタイプ (Archetypes) タブの物理 (PHYSICS)、上級者向け (Advanced) 表示) など、アーキタイプでそのパーツをオフにしてください。</li>
+<li><strong>フィルターモード</strong> (Filter Mode)、<strong>圧縮</strong> (Compression)、<strong>ミップマップの生成</strong> (Generate Mip Maps) と、アトラス用の<strong>アトラスの最大サイズ</strong> (Atlas Max Size)。これらはアーキタイプの出力 (OUTPUT) セクション (上級者向け表示) で設定してください。追加テクスチャの最大サイズの設定は、常にそのシートと同じ値になります。</li>
+<li>ベイクのコントローラー。<strong>アニメーションプレイヤー</strong> (Animation Player、上級者向け表示) を<strong>フリップブックプレイヤー</strong> (Flipbook Player) に切り替えるか、<strong>自動</strong> (Auto) のときに最後のアニメーションエントリーを外すと、変更していない限り、ベイクのコントローラーは削除されます。切り替えを戻すと、コントローラーがもう一度作られます。</li>
+</ul>
+<p><strong>編集 &gt; 元に戻す</strong> (Edit &gt; Undo) では、ベイクを元に戻せません。以前のベイクに戻すには、その出力フォルダーをバージョン管理から復元してください。</p>
+<h2 id="moving-or-deleting-the-output-folder">出力フォルダーの<wbr>移動と<wbr>削除</h2>
+<ul>
+<li>保存したプリセットをベイクしたあとは、そのプリセットのアーキタイプ、またはそのアーキタイプの<strong>出力ルート</strong> (Output Root) を変更すると、次のベイクで出力フォルダーが移動します。そのため、シーンからそのプレハブへの参照は切れません。代わりに別のコピーをベイクするには、先にコピーを保存してください (<a href="/guide/sunforge/ja/rebaking/#bake-a-copy-under-another-name" hreflang="ja">再ベイク › 別名でのコピーのベイク</a>を参照)。</li>
+<li><strong>出力名</strong> (Output Name) が異なる場合、または出力フォルダーを自分で移動した場合は、ベイクが新しいフォルダーを作り、古いフォルダーを残します。保存したプリセットをベイクしたあとであれば、フォルダーを移動するか新しく作るかは、ベイクする前にベイク (Bake) タブに表示されます。</li>
+<li>名前を変更したか移動したプレハブファイルはそのまま残り、次のベイクではベイクの名前で新しいプレハブが書き出されます。そのプレハブに引き続きベイクするには、ベイクする前に名前や場所を元に戻してください。</li>
+<li>出力フォルダーを削除してもう一度ベイクすると、新しいファイルが古いファイルの代わりになります。シーンには、配置した各プレハブが、そこで加えた変更とともに残ります。ただし、最初のベイクのあとでフォルダーの名前を変更したか移動した場合は、こうなりません。</li>
+<li>ベイク中に Unity が終了すると、名前が <code>__SFS_</code> で始まるフォルダーが出力ルートに残ることがあります。そのルートへの次のベイクで削除されます。</li>
+</ul>
+<h2 id="turning-leaves-the-ground-on-or-off">地面から<wbr>離れる<wbr>設定の<wbr>オンと<wbr>オフの<wbr>切り<wbr>替え</h2>
+<p><strong>地面から離れる</strong> (Leaves The Ground、アーキタイプ (Archetypes) タブの物理 (PHYSICS)、上級者向け (Advanced) 表示) をオンまたはオフにすると、本体を描画し再生するコンポーネントが、設定した値とともに、<code>Body</code> 子オブジェクトへ、またはそこから移動します。設定し直す必要があるものはコンソールウィンドウに一覧表示されます。自分で追加したほかの子オブジェクトは元の場所に残ります。本体に付いて動く子オブジェクトは、<code>Body</code> 子オブジェクトの下に移動してください。</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/ja/animations/" hreflang="ja"><span class="label">ベイク</span><b>アニメーション</b><span>モデルのアニメーションを、モデル自身のファイルやほかのファイルからベイクし、ベイクしたプレハブがそれぞれを再生するタイミングを選びます。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/rebaking/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/rebaking/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/rebaking/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/rebaking/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

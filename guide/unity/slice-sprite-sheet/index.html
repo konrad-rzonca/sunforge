@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to slice a sprite sheet in Unity | Sun Forge</title>
+<meta name="description" content="Cut a sprite sheet into sprites in Unity in five steps with pictures. Which slice type to use, what Padding and Offset do, and why Slice is grayed out.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<meta property="og:title" content="How to slice a sprite sheet in Unity | Sun Forge">
+<meta property="og:description" content="Cut a sprite sheet into sprites in Unity in five steps with pictures. Which slice type to use, what Padding and Offset do, and why Slice is grayed out.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The sprite sheet Knight_Attack in Unity&#x27;s Sprite Editor, sixteen frames of a knight&#x27;s sword swing: red lines divide it into equal cells, over the uneven white boxes of Unity&#x27;s first slice">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to slice a sprite sheet in Unity", "description": "Cut a sprite sheet into sprites in Unity in five steps with pictures. Which slice type to use, what Padding and Offset do, and why Slice is grayed out.", "image": ["https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/unity/slice-sprite-sheet/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "Sprites", "item": "https://sunforgetools.com/guide/unity/#sprites"}, {"@type": "ListItem", "position": 3, "name": "Slice a sprite sheet", "item": "https://sunforgetools.com/guide/unity/slice-sprite-sheet/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="Site">
+<a class="brand" href="/#top" aria-label="Sun Forge home">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">Features</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/#features">All features</a>
+<a href="/sprite-baker/">Sprite baker</a>
+<a href="/2d-lighting/">2D lighting</a>
+</div>
+</div>
+<a href="/guide/sunforge/en/">Guide</a>
+<button type="button" class="support" popovertarget="support-address">Support</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a><div class="languages" role="group" aria-label="Language"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="Language"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="Parts of the guide"><a href="/guide/sunforge/en/"><span translate="no">Sun Forge</span></a><a href="/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>Search</span><input type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="Nothing matches." hidden></div></div><details open><summary>Contents</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="Contents"><ul><li><a href="/guide/unity/">Overview</a></li></ul><p class="label">Sprites</p><ul><li><a href="/guide/unity/slice-sprite-sheet/" aria-current=page>Slice a sprite sheet</a></li></ul><p class="label">Lighting</p><ul><li><a href="/guide/unity/2d-lights-not-working/">2D lights not working</a></li><li><a href="/guide/unity/2d-sprite-normal-maps/">Sprite normal maps</a></li><li><a href="/guide/unity/2d-day-night-cycle/">Day and night</a></li><li><a href="/guide/unity/2d-fog-and-mist/">Fog and mist</a></li></ul><p class="label">Shadows</p><ul><li><a href="/guide/unity/2d-shadows-top-down/">Shadows for 2D sprites</a></li></ul><p class="label">2.5D</p><ul><li><a href="/guide/unity/3d-models-to-2d-sprites/">3D models to 2D sprites</a></li><li><a href="/guide/unity/8-directional-sprites/">8-directional sprites</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-slice-sprite-sheet"><div class="reading"><div class="head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/guide/unity/">Unity 2D</a></li><li><a href="/guide/unity/#sprites">Sprites</a></li><li aria-current="page">Slice a sprite sheet</li></ol></nav><h1>How to slice a sprite sheet in Unity</h1><p class="lead">To slice a sprite sheet in Unity, select the image, set <strong>Sprite Mode</strong> to <strong>Multiple</strong> in the Inspector and click <strong>Open Sprite Editor</strong>. Open the <strong>Slice</strong> menu, set <strong>Type</strong> to <strong>Grid By Cell Size</strong>, type in the size of one frame, click <strong>Slice</strong> and then <strong>Apply</strong>. Each frame is now a sprite of its own.</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.798w.webp" srcset="/guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.798w.webp 798w, /guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="The sprite sheet Knight_Attack in Unity's Sprite Editor, sixteen frames of a knight's sword swing: red lines divide it into equal cells, over the uneven white boxes of Unity's first slice" fetchpriority="high" elementtiming="first"></div></div><figcaption>The red lines are the grid Unity is about to cut along.</figcaption></figure></div><nav class="onpage" aria-label="On this page"><details open><summary>On this page</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#slice-a-sprite-sheet-step-by-step">Slice a sprite sheet, step by step</a></li><li><a href="#automatic-grid-by-cell-size-or-grid-by-cell-count">Automatic, Grid By Cell Size or Grid By Cell Count</a></li><li><a href="#padding-and-offset">Padding and Offset: a sheet with gaps or a border</a></li><li><a href="#automatic-slicing">Automatic slicing: sprites of different sizes</a></li><li><a href="#cut-resize-or-delete-one-sprite-by-hand">Slice by hand: add, resize or delete one sprite</a></li><li><a href="#slice-again-without-breaking-animations">Slice again without breaking animations</a></li><li><a href="#slice-many-sprite-sheets-with-a-script">Slice many sprite sheets with a script</a></li><li><a href="#slice-is-grayed-out-or-slicing-goes-wrong">Slice is grayed out, or slicing goes wrong: what to check</a></li><li><a href="#unity-manual">In Unity's manual</a></li></ul></details></nav><article class="doc"><p>Slicing, which people also call cutting or splitting a sheet, does not change the image file. Unity saves a rectangle for each sprite in the image's import settings, so you can move one sprite or slice the whole sheet again at any time.</p>
+<h2 id="slice-a-sprite-sheet-step-by-step">Slice a sprite sheet, step by step</h2>
+<p>The example is a knight's sword swing: 16 frames of 280 by 308 pixels, in 4 columns and 4 rows. To follow the steps with it, <a href="/guide/unity/slice-sprite-sheet/example.zip">download the example's files</a>, unzip the download and drag its files into the Project window.</p>
+<ol>
+<li>
+<p>Select the sprite sheet in the Project window. In the Inspector, set <strong>Texture Type</strong> to <strong>Sprite (2D and UI)</strong> and <strong>Sprite Mode</strong> to <strong>Multiple</strong>, and click <strong>Apply</strong> below the settings. A 2D project has usually set both for you.</p>
+<figure class="captures"><div class="shot" style="--own:520px"><div class="canvas" style="aspect-ratio:1040/1128"><img src="/guide/unity/slice-sprite-sheet/import-settings-aa930ee2.520w.webp" srcset="/guide/unity/slice-sprite-sheet/import-settings-aa930ee2.520w.webp 520w, /guide/unity/slice-sprite-sheet/import-settings-aa930ee2.1040w.webp 1040w" sizes="(max-width: 860px) min(520px, 100vw - 2px), (max-width: 1347px) min(520px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(520px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="520" height="564" alt="Unity's Inspector for the image Knight_Attack: Texture Type is Sprite (2D and UI) and Sprite Mode, ringed, is Multiple. Open Sprite Editor is a wide button a few rows down, and Revert and Apply are at the bottom, under Max Size and Compression" loading="lazy"><i class="ring" style="left:2.6923%;top:24.8227%;width:97.3077%;height:4.6099%"></i></div></div><figcaption>Multiple means that the image holds more than one sprite.</figcaption></figure>
+</li>
+<li>
+<p>Click <strong>Open Sprite Editor</strong>, a few rows below Sprite Mode. If the button reads <strong>Install 2D Sprite Package</strong>, as it does in a project made from a 3D template, click it: Unity installs the Sprite Editor and opens it.</p>
+</li>
+<li>
+<p>Click <strong>Slice</strong> in the Sprite Editor's toolbar. In the menu that opens, set <strong>Type</strong> to <strong>Grid By Cell Size</strong> and <strong>Pixel Size</strong> to the width and height of one frame: 280 and 308 in the example.</p>
+<figure class="captures"><div class="shot" style="--own:640px"><div class="canvas" style="aspect-ratio:1280/1940"><img src="/guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.640w.webp" srcset="/guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.640w.webp 640w, /guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.1280w.webp 1280w" sizes="(max-width: 860px) min(640px, 100vw - 2px), (max-width: 1347px) min(640px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(640px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="640" height="970" alt="The Sprite Editor with the Slice menu open above the sheet: Type is Grid By Cell Size, Pixel Size, ringed, is 280 by 308, and red lines divide the sheet into sixteen equal cells with one knight in each, over the white boxes of the first slice" loading="lazy"><i class="ring" style="left:19.3750%;top:8.8660%;width:47.0312%;height:2.6804%"></i></div></div><figcaption>Each frame should sit whole inside one red cell. The white boxes are a first slice that Unity made by itself, and yours replaces it.</figcaption></figure>
+<p>If you know how many columns and rows there are but not the size of a frame, pick <strong>Grid By Cell Count</strong> instead. If a red line goes through a frame, the sheet has <a href="#padding-and-offset">gaps or a border</a>.</p>
+</li>
+<li>
+<p>Click the <strong>Slice</strong> button at the bottom of the menu, then <strong>Apply</strong> in the toolbar. Nothing is saved until you click Apply.</p>
+<figure class="captures"><div class="shot" style="--own:776px"><div class="canvas" style="aspect-ratio:1552/1843"><img src="/guide/unity/slice-sprite-sheet/sliced-d3fd78e8.776w.webp" srcset="/guide/unity/slice-sprite-sheet/sliced-d3fd78e8.776w.webp 776w, /guide/unity/slice-sprite-sheet/sliced-d3fd78e8.1552w.webp 1552w" sizes="(max-width: 860px) min(776px, 100vw - 2px), (max-width: 1347px) min(776px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(776px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="776" height="922" alt="The Sprite Editor after slicing: a white outline around each of the sixteen frames, and a ring around Apply in the toolbar" loading="lazy"><i class="ring" style="left:71.9072%;top:2.3874%;width:6.7010%;height:3.0385%"></i></div></div><figcaption>After the slice, each frame has a white outline of the same size.</figcaption></figure>
+</li>
+<li>
+<p>In the Project window, click the arrow on the sheet to see its sprites.</p>
+<figure class="captures"><div class="shot" style="--own:160px"><div class="canvas" style="aspect-ratio:320/304"><img src="/guide/unity/slice-sprite-sheet/expand-sheet-45767b71.160w.webp" srcset="/guide/unity/slice-sprite-sheet/expand-sheet-45767b71.160w.webp 160w, /guide/unity/slice-sprite-sheet/expand-sheet-45767b71.320w.webp 320w" sizes="(max-width: 860px) min(160px, 100vw - 2px), (max-width: 1347px) min(160px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(160px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="160" height="152" alt="The Project window with a ring around the round arrow button at the right edge of the Knight_Attack sheet's icon" loading="lazy"><i class="ring" style="left:68.7500%;top:36.1842%;width:22.5000%;height:26.3158%"></i></div></div><figcaption>The arrow opens and closes the sheet.</figcaption></figure>
+<figure class="captures"><div class="shot" style="--own:697px"><div class="canvas" style="aspect-ratio:1394/756"><img src="/guide/unity/slice-sprite-sheet/result-a13704e7.697w.webp" srcset="/guide/unity/slice-sprite-sheet/result-a13704e7.697w.webp 697w, /guide/unity/slice-sprite-sheet/result-a13704e7.1394w.webp 1394w" sizes="(max-width: 860px) min(697px, 100vw - 2px), (max-width: 1347px) min(697px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(697px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="697" height="378" alt="Unity's Project window with the sprite sheet Knight_Attack opened: sixteen sprites named Knight_Attack_0 to Knight_Attack_15, each one a frame of a knight's sword swing" loading="lazy"></div></div><figcaption>One image, sixteen sprites, numbered in the order of the frames.</figcaption></figure>
+</li>
+</ol>
+<p>Drag one of the sprites into the Scene view to place it. To see the frames move, drag the sheet itself there: Unity asks for a file name, makes an animation of all its sprites at 12 frames a second, and adds an object that plays it when you press Play. </p>
+<p>Unity numbers the sprites from 0, left to right and then row by row from the top. An empty cell gets no sprite, and the next frame takes its number. Turn on <strong>Keep Empty Rects</strong> in the Slice menu to number every cell.</p>
+<p>The knight is <a target="_blank" href="https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd">The Forgotten Knight</a> by dark_igorek, under the <a target="_blank" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. You can use the sheets in your own projects, games you sell included, if you credit its author with the line in <code>credits.txt</code>. The sword swing is an Adobe Mixamo animation, and Adobe's terms do not allow training AI on it. The props in the download need no credit.</p>
+<h2 id="automatic-grid-by-cell-size-or-grid-by-cell-count">Automatic, Grid By Cell Size or Grid By Cell Count</h2>
+<p>The menu starts at <strong>Automatic</strong> and can show what you last picked for another image, so check <strong>Type</strong> before you slice.</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="automatic-grid-by-cell-size-or-grid-by-cell-count"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Use it for</th><th role="columnheader" scope="col">What you enter</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>Grid By Cell Size</strong></td><td role="cell" data-label="Use it for">Animation frames and tiles, when you know the size of one in pixels.</td><td role="cell" data-label="What you enter"><strong>Pixel Size</strong>: the width and height of one frame.</td></tr>
+<tr role="row"><td role="cell"><strong>Grid By Cell Count</strong></td><td role="cell" data-label="Use it for">Frames of one size that fill the whole image.</td><td role="cell" data-label="What you enter"><strong>Column &amp; Row</strong>: the columns in C and the rows in R.</td></tr>
+<tr role="row"><td role="cell"><strong>Automatic</strong></td><td role="cell" data-label="Use it for">Sprites of different sizes with transparent pixels between them, such as props and icons.</td><td role="cell" data-label="What you enter">Nothing.</td></tr>
+<tr role="row"><td role="cell"><strong>Isometric Grid</strong></td><td role="cell" data-label="Use it for">Diamond-shaped isometric tiles.</td><td role="cell" data-label="What you enter"><strong>Pixel Size</strong>: the width and height of one diamond.</td></tr>
+</tbody>
+</table></div>
+<p>To cut a sprite in half, use <strong>Grid By Cell Count</strong> with 2 columns and 1 row.</p>
+<h3 id="why-animation-frames-need-a-grid">Why animation frames need a grid</h3>
+<p>Automatic fits each box to the pixels inside it, so a knight with his sword out gets a wider box than one with his sword up. Unity places a sprite by the middle of its box, and the character then jumps from frame to frame. A grid gives every frame the same box.</p>
+<figure class="captures"><div class="row row-2 stays" style="--widest:172px"><div class="shot" style="--own:170px"><div class="canvas" style="aspect-ratio:340/360"><img src="/guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.170w.webp" srcset="/guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.170w.webp 170w, /guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.340w.webp 340w" sizes="(max-width: 860px) min(170px, (100vw - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), (max-width: 1347px) min(170px, 391px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), min(170px, 391px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 14px) / 2 - 2px)" width="170" height="180" alt="Two frames of the attack drawn in one place, the earlier one faint, as Unity first sliced them: the faint knight stands lower and to the left of the other, so the picture shows two helmets and two crosses" loading="lazy"></div></div><div class="shot" style="--own:170px"><div class="canvas" style="aspect-ratio:340/360"><img src="/guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.170w.webp" srcset="/guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.170w.webp 170w, /guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.340w.webp 340w" sizes="(max-width: 860px) min(170px, (100vw - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), (max-width: 1347px) min(170px, 391px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), min(170px, 391px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 14px) / 2 - 2px)" width="170" height="180" alt="The same two frames after a grid slice: one knight, with only the faint raised sword of the earlier frame above his own" loading="lazy"></div></div></div><figcaption>Two frames in a row, the earlier one faint. After an automatic slice the knight jumps. After a grid slice only his sword moves.</figcaption></figure>
+<p>This can happen to you without ever picking Automatic. When a 2D project first imports an image, Unity makes an automatic slice of it by itself. On the example it made 20 sprites of the 16 frames, because four loose petals got boxes of their own.</p>
+<h2 id="padding-and-offset">Padding and Offset: a sheet with gaps or a border</h2>
+<p>If each cut lands a little further into its frame than the one before, the sheet has empty pixels that the grid does not know about.</p>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/2244"><img src="/guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.798w.webp" srcset="/guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.798w.webp 798w, /guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="1122" alt="The Sprite Editor with a sheet that has a border and gaps between its frames, and the Slice menu open with Offset and Padding at 0: the red grid starts at the image's top-left corner, and each line falls further into its frame than the one before. The last line goes through the sword of the bottom-right knight, the line under each row goes through the knights' feet, and a strip at the right and at the bottom is left over" loading="lazy"></div></div><figcaption>With Offset and Padding at 0, the lines drift into the frames.</figcaption></figure>
+<ul>
+<li><strong>Offset</strong> is the border before the first frame: X from the image's left edge and Y from its top edge.</li>
+<li><strong>Padding</strong> is the gap between frames: X between columns and Y between rows. It adds no space around a sprite.</li>
+</ul>
+<p>Knight_Attack_Padded, in the download, starts 24 pixels from the left and the top and has gaps of 16 pixels. If you do not know the numbers of your sheet, change them until each frame sits in its cell. The red lines move as you type.</p>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/2244"><img src="/guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.798w.webp" srcset="/guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.798w.webp 798w, /guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="1122" alt="The same sheet with Offset at 24 and 24 and Padding, ringed, at 16 and 16 in the Slice menu: each red box now holds one whole knight" loading="lazy"><i class="ring" style="left:15.5388%;top:11.2299%;width:37.7193%;height:2.3173%"></i></div></div><figcaption>With Offset at 24 and Padding at 16, each red box holds one whole frame.</figcaption></figure>
+<p><strong>Grid By Cell Count</strong> needs the same two numbers. It takes them off the image's size before it divides by the columns and rows.</p>
+<h2 id="automatic-slicing">Automatic slicing: sprites of different sizes</h2>
+<p>For props, icons or the parts of a character, set <strong>Type</strong> to <strong>Automatic</strong> and slice. Unity draws a box around each group of pixels that touch. In a 2D project the sheet may already be right when you import it.</p>
+<figure class="captures"><div class="shot" style="--own:440.5px"><div class="canvas" style="aspect-ratio:881/416"><img src="/guide/unity/slice-sprite-sheet/automatic-props-b5a39660.440w.webp" srcset="/guide/unity/slice-sprite-sheet/automatic-props-b5a39660.440w.webp 440w, /guide/unity/slice-sprite-sheet/automatic-props-b5a39660.880w.webp 880w" sizes="(max-width: 860px) min(440.5px, 100vw - 2px), (max-width: 1347px) min(440.5px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(440.5px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="440" height="208" alt="The Sprite Editor with a sheet of props of different sizes after an Automatic slice: a white outline fits tightly around each prop, and around each goblet and each loose coin on its own" loading="lazy"></div></div><figcaption>Automatic fits a box to each prop, whatever its size.</figcaption></figure>
+<p>When the automatic slice comes out wrong:</p>
+<ul>
+<li><strong>One sprite covers the whole image.</strong> The sheet has a background color, and Automatic needs transparent pixels between the sprites. Remove the background in an image editor, or use a grid.</li>
+<li><strong>There are extra small sprites.</strong> A part that touches nothing else, such as a spark or a falling leaf, gets its own box. Delete it, and stretch the box of the sprite it belongs to.</li>
+<li><strong>A box is far too large, or holds several tiny sprites.</strong> A piece less than 4 pixels wide or tall gets no box. Unity stretches the nearest box to reach it, however far away it is. Erase the stray pixels, or draw the boxes by hand.</li>
+<li><strong>The menu says "Texture is in compressed format".</strong> A box can come out a pixel short where compression lost a faint edge. Set <strong>Compression</strong> to <strong>None</strong> in the Inspector, click <strong>Apply</strong> and slice. The sprites stay when you set it back.</li>
+</ul>
+<h2 id="cut-resize-or-delete-one-sprite-by-hand">Slice by hand: add, resize or delete one sprite</h2>
+<p>In the Sprite Editor you can draw and change the boxes yourself. Click <strong>Apply</strong> when you are done.</p>
+<ul>
+<li><strong>Add a sprite:</strong> drag across an empty part of the image.</li>
+<li><strong>Move or resize it:</strong> drag the sprite or its blue handles, or type exact numbers into <strong>Position</strong> in the <strong>Sprite</strong> panel. X and Y are the box's bottom-left corner, counted from the bottom left of the image.</li>
+<li><strong>Fit the box to the pixels:</strong> select the sprite and click <strong>Trim</strong> in the toolbar, or press Shift+T.</li>
+<li><strong>Rename it:</strong> type in <strong>Name</strong> in the Sprite panel.</li>
+<li><strong>Delete it:</strong> select it and press Delete (Cmd+Delete on a Mac).</li>
+</ul>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/1886"><img src="/guide/unity/slice-sprite-sheet/one-sprite-763e2e55.798w.webp" srcset="/guide/unity/slice-sprite-sheet/one-sprite-763e2e55.798w.webp 798w, /guide/unity/slice-sprite-sheet/one-sprite-763e2e55.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="943" alt="The Sprite Editor with the second frame selected: a blue outline with round handles around it, and the Sprite panel at the bottom right with the name Knight_Attack_1 and its Position, ringed, at X 280, Y 924, W 280 and H 308" loading="lazy"><i class="ring" style="left:54.5113%;top:81.0180%;width:41.1028%;height:5.0901%"></i></div></div><figcaption>The selected sprite has blue handles, and the Sprite panel shows its name and position.</figcaption></figure>
+<h2 id="slice-again-without-breaking-animations">Slice again without breaking animations</h2>
+<p>When you slice a sheet that already has sprites, <strong>Method</strong> in the Slice menu decides what happens to them, and to the animations and objects that use them.</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="slice-again-without-breaking-animations"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Method</th><th role="columnheader" scope="col">What it does</th><th role="columnheader" scope="col">Use it when</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>Delete Existing</strong></td><td role="cell" data-label="What it does">Makes new sprites, numbered from 0. Whatever used Knight_Attack_3 now uses the new Knight_Attack_3. Whatever used a sprite you renamed loses it.</td><td role="cell" data-label="Use it when">You replace Unity's first slice, or have renamed nothing.</td></tr>
+<tr role="row"><td role="cell"><strong>Smart</strong></td><td role="cell" data-label="What it does">Where at least half of a new box lies on a sprite, moves that sprite to the new box. It keeps its name, so whatever uses it still works. Other boxes become new sprites.</td><td role="cell" data-label="Use it when">The frames moved or changed size, or you renamed sprites.</td></tr>
+<tr role="row"><td role="cell"><strong>Safe</strong></td><td role="cell" data-label="What it does">Leaves every sprite as it is, and adds a new one only where a box overlaps none.</td><td role="cell" data-label="Use it when">Frames were added, and the old ones did not move.</td></tr>
+</tbody>
+</table></div>
+<p>Set Method last: Unity puts it back to <strong>Delete Existing</strong> each time you change <strong>Type</strong>. If Unity warns of a <strong>Potential loss of Sprite data</strong>, you have renamed sprites that this slice would remove. Click <strong>No</strong> and use <strong>Smart</strong>.</p>
+<p>When a sheet grows, add the new frames in empty cells or at the right. Unity counts a sprite's position from the bottom of the image, so after a row is added at the bottom, every saved box is on a frame further down. If that has happened, slice with <strong>Delete Existing</strong>, which numbers the frames from the top again.</p>
+<p>If the image file changes often, turn on <strong>Slice on Import</strong> at the top of the menu, set <strong>Method</strong> to <strong>Smart</strong> or <strong>Safe</strong>, and click <strong>Slice</strong> and <strong>Apply</strong>. Unity then slices the sheet again each time the file changes. Keep <strong>Max Size</strong> in the Inspector at least as large as the sheet, because Slice on Import works on the scaled-down image and removes the sprites that no longer fit it.</p>
+<h2 id="slice-many-sprite-sheets-with-a-script">Slice many sprite sheets with a script</h2>
+<p>Save this script in a folder named <code>Editor</code>. It adds <strong>Assets &gt; Slice Into 4 x 4 Grid</strong>, which slices every selected image into 4 columns and 4 rows and replaces the sprites it had. Change <code>Columns</code> and <code>Rows</code> to fit your sheets.</p>
+<pre tabindex="0" translate="no"><code>using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+
+static class SliceSelectedSheets
+{
+    const int Columns = 4, Rows = 4;
+
+    [MenuItem("Assets/Slice Into 4 x 4 Grid")]
+    static void Slice()
+    {
+        foreach (Texture2D sheet in Selection.GetFiltered&lt;Texture2D&gt;(SelectionMode.Assets))
+        {
+            string path = AssetDatabase.GetAssetPath(sheet);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            int cellWidth = width / Columns, cellHeight = height / Rows;
+
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            ISpriteEditorDataProvider data = factory.GetSpriteEditorDataProviderFromObject(importer);
+            data.InitSpriteEditorDataProvider();
+
+            var sprites = new List&lt;SpriteRect&gt;();
+            var names = new List&lt;SpriteNameFileIdPair&gt;();
+            for (int row = 0; row &lt; Rows; row++)
+            {
+                for (int column = 0; column &lt; Columns; column++)
+                {
+                    var sprite = new SpriteRect
+                    {
+                        name = Path.GetFileNameWithoutExtension(path) + "_" + sprites.Count,
+                        spriteID = GUID.Generate(),
+                        // A sprite's rectangle counts Y from the bottom of the image.
+                        rect = new Rect(column * cellWidth, height - (row + 1) * cellHeight, cellWidth, cellHeight),
+                    };
+                    sprites.Add(sprite);
+                    names.Add(new SpriteNameFileIdPair(sprite.name, sprite.spriteID));
+                }
+            }
+
+            data.SetSpriteRects(sprites.ToArray());
+            data.GetDataProvider&lt;ISpriteNameFileIdDataProvider&gt;().SetNameFileIdPairs(names);
+            data.Apply();
+            importer.SaveAndReimport();
+        }
+    }
+}</code></pre>
+<p>To set a pivot too, give each <code>SpriteRect</code> an <code>alignment</code>, such as <code>SpriteAlignment.BottomCenter</code>. <code>TextureImporter.spritesheet</code>, which older answers use, is obsolete.</p>
+<h2 id="slice-is-grayed-out-or-slicing-goes-wrong">Slice is grayed out, or slicing goes wrong: what to check</h2>
+<h3 id="slice-is-grayed-out-in-the-sprite-editor">Slice is grayed out in the Sprite Editor</h3>
+<figure class="captures"><div class="shot" style="--own:364px"><div class="canvas" style="aspect-ratio:728/440"><img src="/guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.364w.webp" srcset="/guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.364w.webp 364w, /guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.728w.webp 728w" sizes="(max-width: 860px) min(364px, 100vw - 2px), (max-width: 1347px) min(364px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(364px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="364" height="220" alt="The left end of the Sprite Editor's toolbar, with Slice and Trim grayed out, above the top of the sprite sheet" loading="lazy"></div></div><figcaption>Slice and Trim are both gray while Sprite Mode is Single.</figcaption></figure>
+<ol>
+<li><strong>Sprite Mode is Single,</strong> the usual cause. Set <strong>Sprite Mode</strong> to <strong>Multiple</strong> in the Inspector and click <strong>Apply</strong> there.</li>
+<li><strong>The game is running.</strong> The Sprite Editor says "Editing is disabled during play mode". Stop it.</li>
+<li><strong>Create/Delete is locked.</strong> Click the padlock in the Sprite Editor's toolbar and turn off <strong>Create/Delete</strong>. In some Unity versions the lock stays on in every project until you do.</li>
+<li><strong>The file is an Aseprite or Photoshop file,</strong> whose importer makes the sprites itself. For Aseprite, set <strong>Import Mode</strong> in the Inspector to <strong>Sprite Sheet</strong>. For Photoshop, set it to <strong>Merged</strong>. Then click <strong>Apply</strong>.</li>
+<li><strong>The image is read-only.</strong> The Sprite Editor says "Editing is disabled because the asset is not editable." If it is inside a package, copy it into <code>Assets</code> and slice the copy. If your version control locks files, check it out first.</li>
+</ol>
+<h3 id="trim-is-grayed-out">Trim is grayed out</h3>
+<p>Click a sprite first, because <strong>Trim</strong> works on the selected one. It is also gray while <strong>Sprite Mode</strong> is <strong>Single</strong>, or while <strong>Position</strong> is locked under the padlock.</p>
+<h3 id="the-sprite-editor-does-not-open">The Sprite Editor does not open, or shows no Slice</h3>
+<ul>
+<li><strong>The button reads Install 2D Sprite Package.</strong> Click it. The Sprite Editor is in that package.</li>
+<li><strong>The Inspector has no Open Sprite Editor button,</strong> or the Sprite Editor says "No suitable Sprite Editor module is compatible with the properties of the selected object." Set <strong>Texture Type</strong> to <strong>Sprite (2D and UI)</strong> and click <strong>Apply</strong>.</li>
+<li><strong>The Open Sprite Editor button is gray.</strong> Select one image, not several.</li>
+</ul>
+<p><strong>Window &gt; 2D &gt; Sprite Editor</strong> opens the same window.</p>
+<h3 id="the-sprites-do-not-show-in-the-project-window">The sprites do not show in the Project window</h3>
+<p>Click <strong>Apply</strong> in the Sprite Editor's toolbar, then the arrow on the sheet. A sheet with no arrow has no sprites yet.</p>
+<h3 id="a-sprite-is-cut-off-or-shows-part-of-another-frame">A sprite is cut off, or shows a sliver of another frame</h3>
+<p>The grid does not match the sheet. Divide the image's width by its number of columns. If the result is not your <strong>Pixel Size</strong>, set <a href="#padding-and-offset">Padding and Offset</a>.</p>
+<h3 id="too-many-sprites-or-the-animation-jitters">There are too many sprites, or the character jitters in its animation</h3>
+<p>The sprites come from an <a href="#why-animation-frames-need-a-grid">automatic slice</a>, perhaps the one Unity made by itself. Slice again with a grid, then play each animation that uses the sheet, because a number may now belong to another frame.</p>
+<h3 id="the-sprites-look-blurry">The sprites look blurry</h3>
+<p>Unity scales down an image that is larger than <strong>Max Size</strong> in the Inspector. Set Max Size to at least the sheet's longer side, up to 16384, and click <strong>Apply</strong>. The boxes stay right.</p>
+<h2 id="unity-manual">In Unity's manual</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/use-editor">Cut out sprites from a texture</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sprite-editor-window-reference/reference">Sprite Editor tab reference for the Sprite Editor window</a>, with every setting of the Slice menu</li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/import-images-sprites">Import a sprite or spritesheet texture</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/textures/textures-reference/texture-type-sprite">Sprite (2D and UI) texture Import Settings window reference</a></li>
+<li><a target="_blank" href="https://docs.unity3d.com/Packages/com.unity.2d.sprite@1.0/manual/DataProvider.html">Sprite Editor Data Provider API</a>, for scripts</li>
+</ul></article><div class="doors read-next"><a class="door" href="/guide/unity/2d-lights-not-working/"><span class="label">Lighting</span><b>2D lights not working</b><span>A Light 2D that is grayed out, lights no sprite, ignores a normal map or is missing from a build.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/#top" aria-label="Sun Forge home"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="Footer">
+<a href="/guide/sunforge/en/">Guide</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/credits/">Credits</a><span class="languages" role="group" aria-label="Language"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/en/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

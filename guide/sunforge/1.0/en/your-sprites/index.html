@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a 2D sprite glow or look like metal in Unity | Sun Forge Guide</title>
+<meta name="description" content="In the Inspector, click the flame, the coins or the blade of a sprite you drew to make it glow or turn it to metal.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/en/your-sprites/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/en/your-sprites/">
+<meta property="og:title" content="Make a 2D sprite glow or look like metal in Unity | Sun Forge Guide">
+<meta property="og:description" content="In the Inspector, click the flame, the coins or the blade of a sprite you drew to make it glow or turn it to metal.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-da8bc4ad-24b0be28.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Make a 2D sprite glow or look like metal in Unity">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/en/"}, {"@type": "ListItem", "position": 2, "name": "Lighting", "item": "https://sunforgetools.com/guide/sunforge/en/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "Sprites you drew", "item": "https://sunforgetools.com/guide/sunforge/en/your-sprites/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Make a 2D sprite glow or look like metal in Unity | Sun Forge Guide", "description": "In the Inspector, click the flame, the coins or the blade of a sprite you drew to make it glow or turn it to metal.", "image": ["https://sunforgetools.com/assets/share/guide-da8bc4ad-24b0be28.16x9.jpg", "https://sunforgetools.com/assets/share/guide-da8bc4ad-24b0be28.4x3.jpg", "https://sunforgetools.com/assets/share/guide-da8bc4ad-24b0be28.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/en/your-sprites/"}
+</script>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="Site">
+<a class="brand" href="/#top" aria-label="Sun Forge home">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">Features</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/#features">All features</a>
+<a href="/sprite-baker/">Sprite baker</a>
+<a href="/2d-lighting/">2D lighting</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/en/">Guide</a>
+<button type="button" class="support" popovertarget="support-address">Support</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a><div class="languages" role="group" aria-label="Language"><a href="/guide/sunforge/1.0/en/your-sprites/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/guide/sunforge/1.0/ja/your-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/your-sprites/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/your-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="Language"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/1.0/en/your-sprites/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/guide/sunforge/1.0/ja/your-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/your-sprites/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/your-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="Parts of the guide"><a href="/guide/sunforge/1.0/en/" aria-current=true><span translate="no">Sun Forge</span></a><a href="/guide/unity/">Unity 2D</a></nav><label class="search"><span>Search</span><input type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="Nothing matches." hidden></div></div><details open><summary>Contents</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="Contents"><p class="label">Start</p><ul><li><a href="/guide/sunforge/1.0/en/">Overview</a></li><li><a href="/guide/sunforge/1.0/en/requirements/">Requirements</a></li><li><a href="/guide/sunforge/1.0/en/troubleshooting/">Troubleshooting</a></li></ul><p class="label">Baking</p><ul><li><a href="/guide/sunforge/1.0/en/first-bake/">First bake</a></li><li><a href="/guide/sunforge/1.0/en/bake-window/">Bake Window</a></li><li><a href="/guide/sunforge/1.0/en/bake-output/">What a bake writes</a></li><li><a href="/guide/sunforge/1.0/en/rebaking/">Rebaking</a></li><li><a href="/guide/sunforge/1.0/en/animations/">Animations</a></li><li><a href="/guide/sunforge/1.0/en/adjust-a-prefab/">Adjust a prefab</a></li><li><a href="/guide/sunforge/1.0/en/gameplay/">Gameplay</a></li><li><a href="/guide/sunforge/1.0/en/model-materials/">Model materials</a></li><li><a href="/guide/sunforge/1.0/en/baked-textures/">Baked textures</a></li><li><a href="/guide/sunforge/1.0/en/characters-in-props/">Characters in props</a></li></ul><p class="label">Lighting</p><ul><li><a href="/guide/sunforge/1.0/en/set-up-lighting/">Set up a scene</a></li><li><a href="/guide/sunforge/1.0/en/lights/">Lights</a></li><li><a href="/guide/sunforge/1.0/en/styles/">Styles</a></li><li><a href="/guide/sunforge/1.0/en/tune-a-style/">Tune a style</a></li><li><a href="/guide/sunforge/1.0/en/time-of-day/">Time of day</a></li><li><a href="/guide/sunforge/1.0/en/shadows/">Shadows</a></li><li><a href="/guide/sunforge/1.0/en/mist/">Mist</a></li><li><a href="/guide/sunforge/1.0/en/your-sprites/" aria-current=page>Sprites you drew</a></li><li><a href="/guide/sunforge/1.0/en/baked-sprites/">Baked sprites in a scene</a></li><li><a href="/guide/sunforge/1.0/en/performance/">Performance</a></li></ul><p class="label">By game type</p><ul><li><a href="/guide/sunforge/1.0/en/pixel-art/">Pixel art</a></li><li><a href="/guide/sunforge/1.0/en/isometric/">Isometric</a></li><li><a href="/guide/sunforge/1.0/en/side-view/">Side view</a></li></ul><p class="label">Reference</p><ul><li><a href="/guide/sunforge/1.0/en/menus/">Menus</a></li><li><a href="/guide/sunforge/1.0/en/scene-view/">Scene view</a></li><li><a href="/guide/sunforge/1.0/en/components/">Components</a></li><li><a href="/guide/sunforge/1.0/en/changelog/">Changelog</a></li></ul><p class="label">Scripting and shaders</p><ul><li><a href="/guide/sunforge/1.0/en/scripting/">Scripting</a></li><li><a href="/guide/sunforge/1.0/en/behaviors/">Behaviors</a></li><li><a href="/guide/sunforge/1.0/en/platformers-and-physics/">Platformers and physics</a></li><li><a href="/guide/sunforge/1.0/en/extending-a-bake/">Extending a bake</a></li><li><a href="/guide/sunforge/1.0/en/baking-from-code/">Baking from code</a></li><li><a href="/guide/sunforge/1.0/en/lighting-from-code/">Lighting from code</a></li><li><a href="/guide/sunforge/1.0/en/custom-shaders/">Custom shaders</a></li><li><a href="/guide/sunforge/1.0/en/geometry-texture-format/">Geometry texture format</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-your-sprites"><p class="notice" hidden data-other="This guide is for version 1.0. Version {asked} has no guide." data-missing="This version has no entry at this address."></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/guide/sunforge/1.0/en/"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/1.0/en/set-up-lighting/">Lighting</a></li><li aria-current="page">Sprites you drew</li></ol></nav><h1 id="sprite-textures">Make a 2D sprite glow or look like metal in Unity</h1><p class="lead">In the Inspector, click the flame, the coins or the blade of a sprite you drew to make it glow or turn it to metal.</p></div><nav class="onpage" aria-label="On this page"><details open><summary>On this page</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#make-a-color-glow">Make A Color Glow</a></li><li><a href="#set-a-sprite-s-metal-and-gloss">Set A Sprite&#x27;s Metal And Gloss</a></li><li><a href="#round-a-sprite-s-edges">Round A Sprite&#x27;s Edges</a></li><li><a href="#see-the-textures-in-the-scene-view">See The Textures In The Scene View</a></li><li><a href="#bring-your-own">Bring Your Own</a></li><li><a href="#what-each-texture-holds">What Each Texture Holds</a></li><li><a href="#painting-a-geometry-texture">Painting A Geometry Texture</a></li><li><a href="#stand-a-sprite-on-its-feet">Stand A Sprite On Its Feet</a></li></ul></details></nav><article class="doc"><p>Sun Forge writes the textures that make a sprite you drew glow, look like metal and catch light at its edges. It also takes a normal map and other textures you made (<a href="/guide/sunforge/1.0/en/your-sprites/#bring-your-own">Sprites you drew › Bring Your Own</a>).</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-sprites-first-drawn-da8bc4ad.scene.webp" srcset="/guide/pictures/guide-sprites-first-drawn-da8bc4ad.scene.768w.webp 768w, /guide/pictures/guide-sprites-first-drawn-da8bc4ad.scene.960w.webp 960w, /guide/pictures/guide-sprites-first-drawn-da8bc4ad.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="make-a-color-glow">Make A Color Glow</h2>
+<ol>
+<li>Select a sprite that <strong>Set Up for Lighting</strong> has set up, and open <strong>Glow, Surfaces and Edges</strong> on its Lighting Style Renderer. The section shows your sprite with no light on it.</li>
+<li>Click <strong>Add Glow Color</strong>, then click the color that glows on that picture, such as the orange of a flame.</li>
+<li>Check the <strong>Glows</strong> picture, which shows the parts that color matches and grays out the rest. If a part that should glow stays gray, raise the color's <strong>Tolerance</strong> until the picture shows it, or add a glow color for it.<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.6252"><div class="canvas" style="aspect-ratio:507/317"><img src="/guide/pictures/guide-sprites-glow-row-drawn-e9c6b01e.webp" width="507" height="317" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>Click <strong>Write Textures</strong>. The color now glows, by day and at night.<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-sprites-glow-drawn-167dce4a.scene.webp" srcset="/guide/pictures/guide-sprites-glow-drawn-167dce4a.scene.768w.webp 768w, /guide/pictures/guide-sprites-glow-drawn-167dce4a.scene.960w.webp 960w, /guide/pictures/guide-sprites-glow-drawn-167dce4a.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>For a glow that also lights the ground and the sprites around it, click <strong>Add</strong> in the <strong>Glow Light</strong> row.<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-sprites-glow-light-drawn-1d2b7912.scene.webp" srcset="/guide/pictures/guide-sprites-glow-light-drawn-1d2b7912.scene.768w.webp 768w, /guide/pictures/guide-sprites-glow-light-drawn-1d2b7912.scene.960w.webp 960w, /guide/pictures/guide-sprites-glow-light-drawn-1d2b7912.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="set-a-sprite-s-metal-and-gloss">Set A Sprite's Metal And Gloss</h2>
+<ol>
+<li>Open <strong>Glow, Surfaces and Edges</strong> on the sprite's Lighting Style Renderer.</li>
+<li>Under <strong>Surface Colors</strong>, click <strong>Add Surface Color</strong>, then click a part that is metal on the picture of your sprite, such as a coin or a blade.</li>
+<li>Check the <strong>Shines</strong> picture, which shows the parts that color matches. To match more, raise the color's <strong>Tolerance</strong>.</li>
+<li>Set the color's <strong>Metallic</strong> and <strong>Smoothness</strong>. A new color starts as metal.</li>
+<li>Click <strong>Write Textures</strong>. The metal parts turn darker in their own color.</li>
+</ol>
+<h2 id="round-a-sprite-s-edges">Round A Sprite's Edges</h2>
+<ol>
+<li>Open <strong>Glow, Surfaces and Edges</strong> on the sprite's Lighting Style Renderer.</li>
+<li>Under <strong>Edges</strong>, turn on <strong>Round Edges</strong>.</li>
+<li>Click <strong>Write Textures</strong>. The sprite's outline now catches the light on the side it comes from, and the inside keeps the shading you painted.<figure class="shot" aria-hidden="true" style="--own:1052px;--ratio:0.6141"><div class="canvas" style="aspect-ratio:1052/646"><img src="/guide/pictures/guide-sprites-edges-drawn-73671325.scene.webp" srcset="/guide/pictures/guide-sprites-edges-drawn-73671325.scene.768w.webp 768w, /guide/pictures/guide-sprites-edges-drawn-73671325.scene.960w.webp 960w, /guide/pictures/guide-sprites-edges-drawn-73671325.scene.webp 1052w" sizes="(max-width: 860px) min(1052px, 100vw - 2px), (max-width: 1347px) min(1052px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1052px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1052" height="646" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="see-the-textures-in-the-scene-view">See The Textures In The Scene View</h2>
+<ol>
+<li>In the Scene view, find the <strong>Sun Forge Gizmos</strong> panel at the lower right. If it is hidden, press the ` key over the Scene view and turn it on in the menu that opens.</li>
+<li>Turn on <strong>Texture View</strong> at the panel's foot and pick a texture from the menu beside it. The Scene view shows that texture on every sprite until you turn <strong>Texture View</strong> off.<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-sprites-texture-drawn-7d5d8cc3.scene.webp" srcset="/guide/pictures/guide-sprites-texture-drawn-7d5d8cc3.scene.768w.webp 768w, /guide/pictures/guide-sprites-texture-drawn-7d5d8cc3.scene.960w.webp 960w, /guide/pictures/guide-sprites-texture-drawn-7d5d8cc3.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<ul>
+<li>For <strong>Mask</strong>, pick a channel beside <strong>Channel</strong>: R is metallic and G is smoothness.</li>
+<li>Under <strong>Emission</strong> and <strong>Geometry</strong>, whatever has none shows as a dim gray copy of itself.</li>
+<li>The view shows only what a lit or unlit URP material draws, so sprites under <code>Sprites/Default</code>, cast shadows, lines and text hide.</li>
+</ul>
+<h2 id="bring-your-own">Bring Your Own</h2>
+<ol>
+<li>Save each texture as a PNG beside the sprite's texture, named as in the table below, where <code>&lt;sheet&gt;</code> is that texture's file name without its extension.</li>
+<li>Choose <strong>GameObject &gt; Sun Forge &gt; Set Up for Lighting</strong>, or click <strong>Change Setup</strong> on the sprite's Lighting Style Renderer.</li>
+<li>Under <strong>Sprites</strong>, the sprite's row names each file it found. Click <strong>Apply</strong> to give them to the sprite. A sprite that already has a texture of that kind keeps it.<figure class="shot" aria-hidden="true" style="--own:615px;--ratio:0.4016"><div class="canvas" style="aspect-ratio:615/247"><img src="/guide/pictures/guide-sprites-files-drawn-904b3bd0.webp" width="615" height="247" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:0.8130%;top:40.0810%;width:98.3740%;height:19.4332%"></i></div></figure></li>
+</ol>
+<p>You can also bind them under <strong>Secondary Textures</strong> in Unity's Sprite Editor.</p>
+<h2 id="what-each-texture-holds">What Each Texture Holds</h2>
+<p>A style's material reads these textures from any sprite that has them:</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="what-each-texture-holds"><table class="stacks" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Material slot</th>
+<th role="columnheader">File</th>
+<th role="columnheader">Secondary texture name</th>
+<th role="columnheader">Channels</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><strong>Normal Map</strong></td>
+<td role="cell" data-label="File"><code>&lt;sheet&gt;_Normal.png</code></td>
+<td role="cell" data-label="Secondary texture name"><code>_NormalMap</code></td>
+<td role="cell" data-label="Channels">On Ground in a scene drawn from above, a normal map drawn top-down. Otherwise, one drawn from the same angle as your standing sprites. Fill its texels outside the sprite with the flat normal, 128, 128, 255, or the sprite's edge draws dark.</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Mask</strong></td>
+<td role="cell" data-label="File"><code>&lt;sheet&gt;_MaskTex.png</code></td>
+<td role="cell" data-label="Secondary texture name"><code>_MaskTex</code></td>
+<td role="cell" data-label="Channels">R metallic, G smoothness, B ambient occlusion, and on a baked sprite, A how much sun reaches it. Linear</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Emission</strong></td>
+<td role="cell" data-label="File"><code>&lt;sheet&gt;_Emission.png</code></td>
+<td role="cell" data-label="Secondary texture name"><code>_EmissionTex</code></td>
+<td role="cell" data-label="Channels">The glow's color at intensity 1, sRGB, and on a texture Sun Forge rendered or wrote, A how much light the sprite takes from its own glow</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Geometry Texture</strong></td>
+<td role="cell" data-label="File"><code>&lt;sheet&gt;_Geometry.png</code></td>
+<td role="cell" data-label="Secondary texture name"><code>_GeometryTex</code></td>
+<td role="cell" data-label="Channels">R height above the pivot: black at the pivot, brighter is higher. A is optional (<a href="/guide/sunforge/1.0/en/geometry-texture-format/#geometry-textures">Geometry texture format</a>). Linear and uncrunched</td>
+</tr>
+</tbody>
+</table></div>
+<p>A sprite with a mask of another layout under <code>_MaskTex</code> lights wrong.</p>
+<h2 id="painting-a-geometry-texture">Painting A Geometry Texture</h2>
+<p>A sprite that stands upright needs no Geometry texture. Paint one for a sprite that is not an upright card, such as a table top, a cart or a figure lying down.</p>
+<ol>
+<li>Paint gray over every pixel the sprite covers: black at the ground, brighter the higher it stands. On a sheet, leave a sprite transparent to keep it an upright card.</li>
+<li>Put the sprite's pivot on its front edge where it meets the ground, such as a cart's front wheels. For a sprite that stands on another, such as a lamp on a table, put the pivot where it meets the table, and set <strong>Height Above Ground</strong> on its Lighting Style Renderer to the table's height.</li>
+<li>Export a PNG with a transparent background, named <code>&lt;sheet&gt;_Geometry.png</code>, beside the sheet.</li>
+<li>Choose <strong>GameObject &gt; Sun Forge &gt; Set Up for Lighting</strong>. The sprite's row names the texture, and <strong>Apply</strong> imports it and gives it to the sprite. A light set on the sprite's top, such as a candle on a table, now lights the top.<figure class="shot" aria-hidden="true" style="--own:1692px;--ratio:0.3818"><div class="canvas" style="aspect-ratio:1692/646"><img src="/guide/pictures/guide-sprites-geometry-drawn-15746a5a.scene.webp" srcset="/guide/pictures/guide-sprites-geometry-drawn-15746a5a.scene.768w.webp 768w, /guide/pictures/guide-sprites-geometry-drawn-15746a5a.scene.960w.webp 960w, /guide/pictures/guide-sprites-geometry-drawn-15746a5a.scene.webp 1692w" sizes="(max-width: 860px) min(1692px, 100vw - 2px), (max-width: 1347px) min(1692px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1692px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1692" height="646" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<ul>
+<li>To work in pixels, gray is <code>height in pixels * 255 / (Pixels Per Unit * range)</code>, where range is the material's <strong>Height Range (World Units)</strong>. At 32 Pixels Per Unit and the default range of 8, one gray step is about one pixel.</li>
+<li>A part that stands straight up, such as a chimney, and is N pixels tall in the drawing is <code>N / cos(elevation)</code> pixels high, where elevation is the angle of the Lighting Setup's <strong>Art View</strong>.</li>
+</ul>
+<h2 id="stand-a-sprite-on-its-feet">Stand A Sprite On Its Feet</h2>
+<p>A sprite casts its shadow and sorts from the line it stands on. Set Up for Lighting puts that line at the lowest feet it finds in the art. Where the art reaches below the feet, such as coins spilled around a chest, move the line yourself.</p>
+<ol>
+<li>Select the sprite. In the Scene view's <strong>Sun Forge Gizmos</strong> panel, turn on <strong>Feet Line</strong>.</li>
+<li>Drag the dashed line to the sprite's feet.<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-sprites-feet-line-lit-6c610602.scene.webp" srcset="/guide/pictures/guide-sprites-feet-line-lit-6c610602.scene.768w.webp 768w, /guide/pictures/guide-sprites-feet-line-lit-6c610602.scene.960w.webp 960w, /guide/pictures/guide-sprites-feet-line-lit-6c610602.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>Click <strong>Apply</strong> in its Lighting Style Renderer's Inspector. Before you apply, <strong>Reset</strong> puts the line back where Sun Forge found the feet.</li>
+</ol>
+<p>Set Up for Lighting and the Feet Line also move the pivots of the other sprites the renderer's Animator plays. Set the pivot of any other sprite your code shows on the renderer, such as one a script swaps in, on its feet in the Sprite Editor.</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/1.0/en/lights/"><span class="label">Lighting</span><b>Lights</b><span>Add a Light Source, shape its light, and keep using your Light 2D lights.</span></a><a class="door" href="/guide/sunforge/1.0/en/shadows/"><span class="label">Lighting</span><b>Shadows</b><span>Choose where shadows fall, make them darker, longer or turned, and add cloud shadows and shade under trees.</span></a><a class="door" href="/guide/unity/2d-sprite-normal-maps/"><span class="label">Unity 2D</span><b>Sprite normal maps</b><span>Add a normal map to a sprite so 2D lights shade its form, and what to check when it stays flat.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/#top" aria-label="Sun Forge home"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="Footer">
+<a href="/guide/sunforge/1.0/en/">Guide</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/credits/">Credits</a><span class="languages" role="group" aria-label="Language"><a href="/guide/sunforge/1.0/en/your-sprites/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/guide/sunforge/1.0/ja/your-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/your-sprites/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/your-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/1.0/en/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

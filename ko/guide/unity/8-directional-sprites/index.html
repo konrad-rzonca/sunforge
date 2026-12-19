@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니티 8방향 스프라이트: 방향에 맞는 스프라이트 표시 | Sun Forge</title>
+<meta name="description" content="유니티에서 방향에 따라 캐릭터의 스프라이트를 바꾸는 스크립트, 같은 일을 Animator 컴포넌트로 하는 방법, 4방향, 8방향, 16방향 중 무엇이 필요한지를 다룹니다.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ko/guide/unity/8-directional-sprites/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ko/guide/unity/8-directional-sprites/">
+<meta property="og:title" content="유니티 8방향 스프라이트: 방향에 맞는 스프라이트 표시 | Sun Forge">
+<meta property="og:description" content="유니티에서 방향에 따라 캐릭터의 스프라이트를 바꾸는 스크립트, 같은 일을 Animator 컴포넌트로 하는 방법, 4방향, 8방향, 16방향 중 무엇이 필요한지를 다룹니다.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-8-directional-sprites.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="두 줄로 놓인 기사 한 명의 스프라이트 8개. 윗줄은 오른쪽, 오른쪽 위, 위, 왼쪽 위를 보고, 아랫줄은 왼쪽, 왼쪽 아래, 아래, 오른쪽 아래를 봅니다.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "유니티 8방향 스프라이트: 방향에 맞는 스프라이트 표시", "description": "유니티에서 방향에 따라 캐릭터의 스프라이트를 바꾸는 스크립트, 같은 일을 Animator 컴포넌트로 하는 방법, 4방향, 8방향, 16방향 중 무엇이 필요한지를 다룹니다.", "image": ["https://sunforgetools.com/assets/share/guide-unity-8-directional-sprites.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-8-directional-sprites.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-8-directional-sprites.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/ko/guide/unity/8-directional-sprites/", "inLanguage": "ko"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/ko/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "2.5D", "item": "https://sunforgetools.com/ko/guide/unity/#2-5d"}, {"@type": "ListItem", "position": 3, "name": "8방향 스프라이트", "item": "https://sunforgetools.com/ko/guide/unity/8-directional-sprites/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/8-directional-sprites/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/8-directional-sprites/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/8-directional-sprites/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/8-directional-sprites/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/8-directional-sprites/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="사이트 메뉴">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">기능</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ko/#features">모든 기능</a>
+<a href="/ko/sprite-baker/">스프라이트 베이커</a>
+<a href="/ko/2d-lighting/">2D 조명</a>
+</div>
+</div>
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<button type="button" class="support" popovertarget="support-address">지원</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a><div class="languages" role="group" aria-label="언어"><a href="/guide/unity/8-directional-sprites/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/8-directional-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/8-directional-sprites/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/8-directional-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="언어"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/8-directional-sprites/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/8-directional-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/8-directional-sprites/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/8-directional-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="가이드의 각 부분"><a href="/guide/sunforge/ko/" hreflang="ko"><span translate="no">Sun Forge</span></a><a href="/ko/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>검색</span><input type="search" placeholder="검색" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="일치하는 항목이 없습니다." hidden></div></div><details open><summary>목차</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="목차"><ul><li><a href="/ko/guide/unity/">개요</a></li></ul><p class="label">스프라이트</p><ul><li><a href="/ko/guide/unity/slice-sprite-sheet/">스프라이트 시트 자르기</a></li></ul><p class="label">조명</p><ul><li><a href="/ko/guide/unity/2d-lights-not-working/">작동하지 않는 2D 광원</a></li><li><a href="/ko/guide/unity/2d-sprite-normal-maps/">스프라이트 노멀 맵</a></li><li><a href="/ko/guide/unity/2d-day-night-cycle/">낮과 밤</a></li><li><a href="/ko/guide/unity/2d-fog-and-mist/">안개</a></li></ul><p class="label">그림자</p><ul><li><a href="/ko/guide/unity/2d-shadows-top-down/">2D 스프라이트 그림자</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ko/guide/unity/3d-models-to-2d-sprites/">3D 모델을 2D 스프라이트로</a></li><li><a href="/ko/guide/unity/8-directional-sprites/" aria-current=page>8방향 스프라이트</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-8-directional-sprites"><div class="reading"><div class="head"><nav class="crumbs" aria-label="이동 경로"><ol><li><a href="/ko/guide/unity/">Unity 2D</a></li><li><a href="/ko/guide/unity/#2-5d">2.5D</a></li><li aria-current="page">8방향 스프라이트</li></ol></nav><h1>유니티 8방향 스프라이트: 방향에 맞는 스프라이트 표시</h1><p class="lead">캐릭터를 8방향에서 보여 주려면, 캐릭터가 움직이는 방향을 0~7의 숫자로 바꾸고 그 번호의 스프라이트를 표시하세요. 아래 스크립트는 방향 수와 관계없이 이 일을 합니다. 그리드 위의 이동에는 4방향, 키보드나 스틱으로 움직이는 캐릭터에는 8방향, 자동차처럼 자유롭게 도는 대상에는 16방향을 쓰세요.</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/8-directional-sprites/first-eight-directions-53e3ee4d.scene.798w.webp" srcset="/guide/unity/8-directional-sprites/first-eight-directions-53e3ee4d.scene.798w.webp 798w, /guide/unity/8-directional-sprites/first-eight-directions-53e3ee4d.scene.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="두 줄로 놓인 기사 한 명의 스프라이트 8개. 윗줄은 오른쪽, 오른쪽 위, 위, 왼쪽 위를 보고, 아랫줄은 왼쪽, 왼쪽 아래, 아래, 오른쪽 아래를 봅니다." fetchpriority="high" elementtiming="first"></div></div><figcaption>스크립트가 받는 순서대로 놓은 캐릭터 하나의 8방향.</figcaption></figure></div><nav class="onpage" aria-label="이 페이지의 내용"><details open><summary>이 페이지의 내용</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#pick-the-sprite-for-a-direction-in-unity">방향에 따라 스프라이트 바꾸기</a></li><li><a href="#animated-directions-with-a-blend-tree">8방향 걷기 애니메이션</a></li><li><a href="#4-8-or-16-directions">4방향, 8방향, 16방향 중 어느 것을 써야 합니까?</a></li><li><a href="#flip-sprites-to-draw-half-the-directions">스프라이트를 뒤집어 절반만 그리기</a></li><li><a href="#the-camera-angle-for-side-view-top-down-and-isometric-sprites">카메라 각도: 사이드 뷰, 아이소메트릭(쿼터뷰), 탑다운</a></li><li><a href="#how-to-make-isometric-sprites">아이소메트릭 스프라이트를 만드는 방법</a></li><li><a href="#traps">엉뚱한 스프라이트가 보일 때</a></li><li><a href="#unity-manual">Unity 매뉴얼</a></li></ul></details></nav><article class="doc"><h2 id="pick-the-sprite-for-a-direction-in-unity">방향에 따라 스프라이트 바꾸기</h2>
+<ol>
+<li>이 코드로 이름이 <code>DirectionalSprite</code>인 스크립트를 만들고, 캐릭터의 Sprite Renderer 컴포넌트가 있는 게임 오브젝트에 추가합니다:<pre tabindex="0" translate="no"><code>using UnityEngine;
+
+public class DirectionalSprite : MonoBehaviour
+{
+    public Sprite[] sprites;  // facing right first, then counterclockwise
+    int current;
+
+    public void Face(Vector2 direction)
+    {
+        if (direction.sqrMagnitude &lt; 0.01f) return;  // standing still keeps the last direction
+
+        float step = 360f / sprites.Length;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        // 5 degrees past the border, so a stick held on the border does not flicker.
+        if (Mathf.Abs(Mathf.DeltaAngle(current * step, angle)) &lt; step / 2 + 5) return;
+
+        current = (int)Mathf.Repeat(Mathf.RoundToInt(angle / step), sprites.Length);
+        GetComponent&lt;SpriteRenderer&gt;().sprite = sprites[current];
+    }
+}</code></pre>
+</li>
+<li>스프라이트를 오른쪽, 오른쪽 위, 위, 왼쪽 위, 왼쪽, 왼쪽 아래, 아래, 오른쪽 아래 순서로 <strong>Sprites</strong> 필드에 드래그합니다. 시트는 다른 방향에서 시작하거나 시계 방향으로 도는 경우가 많으므로, 사용하는 시트를 확인합니다.</li>
+<li>Sprite Renderer 컴포넌트의 <strong>스프라이트</strong>(Sprite) 필드를 오른쪽을 바라보는 스프라이트로 설정합니다. 스크립트는 이 방향에서 시작합니다.</li>
+<li>코드에서 캐릭터를 움직이는 곳에서 같은 벡터로 <code>Face</code> 메서드를 호출합니다.</li>
+</ol>
+<h2 id="animated-directions-with-a-blend-tree">8방향 걷기 애니메이션</h2>
+<p>방향마다 클립이 하나씩 있다면 블렌드 트리가 클립을 고르게 하세요:</p>
+<ol>
+<li>애니메이터(Animator) 창에서 이름이 각각 <code>X</code>, <code>Y</code>인 <strong>플로트</strong>(Float) 파라미터 두 개를 추가합니다. 캐릭터의 처음 바라보는 방향이 오른쪽이 되도록 <code>X</code> 파라미터를 1로 설정합니다.</li>
+<li>그리드를 마우스 오른쪽 버튼으로 클릭하고 <strong>상태 생성 &gt; 새 블렌드 트리에서</strong>(Create State &gt; From New Blend Tree) 메뉴를 선택합니다. 새 상태를 마우스 오른쪽 버튼으로 클릭하고 <strong>레이어 기본 상태로 설정</strong>(Set as Layer Default State) 메뉴를 선택해, Animator 컴포넌트가 이 상태에서 시작하게 합니다. 그다음 이 상태를 더블 클릭합니다.</li>
+<li><strong>블렌드 타입</strong>(Blend Type) 필드를 <strong>2D Simple Directional</strong> 옵션으로 설정하고, 파라미터에는 <code>X</code> 파라미터와 <code>Y</code> 파라미터를 지정합니다.</li>
+<li>방향마다 모션을 하나씩 추가하고 <strong>Pos X</strong> 필드와 <strong>Pos Y</strong> 필드에 방향을 입력합니다. 오른쪽은 1과 0, 오른쪽 위는 0.71과 0.71, 위는 0과 1을 입력하는 식입니다.<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/1158"><img src="/guide/unity/8-directional-sprites/blend-tree-42337ab1.420w.webp" srcset="/guide/unity/8-directional-sprites/blend-tree-42337ab1.420w.webp 420w, /guide/unity/8-directional-sprites/blend-tree-42337ab1.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="579" alt="인스펙터의 블렌드 트리. 타입은 2D Simple Directional이고 파라미터는 X와 Y이며, 걷기 클립 8개가 Pos X와 Pos Y 값에 맞춰 원 둘레에 놓여 있습니다." loading="lazy"><i class="ring" style="left:40.7143%;top:58.8946%;width:35.7143%;height:4.8359%"></i></div></div></figure>
+</li>
+<li>스크립트에서 스프라이트를 설정하는 줄을 다음 줄로 바꿉니다:<pre tabindex="0" translate="no"><code>float facing = current * step * Mathf.Deg2Rad;
+var animator = GetComponent&lt;Animator&gt;();
+animator.SetFloat("X", Mathf.Cos(facing));
+animator.SetFloat("Y", Mathf.Sin(facing));</code></pre>
+<p><strong>Sprites</strong> 필드의 크기를 방향 수로 설정하세요. 항목은 비워 둬도 됩니다.</p>
+</li>
+</ol>
+<p>스크립트는 입력된 이동값 그대로가 아니라 고른 방향을 보냅니다. 블렌드 트리는 두 방향 사이의 방향이면 양쪽 클립을 섞는데, 스프라이트 두 장은 섞을 수 없기 때문입니다.</p>
+<h2 id="4-8-or-16-directions">4방향, 8방향, 16방향 중 어느 것을 써야 합니까?</h2>
+<p>방향마다 모든 애니메이션의 모든 프레임을 다시 그립니다. 아래 표는 8프레임짜리 애니메이션 3개가 있는 128 x 128픽셀 캐릭터를 압축 없이 쓸 때의 수치입니다.</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="4-8-or-16-directions"><table>
+<thead><tr><th scope="col">방향</th><th scope="col">실제 방향과의 최대 차이</th><th scope="col">이미지</th><th scope="col">메모리</th><th scope="col">뒤집으면 그릴 방향</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>45°</td><td>96</td><td>6MiB</td><td>3</td></tr>
+<tr><td>8</td><td>22.5°</td><td>192</td><td>12MiB</td><td>5</td></tr>
+<tr><td>16</td><td>11.25°</td><td>384</td><td>24MiB</td><td>9</td></tr>
+</tbody>
+</table></div>
+<h2 id="flip-sprites-to-draw-half-the-directions">스프라이트를 뒤집어 절반만 그리기</h2>
+<p>캐릭터가 양쪽에서 똑같아 보인다면 오른쪽 방향과 위, 아래 방향만 그리세요. 왼쪽은 Sprite Renderer 컴포넌트의 <strong>플립</strong>(Flip) 필드에서 X를 켜거나 스크립트에서 <code>flipX</code> 값을 켜고, 반대쪽 스프라이트를 표시하세요.</p>
+<p>뒤집으면 두 가지가 티가 납니다. 검이 오른손에서 왼손으로 옮겨 가고, 스프라이트 한쪽에 칠한 빛이 캐릭터가 돌 때마다 반대쪽으로 바뀝니다.</p>
+<h2 id="the-camera-angle-for-side-view-top-down-and-isometric-sprites">카메라 각도: 사이드 뷰, 아이소메트릭(쿼터뷰), 탑다운</h2>
+<p>한 게임의 모든 스프라이트는 같은 카메라 높이에서 그립니다.</p>
+<ul>
+<li><strong>사이드 뷰:</strong> 0도, 캐릭터와 같은 높이.</li>
+<li><strong>아이소메트릭:</strong> 지평선 위 30도. 이때 꼭짓점이 앞을 향한 정사각형 타일은 너비가 높이의 두 배가 되며, Unity 아이소메트릭 Tilemap의 기본 <strong>셀 크기</strong>(Cell Size)인 X 1, Y 0.5와 맞습니다.</li>
+<li><strong>탑다운:</strong> 60도처럼 그보다 높지만 바로 위는 아닌 각도. 90도에서는 머리 꼭대기만 보입니다.</li>
+</ul>
+<h2 id="how-to-make-isometric-sprites">아이소메트릭 스프라이트를 만드는 방법</h2>
+<p>너비가 높이의 두 배인 마름모 그리드에 그리거나, 30도 올린 직교 카메라로 3D 모델을 렌더하세요. 카메라와 광원은 고정하고, 방향마다 모델을 45도씩 돌리세요. 이 작업을 하는 스크립트는 <a href="/ko/guide/unity/3d-models-to-2d-sprites/">유니티나 블렌더에서 3D 모델을 2D 스프라이트로 변환하기</a>에 있습니다.</p>
+<p>이런 타일의 변은 화면에서 약 27도로 기울어 있습니다. 손으로 그린다면 위로 1픽셀 갈 때마다 옆으로 2픽셀 가세요. 진짜 아이소메트릭 투영은 이와 다릅니다. 카메라가 약 35도 올라가 있고 변이 30도로 기울어 있으므로, 그 타일은 이 그리드에 맞지 않습니다.</p>
+<p>유료 에셋 스토어 패키지인 <a href="/ko/sprite-baker/#directions">Sun Forge</a>는 설정한 카메라 각도에서 3D 모델을 1~64방향으로 베이크합니다. Sun Forge가 만드는 프리팹에는 모든 방향의 애니메이션이 들어 있으며, 프리팹이 향한 쪽에 가장 가까운 방향을 보여 줍니다.</p>
+<h2 id="traps">엉뚱한 스프라이트가 보일 때</h2>
+<h3 id="an-isometric-character-faces-the-wrong-way">엉뚱한 방향을 바라보는 아이소메트릭 캐릭터</h3>
+<p>위에서 보는 시점은 지면을 납작하게 만들므로, 타일의 변을 따라 걷는 캐릭터는 화면에서 45도가 아니라 27도로 움직입니다. 벡터를 <code>Face</code> 메서드에 넘기기 전에 y 값을 두 배로 만드세요.</p>
+<h3 id="the-character-shifts-when-it-turns">돌 때 위치가 어긋나는 캐릭터</h3>
+<p>스프라이트마다 피벗이 다릅니다. 모든 스프라이트에서 피벗을 두 발 사이에 두세요. 시트를 분할한다면 그리드로 분할하세요. <strong>자동</strong>(Automatic) 옵션으로 분할하면 프레임마다 크기가 제각각인 상자가 생기기 때문입니다. <a href="/ko/guide/unity/slice-sprite-sheet/">유니티에서 스프라이트 시트 자르기</a>에서 두 가지를 모두 보여 줍니다.</p>
+<h2 id="unity-manual">Unity 매뉴얼</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/animation-animator-controller/animation-state-machines/animation-blend-trees/blend-tree-2dblending">2D 블렌딩</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/script-reference/unityengine/spriterenderer/flipx">SpriteRenderer.flipX</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/tilemaps/isometric-tilemap/create-isometric-tilemap">아이소메트릭 Tilemap 생성</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-game-development/2d-game-perspective-reference">2D 게임 시점 레퍼런스</a></li>
+</ul></article></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="바닥글">
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ko/credits/">크레딧</a><span class="languages" role="group" aria-label="언어"><a href="/guide/unity/8-directional-sprites/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/8-directional-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/8-directional-sprites/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/8-directional-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ko/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

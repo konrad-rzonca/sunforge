@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 中的 2D 薄雾与地面雾效：高度、飘动和发光 | Sun Forge 指南</title>
+<meta name="description" content="启用地面薄雾，设置其浓度、高度和零散程度，让薄雾在光源周围发光，并只在某些时刻显示薄雾。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/zh-hans/mist/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/zh-hans/mist/">
+<meta property="og:title" content="Unity 中的 2D 薄雾与地面雾效：高度、飘动和发光 | Sun Forge 指南">
+<meta property="og:description" content="启用地面薄雾，设置其浓度、高度和零散程度，让薄雾在光源周围发光，并只在某些时刻显示薄雾。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unity 中的 2D 薄雾与地面雾效：高度、飘动和发光">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/zh-hans/"}, {"@type": "ListItem", "position": 2, "name": "光照", "item": "https://sunforgetools.com/guide/sunforge/zh-hans/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "薄雾", "item": "https://sunforgetools.com/guide/sunforge/zh-hans/mist/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity 中的 2D 薄雾与地面雾效：高度、飘动和发光 | Sun Forge 指南", "description": "启用地面薄雾，设置其浓度、高度和零散程度，让薄雾在光源周围发光，并只在某些时刻显示薄雾。", "image": ["https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.16x9.jpg", "https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.4x3.jpg", "https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/zh-hans/mist/", "inLanguage": "zh-Hans"}
+</script>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="网站">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">功能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/zh-hans/#features">全部功能</a>
+<a href="/zh-hans/sprite-baker/">精灵烘焙</a>
+<a href="/zh-hans/2d-lighting/">2D 光照</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans">指南</a>
+<button type="button" class="support" popovertarget="support-address">技术支持</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a><div class="languages" role="group" aria-label="语言"><a href="/guide/sunforge/1.0/en/mist/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/mist/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="语言"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/1.0/en/mist/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/mist/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="指南的各部分"><a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans" aria-current=true><span translate="no">Sun Forge</span></a><a href="/zh-hans/guide/unity/">Unity 2D</a></nav><label class="search"><span>搜索</span><input type="search" placeholder="搜索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="没有匹配的结果。" hidden></div></div><details open><summary>目录</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目录"><p class="label">入门</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans">概述</a></li><li><a href="/guide/sunforge/1.0/zh-hans/requirements/" hreflang="zh-Hans">系统要求</a></li><li><a href="/guide/sunforge/1.0/zh-hans/troubleshooting/" hreflang="zh-Hans">故障排除</a></li></ul><p class="label">烘焙</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/first-bake/" hreflang="zh-Hans">首次烘焙</a></li><li><a href="/guide/sunforge/1.0/zh-hans/bake-window/" hreflang="zh-Hans">烘焙窗口</a></li><li><a href="/guide/sunforge/1.0/zh-hans/bake-output/" hreflang="zh-Hans">烘焙输出</a></li><li><a href="/guide/sunforge/1.0/zh-hans/rebaking/" hreflang="zh-Hans">重新烘焙</a></li><li><a href="/guide/sunforge/1.0/zh-hans/animations/" hreflang="zh-Hans">动画</a></li><li><a href="/guide/sunforge/1.0/zh-hans/adjust-a-prefab/" hreflang="zh-Hans">调整预制件</a></li><li><a href="/guide/sunforge/1.0/zh-hans/gameplay/" hreflang="zh-Hans">玩法</a></li><li><a href="/guide/sunforge/1.0/zh-hans/model-materials/" hreflang="zh-Hans">模型材质</a></li><li><a href="/guide/sunforge/1.0/zh-hans/baked-textures/" hreflang="zh-Hans">烘焙纹理</a></li><li><a href="/guide/sunforge/1.0/zh-hans/characters-in-props/" hreflang="zh-Hans">道具中的角色</a></li></ul><p class="label">光照</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/set-up-lighting/" hreflang="zh-Hans">设置场景</a></li><li><a href="/guide/sunforge/1.0/zh-hans/lights/" hreflang="zh-Hans">光源</a></li><li><a href="/guide/sunforge/1.0/zh-hans/styles/" hreflang="zh-Hans">风格</a></li><li><a href="/guide/sunforge/1.0/zh-hans/tune-a-style/" hreflang="zh-Hans">调整风格</a></li><li><a href="/guide/sunforge/1.0/zh-hans/time-of-day/" hreflang="zh-Hans">一天中的时间</a></li><li><a href="/guide/sunforge/1.0/zh-hans/shadows/" hreflang="zh-Hans">阴影</a></li><li><a href="/guide/sunforge/1.0/zh-hans/mist/" hreflang="zh-Hans" aria-current=page>薄雾</a></li><li><a href="/guide/sunforge/1.0/zh-hans/your-sprites/" hreflang="zh-Hans">手绘的精灵</a></li><li><a href="/guide/sunforge/1.0/zh-hans/baked-sprites/" hreflang="zh-Hans">场景中的烘焙精灵</a></li><li><a href="/guide/sunforge/1.0/zh-hans/performance/" hreflang="zh-Hans">性能</a></li></ul><p class="label">按游戏类型</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/pixel-art/" hreflang="zh-Hans">像素画</a></li><li><a href="/guide/sunforge/1.0/zh-hans/isometric/" hreflang="zh-Hans">等距</a></li><li><a href="/guide/sunforge/1.0/zh-hans/side-view/" hreflang="zh-Hans">侧视</a></li></ul><p class="label">参考</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/menus/" hreflang="zh-Hans">菜单</a></li><li><a href="/guide/sunforge/1.0/zh-hans/scene-view/" hreflang="zh-Hans">“场景”视图</a></li><li><a href="/guide/sunforge/1.0/zh-hans/components/" hreflang="zh-Hans">组件</a></li><li><a href="/guide/sunforge/1.0/zh-hans/changelog/" hreflang="zh-Hans">变更日志</a></li></ul><p class="label">脚本编程与着色器</p><ul><li><a href="/guide/sunforge/1.0/zh-hans/scripting/" hreflang="zh-Hans">脚本编程</a></li><li><a href="/guide/sunforge/1.0/zh-hans/behaviors/" hreflang="zh-Hans">行为</a></li><li><a href="/guide/sunforge/1.0/zh-hans/platformers-and-physics/" hreflang="zh-Hans">平台跳跃游戏与物理</a></li><li><a href="/guide/sunforge/1.0/zh-hans/extending-a-bake/" hreflang="zh-Hans">扩展烘焙</a></li><li><a href="/guide/sunforge/1.0/zh-hans/baking-from-code/" hreflang="zh-Hans">从代码烘焙</a></li><li><a href="/guide/sunforge/1.0/zh-hans/lighting-from-code/" hreflang="zh-Hans">从代码设置光照</a></li><li><a href="/guide/sunforge/1.0/zh-hans/custom-shaders/" hreflang="zh-Hans">自定义着色器</a></li><li><a href="/guide/sunforge/1.0/zh-hans/geometry-texture-format/" hreflang="zh-Hans">几何信息纹理格式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-mist"><p class="notice" hidden data-other="本指南适用于 1.0 版本。{asked} 版本没有指南。" data-missing="此版本在该地址下没有条目。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="面包屑导航"><ol><li><a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/1.0/zh-hans/set-up-lighting/" hreflang="zh-Hans">光照</a></li><li aria-current="page">薄雾</li></ol></nav><h1 id="mist">Unity 中<wbr>的 2D 薄雾与<wbr>地面<wbr>雾效：<wbr>高度、<wbr>飘动<wbr>和<wbr>发光</h1><p class="lead">启用地面薄雾，设置其浓度、高度和零散程度，让薄雾在光源周围发光，并只在某些时刻显示薄雾。</p></div><nav class="onpage" aria-label="本页内容"><details open><summary>本页内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#turn-on-the-mist">启用薄雾</a></li><li><a href="#shape-the-mist">调整薄雾形状</a></li><li><a href="#light-the-mist">照亮薄雾</a></li><li><a href="#show-mist-at-some-hours-only">只在某些时刻显示薄雾</a></li></ul></details></nav><article class="doc"><p>在俯视或等距场景中，薄雾成层铺在地面上并飘动，从脚底向上遮住每个精灵。光源照进薄雾的地方，薄雾会发光。侧视画面中不显示薄雾。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-mist-first-lit-e7571de5.scene.webp" srcset="/guide/pictures/guide-mist-first-lit-e7571de5.scene.768w.webp 768w, /guide/pictures/guide-mist-first-lit-e7571de5.scene.960w.webp 960w, /guide/pictures/guide-mist-first-lit-e7571de5.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="turn-on-the-mist">启用<wbr>薄雾</h2>
+<ol>
+<li>选择场景的 Lighting Setup（参见 <a href="/guide/sunforge/1.0/zh-hans/styles/#pick-a-style" hreflang="zh-Hans">风格 › 选择风格</a>），然后展开<strong>值</strong>（Values）。</li>
+<li>勾选<strong>启用薄雾</strong>（Mist Enabled）。薄雾会覆盖地面和地面上的精灵，下方会显示调整薄雾形状的各行。<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.3600"><div class="canvas" style="aspect-ratio:1728/622"><img src="/guide/pictures/guide-mist-on-lit-c367bd36.scene.webp" srcset="/guide/pictures/guide-mist-on-lit-c367bd36.scene.768w.webp 768w, /guide/pictures/guide-mist-on-lit-c367bd36.scene.960w.webp 960w, /guide/pictures/guide-mist-on-lit-c367bd36.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="622" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>设置<strong>薄雾强度</strong>（Mist Strength）：值越高，遮住的越多。</li>
+</ol>
+<p>薄雾不会覆盖粒子、着色器不是 <strong>Sun Forge/Hand-Drawn Shadow</strong> 的阴影精灵，以及不绘制薄雾的自己的着色器（参见 <a href="/guide/sunforge/1.0/zh-hans/custom-shaders/#shader-graph" hreflang="zh-Hans">自定义着色器 › Shader Graph</a>）。</p>
+<h2 id="shape-the-mist">调整<wbr>薄雾<wbr>形状</h2>
+<p>下表中的各行都在 Lighting Setup 的<strong>值</strong>（Values）中，表中未注明其他部分的行位于<strong>薄雾</strong>（Mist）下。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="shape-the-mist"><table>
+<thead>
+<tr>
+<th>目的</th>
+<th>设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>升高或降低雾层</td>
+<td><strong>薄雾高度</strong>（Mist Height），以世界单位计</td>
+</tr>
+<tr>
+<td>将薄雾打散成小片</td>
+<td>较低的<strong>薄雾覆盖范围</strong>（Mist Coverage）</td>
+</tr>
+<tr>
+<td>调整薄雾飘动的速度</td>
+<td><strong>薄雾速度</strong>（Mist Speed）</td>
+</tr>
+<tr>
+<td>调整薄雾飘动的方向</td>
+<td><strong>天气</strong>（Weather）下的<strong>天气滚动方向</strong>（Weather Scroll Direction），同时也会改变云阴影的方向</td>
+</tr>
+<tr>
+<td>为薄雾着色</td>
+<td><strong>薄雾颜色</strong>（Mist Color）</td>
+</tr>
+</tbody>
+</table></div><figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.3600"><div class="canvas" style="aspect-ratio:1728/622"><img src="/guide/pictures/guide-mist-height-lit-8231e779.scene.webp" srcset="/guide/pictures/guide-mist-height-lit-8231e779.scene.768w.webp 768w, /guide/pictures/guide-mist-height-lit-8231e779.scene.960w.webp 960w, /guide/pictures/guide-mist-height-lit-8231e779.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1728px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1728" height="622" alt="" loading="lazy" aria-hidden="true"></div></figure>
+<h2 id="light-the-mist">照亮<wbr>薄雾</h2>
+<ol>
+<li>在薄雾所在处添加 Light Source（参见 <a href="/guide/sunforge/1.0/zh-hans/lights/#add-a-light" hreflang="zh-Hans">光源 › 添加光源</a>）。光源周围的薄雾会以光源的颜色发光。<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.3600"><div class="canvas" style="aspect-ratio:1728/622"><img src="/guide/pictures/guide-mist-glow-lit-fe3952c2.scene.webp" srcset="/guide/pictures/guide-mist-glow-lit-fe3952c2.scene.768w.webp 768w, /guide/pictures/guide-mist-glow-lit-fe3952c2.scene.960w.webp 960w, /guide/pictures/guide-mist-glow-lit-fe3952c2.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="622" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>要让薄雾在白天保留更多发光，调高<strong>白天薄雾发光</strong>（Mist Glow In Daylight）。</li>
+</ol>
+<h2 id="show-mist-at-some-hours-only">只<wbr>在<wbr>某些<wbr>时刻<wbr>显示<wbr>薄雾</h2>
+<ol>
+<li>选择使用自己风格的 Lighting Setup（参见 <a href="/guide/sunforge/1.0/zh-hans/tune-a-style/#make-a-style-of-your-own" hreflang="zh-Hans">调整风格 › 创建自己的风格</a>）。在<strong>值</strong>（Values）下，逐一单击<strong>薄雾</strong>（Mist）中各行的圆形箭头（没有箭头的行跳过），让风格来设置薄雾。</li>
+<li>在以自己的风格命名的部分中，展开<strong>时刻</strong>（Hours），再展开要显示薄雾的时刻，例如 <strong>“Dawn”：06:00</strong>（'Dawn' at 06:00）。</li>
+<li>在<strong>薄雾</strong>下，勾选<strong>启用薄雾</strong>（Mist Enabled）旁的复选框，然后勾选<strong>启用薄雾</strong>。</li>
+<li>展开一天中位于该时刻两侧的时刻，例如黎明时刻“Dawn”两侧的 <strong>“Night”：20:00 至 04:00</strong>（'Night' from 20:00 to 04:00）和 <strong>“Morning”：09:00</strong>（'Morning' at 09:00）。在这两个时刻中，都勾选<strong>启用薄雾</strong>旁的复选框，并让<strong>启用薄雾</strong>保持未勾选。</li>
+</ol>
+<p>薄雾从前一个时刻到所选时刻逐渐变浓，到后一个时刻时已完全消散。</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/1.0/zh-hans/lights/" hreflang="zh-Hans"><span class="label">光照</span><b>光源</b><span>添加 Light Source，调整光的形状，并继续使用已有的 Light 2D 光源。</span></a><a class="door" href="/guide/sunforge/1.0/zh-hans/performance/" hreflang="zh-Hans"><span class="label">光照</span><b>性能</b><span>降低受光场景的绘制开销，并查看各项光照设置的开销。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="页脚">
+<a href="/guide/sunforge/1.0/zh-hans/" hreflang="zh-Hans">指南</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/zh-hans/credits/">致谢</a><span class="languages" role="group" aria-label="语言"><a href="/guide/sunforge/1.0/en/mist/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/mist/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/1.0/zh-hans/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

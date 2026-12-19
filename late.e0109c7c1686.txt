@@ -1,0 +1,4 @@
+<img src="/features/knight-page-normal.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="骑士的法线贴图">
+<img src="/features/knight-page-mask.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="骑士的遮罩纹理">
+<img src="/features/knight-page-geometry-texture.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="骑士的几何信息纹理">
+<img src="/features/knight-page-emission.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="骑士的自发光纹理：除发光部分外全为黑色">

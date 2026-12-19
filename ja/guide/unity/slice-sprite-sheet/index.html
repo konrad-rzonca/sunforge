@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity でスプライトシートをスライス (分割) する方法 | Sun Forge</title>
+<meta name="description" content="Unity でスプライトシートを分割する 5 つの手順を画像で紹介し、使うスライスのタイプ、パディングとオフセットの役割、スライスがグレーアウトする原因を解説します。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ja/guide/unity/slice-sprite-sheet/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ja/guide/unity/slice-sprite-sheet/">
+<meta property="og:title" content="Unity でスプライトシートをスライス (分割) する方法 | Sun Forge">
+<meta property="og:description" content="Unity でスプライトシートを分割する 5 つの手順を画像で紹介し、使うスライスのタイプ、パディングとオフセットの役割、スライスがグレーアウトする原因を解説します。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unity のスプライトエディターで開いた、騎士が剣を振る 16 フレームのスプライトシート Knight_Attack と、Unity が最初に作った不揃いな白い枠の上からシートを等しいセルに分ける赤い線">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity でスプライトシートをスライス (分割) する方法", "description": "Unity でスプライトシートを分割する 5 つの手順を画像で紹介し、使うスライスのタイプ、パディングとオフセットの役割、スライスがグレーアウトする原因を解説します。", "image": ["https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/ja/guide/unity/slice-sprite-sheet/", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/ja/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "スプライト", "item": "https://sunforgetools.com/ja/guide/unity/#sprites"}, {"@type": "ListItem", "position": 3, "name": "スプライトシートのスライス", "item": "https://sunforgetools.com/ja/guide/unity/slice-sprite-sheet/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><ul><li><a href="/ja/guide/unity/">概要</a></li></ul><p class="label">スプライト</p><ul><li><a href="/ja/guide/unity/slice-sprite-sheet/" aria-current=page>スプライトシートのスライス</a></li></ul><p class="label">ライティング</p><ul><li><a href="/ja/guide/unity/2d-lights-not-working/">2D ライトが反映されない</a></li><li><a href="/ja/guide/unity/2d-sprite-normal-maps/">スプライトの法線マップ</a></li><li><a href="/ja/guide/unity/2d-day-night-cycle/">昼と夜</a></li><li><a href="/ja/guide/unity/2d-fog-and-mist/">フォグと霧</a></li></ul><p class="label">影</p><ul><li><a href="/ja/guide/unity/2d-shadows-top-down/">2D スプライトの影</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ja/guide/unity/3d-models-to-2d-sprites/">3D モデルから 2D スプライトへ</a></li><li><a href="/ja/guide/unity/8-directional-sprites/">8 方向スプライト</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-slice-sprite-sheet"><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/ja/guide/unity/">Unity 2D</a></li><li><a href="/ja/guide/unity/#sprites">スプライト</a></li><li aria-current="page">スプライトシートのスライス</li></ol></nav><h1>Unity で<wbr>スプライトシートを<wbr>スライス (分割) する<wbr>方法</h1><p class="lead">Unity でスプライトシートをスライスするには、画像を選択し、インスペクターで<strong>スプライトモード</strong> (Sprite Mode) を<strong>複数</strong> (Multiple) に設定して、<strong>スプライトエディターを開く</strong> (Open Sprite Editor) をクリックしてください。<strong>スライス</strong> (Slice) メニューを開き、<strong>タイプ</strong> (Type) を <strong>Grid By Cell Size</strong> に設定し、1 フレームのサイズを入力して、<strong>スライス</strong>、<strong>適用する</strong> (Apply) の順にクリックしてください。これで各フレームが 1 枚ずつのスプライトになります。</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.798w.webp" srcset="/guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.798w.webp 798w, /guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="Unity のスプライトエディターで開いた、騎士が剣を振る 16 フレームのスプライトシート Knight_Attack と、Unity が最初に作った不揃いな白い枠の上からシートを等しいセルに分ける赤い線" fetchpriority="high" elementtiming="first"></div></div><figcaption>赤い線は、Unity がこれから切り分けるグリッドです。</figcaption></figure></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#slice-a-sprite-sheet-step-by-step">スプライトシートをスライスする手順</a></li><li><a href="#automatic-grid-by-cell-size-or-grid-by-cell-count">自動、Grid By Cell Size、Grid By Cell Count の使い分け</a></li><li><a href="#padding-and-offset">パディングとオフセット: 隙間や余白のあるシート</a></li><li><a href="#automatic-slicing">自動スライス: 大きさの異なるスプライト</a></li><li><a href="#cut-resize-or-delete-one-sprite-by-hand">手動でスライス: スプライトの追加、サイズ変更、削除</a></li><li><a href="#slice-again-without-breaking-animations">アニメーションを壊さずにスライスし直す方法</a></li><li><a href="#slice-many-sprite-sheets-with-a-script">スクリプトで複数のスプライトシートをまとめてスライスする方法</a></li><li><a href="#slice-is-grayed-out-or-slicing-goes-wrong">スライスがグレーアウトする、またはうまくスライスできないときの確認項目</a></li><li><a href="#unity-manual">Unity のマニュアル</a></li></ul></details></nav><article class="doc"><p>スライスはシートの切り分けや分割とも呼ばれます。スライスしても、画像ファイルそのものは変わりません。Unity は各スプライトの矩形を画像のインポート設定に保存するため、スプライトを 1 枚だけ動かしたり、シート全体をスライスし直したりはいつでもできます。</p>
+<h2 id="slice-a-sprite-sheet-step-by-step">スプライトシートを<wbr>スライスする<wbr>手順</h2>
+<p>例は騎士が剣を振るアニメーションで、280 x 308 ピクセルのフレームが 4 列 4 行で 16 フレームあります。この例で手順を試すには、<a href="/guide/unity/slice-sprite-sheet/example.zip">例のファイルをダウンロード</a>し、ダウンロードしたファイルを展開して、プロジェクトウィンドウにドラッグしてください。</p>
+<ol>
+<li>
+<p>プロジェクトウィンドウでスプライトシートを選択します。インスペクターで<strong>テクスチャタイプ</strong> (Texture Type) を<strong>スプライト (2D と UI)</strong> (Sprite (2D and UI)) に、<strong>スプライトモード</strong> (Sprite Mode) を<strong>複数</strong> (Multiple) に設定し、設定の下にある<strong>適用する</strong> (Apply) をクリックします。2D プロジェクトでは、たいてい両方とも設定済みです。</p>
+<figure class="captures"><div class="shot" style="--own:520px"><div class="canvas" style="aspect-ratio:1040/1128"><img src="/guide/unity/slice-sprite-sheet/import-settings-aa930ee2.520w.webp" srcset="/guide/unity/slice-sprite-sheet/import-settings-aa930ee2.520w.webp 520w, /guide/unity/slice-sprite-sheet/import-settings-aa930ee2.1040w.webp 1040w" sizes="(max-width: 860px) min(520px, 100vw - 2px), (max-width: 1347px) min(520px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(520px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="520" height="564" alt="テクスチャタイプがスプライト (2D と UI)、丸で囲んだスプライトモードが複数で、数行下に幅の広いスプライトエディターを開くボタン、いちばん下の最大サイズと圧縮の下に元に戻すと適用するのボタンがある、画像 Knight_Attack の Unity のインスペクター" loading="lazy"><i class="ring" style="left:2.6923%;top:24.8227%;width:97.3077%;height:4.6099%"></i></div></div><figcaption>複数は、1 枚の画像に複数のスプライトが含まれることを表します。</figcaption></figure>
+</li>
+<li>
+<p>スプライトモードの数行下にある<strong>スプライトエディターを開く</strong> (Open Sprite Editor) をクリックします。3D テンプレートから作ったプロジェクトのようにボタンの表示が <strong>2D Sprite パッケージをインストール</strong> (Install 2D Sprite Package) になっている場合は、そのボタンをクリックします。Unity がスプライトエディターをインストールして開きます。</p>
+</li>
+<li>
+<p>スプライトエディターのツールバーで<strong>スライス</strong> (Slice) をクリックします。開いたメニューで、<strong>タイプ</strong> (Type) を <strong>Grid By Cell Size</strong> に、<strong>ピクセルサイズ</strong> (Pixel Size) を 1 フレームの幅と高さに設定します。例では 280 と 308 です。</p>
+<figure class="captures"><div class="shot" style="--own:640px"><div class="canvas" style="aspect-ratio:1280/1940"><img src="/guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.640w.webp" srcset="/guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.640w.webp 640w, /guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.1280w.webp 1280w" sizes="(max-width: 860px) min(640px, 100vw - 2px), (max-width: 1347px) min(640px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(640px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="640" height="970" alt="スライスメニューをシートの上に開き、タイプが Grid By Cell Size、丸で囲んだピクセルサイズが 280 x 308 で、最初のスライスの白い枠の上から、赤い線がシートを騎士が 1 人ずつ入る 16 個の等しいセルに分けているスプライトエディター" loading="lazy"><i class="ring" style="left:19.3750%;top:8.8660%;width:47.0312%;height:2.6804%"></i></div></div><figcaption>各フレームが赤いセル 1 つの中に欠けずに収まっている必要があります。白い枠は Unity が自動で作った最初のスライスで、新しいスライスで置き換わります。</figcaption></figure>
+<p>列と行の数はわかっていてもフレームのサイズがわからない場合は、代わりに <strong>Grid By Cell Count</strong> を選んでください。赤い線がフレームを横切る場合、そのシートには<a href="#padding-and-offset">隙間や外周の余白</a>があります。</p>
+</li>
+<li>
+<p>メニューのいちばん下にある<strong>スライス</strong>ボタンをクリックし、続けてツールバーの<strong>適用する</strong>をクリックします。適用するボタンをクリックするまで、何も保存されません。</p>
+<figure class="captures"><div class="shot" style="--own:776px"><div class="canvas" style="aspect-ratio:1552/1843"><img src="/guide/unity/slice-sprite-sheet/sliced-d3fd78e8.776w.webp" srcset="/guide/unity/slice-sprite-sheet/sliced-d3fd78e8.776w.webp 776w, /guide/unity/slice-sprite-sheet/sliced-d3fd78e8.1552w.webp 1552w" sizes="(max-width: 860px) min(776px, 100vw - 2px), (max-width: 1347px) min(776px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(776px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="776" height="922" alt="16 フレームそれぞれが白いアウトラインで囲まれ、ツールバーの適用するが丸で囲まれた、スライス後のスプライトエディター" loading="lazy"><i class="ring" style="left:71.9072%;top:2.3874%;width:6.7010%;height:3.0385%"></i></div></div><figcaption>スライスすると、各フレームが同じ大きさの白いアウトラインで囲まれます。</figcaption></figure>
+</li>
+<li>
+<p>プロジェクトウィンドウでシートの矢印をクリックし、スプライトを表示します。</p>
+<figure class="captures"><div class="shot" style="--own:160px"><div class="canvas" style="aspect-ratio:320/304"><img src="/guide/unity/slice-sprite-sheet/expand-sheet-45767b71.160w.webp" srcset="/guide/unity/slice-sprite-sheet/expand-sheet-45767b71.160w.webp 160w, /guide/unity/slice-sprite-sheet/expand-sheet-45767b71.320w.webp 320w" sizes="(max-width: 860px) min(160px, 100vw - 2px), (max-width: 1347px) min(160px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(160px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="160" height="152" alt="Knight_Attack シートのアイコンの右端にある丸い矢印ボタンが丸で囲まれたプロジェクトウィンドウ" loading="lazy"><i class="ring" style="left:68.7500%;top:36.1842%;width:22.5000%;height:26.3158%"></i></div></div><figcaption>矢印でシートを開閉します。</figcaption></figure>
+<figure class="captures"><div class="shot" style="--own:697px"><div class="canvas" style="aspect-ratio:1394/756"><img src="/guide/unity/slice-sprite-sheet/result-a13704e7.697w.webp" srcset="/guide/unity/slice-sprite-sheet/result-a13704e7.697w.webp 697w, /guide/unity/slice-sprite-sheet/result-a13704e7.1394w.webp 1394w" sizes="(max-width: 860px) min(697px, 100vw - 2px), (max-width: 1347px) min(697px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(697px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="697" height="378" alt="スプライトシート Knight_Attack を開き、騎士が剣を振るフレームが 1 枚ずつ入った Knight_Attack_0 から Knight_Attack_15 までの 16 枚のスプライトが並ぶ Unity のプロジェクトウィンドウ" loading="lazy"></div></div><figcaption>1 枚の画像から作った、フレームの順に番号が付いた 16 枚のスプライト。</figcaption></figure>
+</li>
+</ol>
+<p>スプライトを配置するには、1 枚をシーンビューにドラッグしてください。フレームが動くのを見るには、シートそのものをシーンビューにドラッグしてください。Unity がファイル名を尋ね、すべてのスプライトから毎秒 12 フレームのアニメーションを作り、それを再生するオブジェクトを追加します。Play を押すとアニメーションが再生されます。</p>
+<p>Unity はスプライトに 0 から番号を付けます。上の行から順に、各行を左から右へ数えます。空のセルにはスプライトが作られず、次のフレームがその番号を使います。すべてのセルに番号を付けるには、スライスメニューで<strong>空の矩形を維持</strong> (Keep Empty Rects) をオンにしてください。</p>
+<p>騎士は dark_igorek による <a target="_blank" href="https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd">The Forgotten Knight</a> で、<a target="_blank" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ライセンスで提供されています。<code>credits.txt</code> にある 1 行で作者をクレジットすれば、販売するゲームを含め、自分のプロジェクトでシートを使用できます。剣を振るアニメーションは Adobe Mixamo のアニメーションで、Adobe の規約ではこれを AI の学習に使うことは認められていません。ダウンロードに含まれる小道具にはクレジットは不要です。</p>
+<h2 id="automatic-grid-by-cell-size-or-grid-by-cell-count">自動、<wbr>Grid By Cell Size、<wbr>Grid By Cell Count の<wbr>使い分け</h2>
+<p>メニューの初期値は<strong>自動</strong> (Automatic) で、別の画像で最後に選んだタイプが表示されることもあるため、スライスする前に<strong>タイプ</strong> (Type) を確認してください。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="automatic-grid-by-cell-size-or-grid-by-cell-count"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">タイプ</th><th role="columnheader" scope="col">用途</th><th role="columnheader" scope="col">入力する値</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>Grid By Cell Size</strong></td><td role="cell" data-label="用途">1 枚分のサイズがピクセル単位でわかっている、アニメーションのフレームやタイル</td><td role="cell" data-label="入力する値"><strong>ピクセルサイズ</strong> (Pixel Size): 1 フレームの幅と高さ</td></tr>
+<tr role="row"><td role="cell"><strong>Grid By Cell Count</strong></td><td role="cell" data-label="用途">画像全体を埋める、同じサイズのフレーム</td><td role="cell" data-label="入力する値"><strong>列 &amp; 行</strong> (Column &amp; Row): C に列数、R に行数</td></tr>
+<tr role="row"><td role="cell"><strong>自動</strong></td><td role="cell" data-label="用途">小道具やアイコンなど、間に透明なピクセルがある、大きさの異なるスプライト</td><td role="cell" data-label="入力する値">なし</td></tr>
+<tr role="row"><td role="cell"><strong>Isometric Grid</strong></td><td role="cell" data-label="用途">ひし形のアイソメトリックタイル</td><td role="cell" data-label="入力する値"><strong>ピクセルサイズ</strong>: ひし形 1 つの幅と高さ</td></tr>
+</tbody>
+</table></div>
+<p>スプライトを半分に分けるには、<strong>Grid By Cell Count</strong> で 2 列 1 行にしてください。</p>
+<h3 id="why-animation-frames-need-a-grid">アニメーションの<wbr>フレームに<wbr>グリッドが<wbr>必要な<wbr>理由</h3>
+<p>自動は各枠を中のピクセルに合わせるため、剣を前に突き出した騎士には、剣を振り上げた騎士より幅の広い枠ができます。Unity はスプライトを枠の中心で配置するため、キャラクターの位置がフレームごとに跳ねます。グリッドなら、すべてのフレームに同じ枠ができます。</p>
+<figure class="captures"><div class="row row-2 stays" style="--widest:172px"><div class="shot" style="--own:170px"><div class="canvas" style="aspect-ratio:340/360"><img src="/guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.170w.webp" srcset="/guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.170w.webp 170w, /guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.340w.webp 340w" sizes="(max-width: 860px) min(170px, (100vw - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), (max-width: 1347px) min(170px, 391px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), min(170px, 391px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 14px) / 2 - 2px)" width="170" height="180" alt="薄い騎士がもう一方より左下にずれ、兜と十字が 2 つずつ見える、Unity が最初にスライスしたままの攻撃の 2 フレームを、前のフレームを薄くして同じ位置に重ねて描画した画像" loading="lazy"></div></div><div class="shot" style="--own:170px"><div class="canvas" style="aspect-ratio:340/360"><img src="/guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.170w.webp" srcset="/guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.170w.webp 170w, /guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.340w.webp 340w" sizes="(max-width: 860px) min(170px, (100vw - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), (max-width: 1347px) min(170px, 391px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), min(170px, 391px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 14px) / 2 - 2px)" width="170" height="180" alt="騎士は 1 人で、その剣の上に前のフレームの振り上げた剣だけが薄く見える、グリッドでスライスした後の同じ 2 フレーム" loading="lazy"></div></div></div><figcaption>連続する 2 フレームで、前のフレームを薄く表示しています。自動のスライスでは騎士が跳ね、グリッドのスライスでは剣だけが動きます。</figcaption></figure>
+<p>タイプで自動を一度も選ばなくても、この問題は起こります。2D プロジェクトが画像を初めてインポートするとき、Unity が自動でスライスするためです。例では、散った花びら 4 枚にそれぞれ枠ができたため、16 フレームから 20 枚のスプライトができました。</p>
+<h2 id="padding-and-offset">パディングと<wbr>オフセット: 隙間や<wbr>余白の<wbr>ある<wbr>シート</h2>
+<p>切る位置が 1 つ進むごとにフレームの内側へ少しずつずれていく場合、そのシートにはグリッドが考慮していない空のピクセルがあります。</p>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/2244"><img src="/guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.798w.webp" srcset="/guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.798w.webp 798w, /guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="1122" alt="左上隅から始まる赤いグリッドの線が 1 本ごとにフレームの内側へずれ、最後の線が右下の騎士の剣を、各行の下の線が騎士たちの足元を横切り、右端と下端に帯が余っている、外周の余白とフレーム間の隙間があるシートと、オフセットとパディングを 0 にしたスライスメニューを表示したスプライトエディター" loading="lazy"></div></div><figcaption>オフセットとパディングが 0 だと、線がフレームの内側へずれていきます。</figcaption></figure>
+<ul>
+<li><strong>オフセット</strong> (Offset) は最初のフレームの手前にある余白です。X は画像の左端から、Y は上端からの距離です。</li>
+<li><strong>パディング</strong> (Padding) はフレーム間の隙間です。X は列の間、Y は行の間の隙間です。スプライトの周りに余白は追加されません。</li>
+</ul>
+<p>ダウンロードに含まれる Knight_Attack_Padded は、左端と上端から 24 ピクセルの位置から始まり、16 ピクセルの隙間があります。シートの値がわからない場合は、各フレームがセルに収まるまで値を変えてください。入力に合わせて赤い線が動きます。</p>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/2244"><img src="/guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.798w.webp" srcset="/guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.798w.webp 798w, /guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="1122" alt="スライスメニューでオフセットを 24 と 24、丸で囲んだパディングを 16 と 16 にし、赤い枠のそれぞれに騎士が 1 人ずつ欠けずに収まった同じシート" loading="lazy"><i class="ring" style="left:15.5388%;top:11.2299%;width:37.7193%;height:2.3173%"></i></div></div><figcaption>オフセットを 24、パディングを 16 にすると、赤い枠のそれぞれに 1 フレームがまるごと収まります。</figcaption></figure>
+<p><strong>Grid By Cell Count</strong> でも同じ 2 つの値が必要です。Unity は画像のサイズからこの 2 つを差し引いてから、列数と行数で割ります。</p>
+<h2 id="automatic-slicing">自動スライス: 大きさの<wbr>異なる<wbr>スプライト</h2>
+<p>小道具、アイコン、キャラクターのパーツには、<strong>タイプ</strong> (Type) を<strong>自動</strong> (Automatic) に設定してスライスしてください。Unity は、互いに接するピクセルのまとまりごとに枠を描きます。2D プロジェクトでは、インポートした時点でシートが正しくスライスされていることもあります。</p>
+<figure class="captures"><div class="shot" style="--own:440.5px"><div class="canvas" style="aspect-ratio:881/416"><img src="/guide/unity/slice-sprite-sheet/automatic-props-b5a39660.440w.webp" srcset="/guide/unity/slice-sprite-sheet/automatic-props-b5a39660.440w.webp 440w, /guide/unity/slice-sprite-sheet/automatic-props-b5a39660.880w.webp 880w" sizes="(max-width: 860px) min(440.5px, 100vw - 2px), (max-width: 1347px) min(440.5px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(440.5px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="440" height="208" alt="大きさの異なる小道具のシートを自動でスライスし、各小道具に、そして各ゴブレットと散らばった各コインにも個別に、ぴったりの白いアウトラインが付いたスプライトエディター" loading="lazy"></div></div><figcaption>自動は、大きさにかかわらず各小道具に枠を合わせます。</figcaption></figure>
+<p>自動のスライスがうまくいかないときの対処法は次のとおりです。</p>
+<ul>
+<li><strong>スプライトが 1 枚で画像全体を覆う。</strong> シートに背景色がありますが、自動ではスプライトの間に透明なピクセルが必要です。画像編集ソフトで背景を消すか、グリッドを使ってください。</li>
+<li><strong>余分な小さいスプライトがある。</strong> 火花や落ち葉のように、ほかと接していないパーツには専用の枠ができます。その枠を削除し、パーツが属するスプライトの枠を広げてください。</li>
+<li><strong>枠が大きすぎる、または小さなスプライトがいくつも入る。</strong> 幅か高さが 4 ピクセル未満の部分には枠ができません。Unity は、どれだけ離れていても、最も近い枠を広げてその部分を含めます。はみ出したピクセルを消すか、枠を手動で描いてください。</li>
+<li><strong>メニューに "Texture is in compressed format" と表示される。</strong> 圧縮で薄い縁が失われた箇所では、枠が 1 ピクセル小さくなることがあります。インスペクターで<strong>圧縮</strong> (Compression) を<strong>なし</strong> (None) に設定し、<strong>適用する</strong> (Apply) をクリックしてからスライスしてください。設定を元に戻しても、スプライトはそのまま残ります。</li>
+</ul>
+<h2 id="cut-resize-or-delete-one-sprite-by-hand">手動で<wbr>スライス: スプライトの<wbr>追加、<wbr>サイズ変更、<wbr>削除</h2>
+<p>スプライトエディターでは、枠を自分で描いたり変更したりできます。終わったら<strong>適用する</strong> (Apply) をクリックしてください。</p>
+<ul>
+<li><strong>スプライトを追加:</strong> 画像の空いている部分をドラッグします。</li>
+<li><strong>移動またはサイズ変更:</strong> スプライトかその青いハンドルをドラッグするか、<strong>Sprite</strong> パネルの <strong>Position</strong> に正確な値を入力します。X と Y は枠の左下隅の位置で、画像の左下から数えます。</li>
+<li><strong>枠をピクセルに合わせる:</strong> スプライトを選択してツールバーの<strong>トリム</strong> (Trim) をクリックするか、Shift+T を押します。</li>
+<li><strong>名前を変更:</strong> Sprite パネルの <strong>Name</strong> に入力します。</li>
+<li><strong>削除:</strong> スプライトを選択して Delete キー (Mac では Cmd+Delete) を押します。</li>
+</ul>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/1886"><img src="/guide/unity/slice-sprite-sheet/one-sprite-763e2e55.798w.webp" srcset="/guide/unity/slice-sprite-sheet/one-sprite-763e2e55.798w.webp 798w, /guide/unity/slice-sprite-sheet/one-sprite-763e2e55.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="943" alt="2 つ目のフレームが選択されて丸いハンドルの付いた青いアウトラインで囲まれ、右下の Sprite パネルに名前 Knight_Attack_1 と、丸で囲んだ Position の X 280、Y 924、W 280、H 308 が表示されたスプライトエディター" loading="lazy"><i class="ring" style="left:54.5113%;top:81.0180%;width:41.1028%;height:5.0901%"></i></div></div><figcaption>選択したスプライトには青いハンドルが付き、Sprite パネルにその名前と位置が表示されます。</figcaption></figure>
+<h2 id="slice-again-without-breaking-animations">アニメーションを<wbr>壊さずに<wbr>スライスし直す方法</h2>
+<p>スプライトがすでにあるシートをスライスすると、スライスメニューの<strong>メソッド</strong> (Method) によって、そのスプライトと、それを使うアニメーションやオブジェクトがどうなるかが決まります。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="slice-again-without-breaking-animations"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">メソッド</th><th role="columnheader" scope="col">動作</th><th role="columnheader" scope="col">使う場面</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>既存を削除</strong></td><td role="cell" data-label="動作">0 から番号を付けた新しいスプライトを作ります。Knight_Attack_3 を使っていたものは、新しい Knight_Attack_3 を使うようになります。名前を変更したスプライトを使っていたものは、そのスプライトを失います。</td><td role="cell" data-label="使う場面">Unity の最初のスライスを置き換える場合や、名前を何も変更していない場合に使います。</td></tr>
+<tr role="row"><td role="cell"><strong>スマート</strong></td><td role="cell" data-label="動作">新しい枠の半分以上がスプライトに重なる場合、そのスプライトを新しい枠に移動します。名前はそのままなので、それを使うものは引き続き機能します。それ以外の枠は新しいスプライトになります。</td><td role="cell" data-label="使う場面">フレームが移動したか大きさが変わった場合、またはスプライトの名前を変更した場合に使います。</td></tr>
+<tr role="row"><td role="cell"><strong>セーフ</strong></td><td role="cell" data-label="動作">すべてのスプライトをそのまま残し、どのスプライトとも重ならない枠にだけ新しいスプライトを追加します。</td><td role="cell" data-label="使う場面">フレームを追加し、既存のフレームは動いていない場合に使います。</td></tr>
+</tbody>
+</table></div>
+<p>メソッドは最後に設定してください。<strong>タイプ</strong> (Type) を変更するたびに、Unity はメソッドを<strong>既存を削除</strong> (Delete Existing) に戻します。Unity が<strong>スプライトデータ消失の可能性</strong> (Potential loss of Sprite data) と警告した場合、このスライスで削除されるスプライトの中に、名前を変更したものがあります。<strong>いいえ</strong> (No) をクリックし、<strong>スマート</strong> (Smart) を使ってください。</p>
+<p>シートが大きくなるときは、新しいフレームを空のセルか右側に追加してください。Unity はスプライトの位置を画像の下端から数えるため、下に行を追加すると、保存されたすべての枠が本来より下のフレームに重なります。そうなった場合は、<strong>既存を削除</strong>でスライスしてください。フレームに上から番号が振り直されます。</p>
+<p>画像ファイルを頻繁に変更する場合は、メニュー上部の <strong>Slice on Import</strong> をオンにし、<strong>メソッド</strong>を<strong>スマート</strong>か<strong>セーフ</strong> (Safe) に設定して、<strong>スライス</strong> (Slice) と<strong>適用する</strong> (Apply) をクリックしてください。以後、ファイルが変わるたびに Unity がシートをスライスし直します。インスペクターの<strong>最大サイズ</strong> (Max Size) はシート以上の大きさに保ってください。Slice on Import は縮小された画像に対して動作し、収まらなくなったスプライトを削除するためです。</p>
+<h2 id="slice-many-sprite-sheets-with-a-script">スクリプトで<wbr>複数の<wbr>スプライトシートを<wbr>まとめて<wbr>スライスする<wbr>方法</h2>
+<p>このスクリプトを <code>Editor</code> という名前のフォルダーに保存してください。<strong>アセット &gt; Slice Into 4 x 4 Grid</strong> (Assets &gt; Slice Into 4 x 4 Grid) が追加され、選択したすべての画像を 4 列 4 行にスライスし、既存のスプライトを置き換えます。<code>Columns</code> と <code>Rows</code> はシートに合わせて変更してください。</p>
+<pre tabindex="0" translate="no"><code>using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+
+static class SliceSelectedSheets
+{
+    const int Columns = 4, Rows = 4;
+
+    [MenuItem("Assets/Slice Into 4 x 4 Grid")]
+    static void Slice()
+    {
+        foreach (Texture2D sheet in Selection.GetFiltered&lt;Texture2D&gt;(SelectionMode.Assets))
+        {
+            string path = AssetDatabase.GetAssetPath(sheet);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            int cellWidth = width / Columns, cellHeight = height / Rows;
+
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            ISpriteEditorDataProvider data = factory.GetSpriteEditorDataProviderFromObject(importer);
+            data.InitSpriteEditorDataProvider();
+
+            var sprites = new List&lt;SpriteRect&gt;();
+            var names = new List&lt;SpriteNameFileIdPair&gt;();
+            for (int row = 0; row &lt; Rows; row++)
+            {
+                for (int column = 0; column &lt; Columns; column++)
+                {
+                    var sprite = new SpriteRect
+                    {
+                        name = Path.GetFileNameWithoutExtension(path) + "_" + sprites.Count,
+                        spriteID = GUID.Generate(),
+                        // A sprite's rectangle counts Y from the bottom of the image.
+                        rect = new Rect(column * cellWidth, height - (row + 1) * cellHeight, cellWidth, cellHeight),
+                    };
+                    sprites.Add(sprite);
+                    names.Add(new SpriteNameFileIdPair(sprite.name, sprite.spriteID));
+                }
+            }
+
+            data.SetSpriteRects(sprites.ToArray());
+            data.GetDataProvider&lt;ISpriteNameFileIdDataProvider&gt;().SetNameFileIdPairs(names);
+            data.Apply();
+            importer.SaveAndReimport();
+        }
+    }
+}</code></pre>
+<p>ピボットも設定するには、各 <code>SpriteRect</code> に <code>SpriteAlignment.BottomCenter</code> などの <code>alignment</code> を設定してください。古い回答で使われている <code>TextureImporter.spritesheet</code> は非推奨です。</p>
+<h2 id="slice-is-grayed-out-or-slicing-goes-wrong">スライスが<wbr>グレーアウトする、<wbr>または<wbr>うまく<wbr>スライスできない<wbr>ときの<wbr>確認項目</h2>
+<h3 id="slice-is-grayed-out-in-the-sprite-editor">スプライトエディターで<wbr>スライスが<wbr>グレーアウトしている</h3>
+<figure class="captures"><div class="shot" style="--own:364px"><div class="canvas" style="aspect-ratio:728/440"><img src="/guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.364w.webp" srcset="/guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.364w.webp 364w, /guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.728w.webp 728w" sizes="(max-width: 860px) min(364px, 100vw - 2px), (max-width: 1347px) min(364px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(364px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="364" height="220" alt="スプライトシートの上端の上に表示された、スライスとトリムがグレーアウトしたスプライトエディターのツールバーの左端" loading="lazy"></div></div><figcaption>スプライトモードが単数の間は、スライスとトリムの両方がグレーになります。</figcaption></figure>
+<ol>
+<li><strong>スプライトモードが単数になっている。</strong> 最もよくある原因です。インスペクターで<strong>スプライトモード</strong> (Sprite Mode) を<strong>複数</strong> (Multiple) に設定し、そこで<strong>適用する</strong> (Apply) をクリックしてください。</li>
+<li><strong>ゲームが実行中になっている。</strong> スプライトエディターに "再生モード中は編集無効です" (Editing is disabled during play mode) と表示されます。ゲームを停止してください。</li>
+<li><strong>Create/Delete がロックされている。</strong> スプライトエディターのツールバーにある南京錠をクリックし、<strong>Create/Delete</strong> をオフにしてください。Unity のバージョンによっては、オフにするまで、すべてのプロジェクトでロックがかかったままになります。</li>
+<li><strong>ファイルが Aseprite または Photoshop のファイルで、そのインポーターがスプライトを作っている。</strong> Aseprite の場合は、インスペクターで <strong>Import Mode</strong> を <strong>Sprite Sheet</strong> に設定してください。Photoshop の場合は <strong>Merged</strong> に設定してください。その後、<strong>適用する</strong>をクリックしてください。</li>
+<li><strong>画像が読み取り専用になっている。</strong> スプライトエディターに "アセットは編集不可能のため、編集は無効になっています。" (Editing is disabled because the asset is not editable.) と表示されます。画像がパッケージ内にある場合は、<code>Assets</code> にコピーしてそのコピーをスライスしてください。バージョン管理がファイルをロックする場合は、先にチェックアウトしてください。</li>
+</ol>
+<h3 id="trim-is-grayed-out">トリムが<wbr>グレーアウトしている</h3>
+<p><strong>トリム</strong> (Trim) は選択したスプライトに対して動作するため、先にスプライトをクリックしてください。<strong>スプライトモード</strong>が<strong>単数</strong> (Single) の間や、南京錠で <strong>Position</strong> がロックされている間もグレーになります。</p>
+<h3 id="the-sprite-editor-does-not-open">スプライトエディターが<wbr>開かない、<wbr>または<wbr>スライスボタンが<wbr>ない</h3>
+<ul>
+<li><strong>ボタンの表示が 2D Sprite パッケージをインストール (Install 2D Sprite Package) になっている。</strong> そのボタンをクリックしてください。スプライトエディターはこのパッケージに含まれています。</li>
+<li><strong>インスペクターにスプライトエディターを開く (Open Sprite Editor) ボタンがない</strong>、またはスプライトエディターに "No suitable Sprite Editor module is compatible with the properties of the selected object." と表示される。<strong>テクスチャタイプ</strong> (Texture Type) を<strong>スプライト (2D と UI)</strong> (Sprite (2D and UI)) に設定し、<strong>適用する</strong>をクリックしてください。</li>
+<li><strong>スプライトエディターを開くボタンがグレーになっている。</strong> 画像を複数ではなく 1 枚だけ選択してください。</li>
+</ul>
+<p><strong>ウィンドウ &gt; 2D &gt; スプライトエディター</strong> (Window &gt; 2D &gt; Sprite Editor) でも同じウィンドウが開きます。</p>
+<h3 id="the-sprites-do-not-show-in-the-project-window">プロジェクトウィンドウに<wbr>スプライトが<wbr>表示されない</h3>
+<p>スプライトエディターのツールバーで<strong>適用する</strong>をクリックし、シートの矢印をクリックしてください。矢印のないシートには、まだスプライトがありません。</p>
+<h3 id="a-sprite-is-cut-off-or-shows-part-of-another-frame">スプライトが<wbr>切れている、<wbr>または<wbr>別の<wbr>フレームの<wbr>一部が<wbr>写り込む</h3>
+<p>グリッドがシートと合っていません。画像の幅を列数で割ってください。結果が<strong>ピクセルサイズ</strong> (Pixel Size) と異なる場合は、<a href="#padding-and-offset">パディングとオフセット</a>を設定してください。</p>
+<h3 id="too-many-sprites-or-the-animation-jitters">スプライトが<wbr>多すぎる、<wbr>または<wbr>アニメーションで<wbr>キャラクターが<wbr>が<wbr>たつく</h3>
+<p>そのスプライトは<a href="#why-animation-frames-need-a-grid">自動のスライス</a>で作られています。Unity が最初に自動で行ったスライスかもしれません。グリッドでスライスし直してから、そのシートを使うアニメーションをそれぞれ再生して確認してください。番号が別のフレームに移っている可能性があります。</p>
+<h3 id="the-sprites-look-blurry">スプライトが<wbr>ぼやける</h3>
+<p>Unity は、インスペクターの<strong>最大サイズ</strong> (Max Size) より大きい画像を縮小します。最大サイズをシートの長いほうの辺以上 (上限 16384) に設定し、<strong>適用する</strong>をクリックしてください。枠は正しいまま保たれます。</p>
+<h2 id="unity-manual">Unity の<wbr>マニュアル</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/use-editor">テクスチャからスプライトを切り出す</a></li>
+<li>スライスメニューのすべての設定が載っている <a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sprite-editor-window-reference/reference">スプライトエディターウィンドウの Sprite Editor タブのリファレンス</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/import-images-sprites">スプライトまたはスプライトシートのテクスチャをインポートする</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/textures/textures-reference/texture-type-sprite">スプライト (2D と UI) テクスチャのインポート設定ウィンドウのリファレンス</a></li>
+<li>スクリプト向けの <a target="_blank" href="https://docs.unity3d.com/Packages/com.unity.2d.sprite@1.0/manual/DataProvider.html">Sprite Editor Data Provider API</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/ja/guide/unity/2d-lights-not-working/"><span class="label">ライティング</span><b>2D ライトが反映されない</b><span>グレーアウトする、スプライトを照らさない、法線マップが反映されない、ビルドで表示されない Light 2D。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

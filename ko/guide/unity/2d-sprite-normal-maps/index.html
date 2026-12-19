@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니티 2D 스프라이트에 노멀 맵 적용하기 | Sun Forge</title>
+<meta name="description" content="유니티 스프라이트에 노멀 맵을 적용해 2D 광원이 입체에 음영을 넣게 합니다. 그림으로 보는 단계, 기본으로 꺼진 광원 설정, 평평할 때의 해결법을 다룹니다.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ko/guide/unity/2d-sprite-normal-maps/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ko/guide/unity/2d-sprite-normal-maps/">
+<meta property="og:title" content="유니티 2D 스프라이트에 노멀 맵 적용하기 | Sun Forge">
+<meta property="og:description" content="유니티 스프라이트에 노멀 맵을 적용해 2D 광원이 입체에 음영을 넣게 합니다. 그림으로 보는 단계, 기본으로 꺼진 광원 설정, 평평할 때의 해결법을 다룹니다.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="돌바닥 위의 기사 스프라이트 세 장: 노멀 맵 없이 화로의 2D 광원을 받은 모습, 파란색·보라색·분홍색 노멀 맵, 노멀 맵을 적용해 갑옷에 입체를 따라 음영이 진 모습">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "유니티 2D 스프라이트에 노멀 맵 적용하기", "description": "유니티 스프라이트에 노멀 맵을 적용해 2D 광원이 입체에 음영을 넣게 합니다. 그림으로 보는 단계, 기본으로 꺼진 광원 설정, 평평할 때의 해결법을 다룹니다.", "image": ["https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/ko/guide/unity/2d-sprite-normal-maps/", "inLanguage": "ko"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/ko/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "조명", "item": "https://sunforgetools.com/ko/guide/unity/#lighting"}, {"@type": "ListItem", "position": 3, "name": "스프라이트 노멀 맵", "item": "https://sunforgetools.com/ko/guide/unity/2d-sprite-normal-maps/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="사이트 메뉴">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">기능</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ko/#features">모든 기능</a>
+<a href="/ko/sprite-baker/">스프라이트 베이커</a>
+<a href="/ko/2d-lighting/">2D 조명</a>
+</div>
+</div>
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<button type="button" class="support" popovertarget="support-address">지원</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a><div class="languages" role="group" aria-label="언어"><a href="/guide/unity/2d-sprite-normal-maps/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-sprite-normal-maps/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-sprite-normal-maps/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="언어"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-sprite-normal-maps/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-sprite-normal-maps/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-sprite-normal-maps/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="가이드의 각 부분"><a href="/guide/sunforge/ko/" hreflang="ko"><span translate="no">Sun Forge</span></a><a href="/ko/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>검색</span><input type="search" placeholder="검색" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="일치하는 항목이 없습니다." hidden></div></div><details open><summary>목차</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="목차"><ul><li><a href="/ko/guide/unity/">개요</a></li></ul><p class="label">스프라이트</p><ul><li><a href="/ko/guide/unity/slice-sprite-sheet/">스프라이트 시트 자르기</a></li></ul><p class="label">조명</p><ul><li><a href="/ko/guide/unity/2d-lights-not-working/">작동하지 않는 2D 광원</a></li><li><a href="/ko/guide/unity/2d-sprite-normal-maps/" aria-current=page>스프라이트 노멀 맵</a></li><li><a href="/ko/guide/unity/2d-day-night-cycle/">낮과 밤</a></li><li><a href="/ko/guide/unity/2d-fog-and-mist/">안개</a></li></ul><p class="label">그림자</p><ul><li><a href="/ko/guide/unity/2d-shadows-top-down/">2D 스프라이트 그림자</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ko/guide/unity/3d-models-to-2d-sprites/">3D 모델을 2D 스프라이트로</a></li><li><a href="/ko/guide/unity/8-directional-sprites/">8방향 스프라이트</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-sprite-normal-maps"><div class="reading"><div class="head"><nav class="crumbs" aria-label="이동 경로"><ol><li><a href="/ko/guide/unity/">Unity 2D</a></li><li><a href="/ko/guide/unity/#lighting">조명</a></li><li aria-current="page">스프라이트 노멀 맵</li></ol></nav><h1>유니티 2D 스프라이트에 노멀 맵 적용하기</h1><p class="lead">Unity에서 스프라이트에 노멀 맵을 추가하려면 맵의 <strong>텍스처 타입</strong>(Texture Type) 필드를 <strong>노멀 맵</strong>(Normal map) 옵션으로 설정하고, 스프라이트의 텍스처를 스프라이트 에디터에서 열어 <strong>보조 텍스처</strong>(Secondary Textures) 패널에 <code>_NormalMap</code> 이름으로 맵을 추가하세요. 그런 다음 2D 광원에서 <strong>노멀 맵 &gt; 품질</strong>(Normal Maps &gt; Quality) 필드를 <strong>빠름</strong>(Fast) 옵션으로 설정하세요. 새 광원은 모두 이 필드가 <strong>사용 안 함</strong>(Disabled) 옵션으로 되어 있으므로, 마지막 단계를 빼면 스프라이트가 평평하게 남습니다.</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/2d-sprite-normal-maps/first-sprite-map-lit-61c6cfd2.scene.798w.webp" srcset="/guide/unity/2d-sprite-normal-maps/first-sprite-map-lit-61c6cfd2.scene.798w.webp 798w, /guide/unity/2d-sprite-normal-maps/first-sprite-map-lit-61c6cfd2.scene.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="돌바닥 위의 기사 스프라이트 세 장과 왼쪽의 화로 광원: 노멀 맵 없이 평평하게 빛을 받은 모습, 파란색·보라색·분홍색 노멀 맵, 노멀 맵을 적용해 갑옷에 입체를 따라 음영이 진 모습" fetchpriority="high" elementtiming="first"></div></div><figcaption>왼쪽: 2D 광원을 받는 스프라이트. 가운데: 그 스프라이트의 노멀 맵. 오른쪽: 같은 광원 아래에서 노멀 맵을 적용한 스프라이트.</figcaption></figure></div><nav class="onpage" aria-label="이 페이지의 내용"><details open><summary>이 페이지의 내용</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#what-you-need">필요한 것</a></li><li><a href="#add-a-normal-map-to-a-sprite-in-unity">단계별로 스프라이트에 노멀 맵 추가하기</a></li><li><a href="#where-to-put-the-light">광원을 두는 위치</a></li><li><a href="#fast-or-accurate">빠름(Fast) 또는 Accurate</a></li><li><a href="#texture-type-for-a-sprite-normal-map">노멀 맵의 텍스처 타입은 노멀 맵, 스프라이트, 기본 중 무엇입니까?</a></li><li><a href="#where-normal-maps-come-from">스프라이트용 노멀 맵을 구하는 방법</a></li><li><a href="#flip-or-rotate-a-sprite-with-a-normal-map">노멀 맵이 있는 스프라이트 뒤집기와 회전</a></li><li><a href="#sprite-sheets-animations-and-atlases">스프라이트 시트, 애니메이션, 아틀라스, Tilemap</a></li><li><a href="#the-mask-texture-masktex">마스크 맵, _MaskTex</a></li><li><a href="#add-normal-maps-to-many-sprites-with-a-script">스크립트로 여러 스프라이트에 노멀 맵 추가하기</a></li><li><a href="#what-a-normal-map-cannot-do-alone">한계와 비용</a></li><li><a href="#why-a-unity-sprite-normal-map-does-not-work">스프라이트 노멀 맵이 작동하지 않는 이유</a></li><li><a href="#unity-manual">Unity 매뉴얼</a></li></ul></details></nav><article class="doc"><h2 id="what-you-need">필요한 것</h2>
+<ul>
+<li id="sprite-lit-and-light-2d-how-unity-lights-a-sprite">유니버설 렌더 파이프라인(URP)의 <strong>2D 렌더러를 쓰는 프로젝트</strong>. <strong>Universal 2D</strong> 템플릿으로 만든 프로젝트가 여기에 해당합니다. 확인하려면 계층 구조 창에서 마우스 오른쪽 버튼을 클릭하고 <strong>광원</strong>(Light) 메뉴를 가리키세요. <strong>스폿 광원 2D</strong>(Spot Light 2D) 메뉴가 회색이거나 없으면 프로젝트가 다른 렌더러를 쓰는 것입니다.</li>
+<li><strong>크기가 같은 두 이미지로 된 스프라이트와 노멀 맵.</strong> 스프라이트 시트라면 맵도 모든 프레임이 같은 위치에 있는 시트입니다. 아직 맵이 없다면 <a href="#where-normal-maps-come-from">노멀 맵을 구하는 방법</a>을 참조하세요.</li>
+</ul>
+<p>기사로 단계를 따라 하려면 <a href="/guide/unity/2d-sprite-normal-maps/example.zip">예제 파일을 다운로드</a>하고, 압축을 푼 다음 파일을 프로젝트 창으로 드래그하세요. 기사에 맞는 광원 값은 <a href="#where-to-put-the-light">광원을 두는 위치</a>에 있습니다.</p>
+<h2 id="add-a-normal-map-to-a-sprite-in-unity">단계별로 스프라이트에 노멀 맵 추가하기</h2>
+<ol>
+<li>
+<p>프로젝트 창에서 노멀 맵을 선택합니다. 인스펙터에서 <strong>텍스처 타입</strong>(Texture Type) 필드를 <strong>노멀 맵</strong>(Normal map) 옵션으로 설정하고 <strong>적용</strong>(Apply) 버튼을 클릭합니다. <strong>그레이스케일에서 생성</strong>(Create from Grayscale) 체크박스는 흑백 하이트 맵용이므로 끈 상태로 둡니다.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/376"><img src="/guide/unity/2d-sprite-normal-maps/normal-map-import-eb99ef22.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/normal-map-import-eb99ef22.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/normal-map-import-eb99ef22.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="188" alt="노멀 맵을 선택한 인스펙터. 텍스처 타입은 노멀 맵이고, 그레이스케일에서 생성과 녹색 채널 플립은 꺼져 있습니다." loading="lazy"><i class="ring" style="left:3.3333%;top:48.9362%;width:96.6667%;height:13.8298%"></i></div></div><figcaption>설정 아래에 <a href="#only-pot-texture-can-be-compressed">POT 텍스처 경고</a>가 표시되어도 맵은 그대로 작동합니다.</figcaption></figure>
+</li>
+<li>
+<p>스프라이트 자체의 텍스처를 선택하고 인스펙터에서 <strong>스프라이트 에디터 열기</strong>(Open Sprite Editor) 버튼을 클릭합니다.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/578"><img src="/guide/unity/2d-sprite-normal-maps/open-sprite-editor-823fbe13.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/open-sprite-editor-823fbe13.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/open-sprite-editor-823fbe13.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="289" alt="스프라이트의 텍스처를 선택한 인스펙터. 텍스처 타입은 스프라이트(2D 및 UI)이고, 스프라이트 설정 사이에 스프라이트 에디터 열기 버튼이 있습니다." loading="lazy"><i class="ring" style="left:3.3333%;top:89.9654%;width:96.6667%;height:9.3426%"></i></div></div><figcaption>이 버튼은 텍스처 타입이 스프라이트(2D 및 UI)일 때 표시됩니다.</figcaption></figure>
+<p>스프라이트 에디터 창 왼쪽 위의 드롭다운에서 <strong>보조 텍스처</strong>(Secondary Textures) 옵션을 선택합니다.</p>
+<figure class="captures"><div class="shot" style="--own:380px"><div class="canvas" style="aspect-ratio:760/560"><img src="/guide/unity/2d-sprite-normal-maps/sprite-editor-dropdown-8c401030.380w.webp" srcset="/guide/unity/2d-sprite-normal-maps/sprite-editor-dropdown-8c401030.380w.webp 380w, /guide/unity/2d-sprite-normal-maps/sprite-editor-dropdown-8c401030.760w.webp 760w" sizes="(max-width: 860px) min(380px, 100vw - 2px), (max-width: 1347px) min(380px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(380px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="380" height="280" alt="왼쪽 위의 드롭다운을 연 스프라이트 에디터 창. 목록에 보조 텍스처가 있습니다." loading="lazy"><i class="ring" style="left:0.5263%;top:47.1429%;width:59.4737%;height:10.7143%"></i></div></div><figcaption>드롭다운에는 스프라이트 에디터, 또는 마지막으로 고른 항목이 표시됩니다.</figcaption></figure>
+</li>
+<li>
+<p><strong>보조 텍스처</strong> 패널에서 <strong>+</strong> 버튼을 클릭합니다. <strong>이름</strong>(Name) 필드에 <code>_NormalMap</code> 값을 입력합니다. 밑줄과 대문자 두 개도 그대로 입력해야 합니다. 노멀 맵을 <strong>텍스처</strong>(Texture) 필드로 드래그하거나, 필드 옆의 원을 클릭하고 맵을 더블 클릭합니다. 그런 다음 오른쪽 위의 <strong>적용</strong> 버튼을 클릭합니다.</p>
+<figure class="captures"><div class="shot" style="--own:760px"><div class="canvas" style="aspect-ratio:1520/1172"><img src="/guide/unity/2d-sprite-normal-maps/secondary-textures-3008fc27.760w.webp" srcset="/guide/unity/2d-sprite-normal-maps/secondary-textures-3008fc27.760w.webp 760w, /guide/unity/2d-sprite-normal-maps/secondary-textures-3008fc27.1520w.webp 1520w" sizes="(max-width: 860px) min(760px, 100vw - 2px), (max-width: 1347px) min(760px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(760px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="760" height="586" alt="항목이 하나 있는 스프라이트 에디터의 보조 텍스처 패널. 이름은 _NormalMap이고, 텍스처에는 기사의 노멀 맵이 들어 있습니다." loading="lazy"><i class="ring" style="left:59.6053%;top:51.3652%;width:36.1842%;height:4.4369%"></i></div></div><figcaption>스프라이트의 셰이더는 정확히 이 이름으로 맵을 찾습니다.</figcaption></figure>
+<p>아직 맵을 읽는 광원이 없으므로 스프라이트는 이전과 똑같이 보입니다.</p>
+</li>
+<li>
+<p>스프라이트가 씬에 없으면 씬 뷰로 드래그합니다. 계층 구조 창에서 마우스 오른쪽 버튼을 클릭하고 <strong>광원 &gt; 스폿 광원 2D</strong>(Light &gt; Spot Light 2D) 메뉴를 선택한 다음, 광원을 스프라이트의 한쪽 옆으로 옮깁니다. 인스펙터에서 <strong>반지름</strong>(Radius) 아래의 <strong>외부</strong>(Outer) 필드를 스프라이트의 높이보다 크게 올리고, 스프라이트 전체에 빛이 고르게 닿을 때까지 <strong>내부</strong>(Inner) 필드를 올립니다. 반지름이 보이지 않으면 <strong>스폿</strong>(Spot) 섹션을 엽니다.</p>
+<figure class="captures"><div class="shot" style="--own:857px"><div class="canvas" style="aspect-ratio:1714/1458"><img src="/guide/unity/2d-sprite-normal-maps/light-menu-c494192e.776w.webp" srcset="/guide/unity/2d-sprite-normal-maps/light-menu-c494192e.776w.webp 776w, /guide/unity/2d-sprite-normal-maps/light-menu-c494192e.1552w.webp 1552w" sizes="(max-width: 860px) min(857px, 100vw - 2px), (max-width: 1347px) min(857px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(857px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="857" height="729" alt="광원 메뉴를 연 계층 구조 창의 오른쪽 클릭 메뉴. 목록에 스폿 광원 2D가 있습니다." loading="lazy"><i class="ring" style="left:72.2287%;top:79.6982%;width:27.7713%;height:4.1152%"></i></div></div><figcaption>2D 광원은 광원 메뉴의 아래쪽 절반에 있습니다.</figcaption></figure>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/678"><img src="/guide/unity/2d-sprite-normal-maps/light-place-db89fc9a.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/light-place-db89fc9a.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/light-place-db89fc9a.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="339" alt="새 스폿 광원 2D를 선택한 인스펙터. Position 필드는 X -5.6, Y -0.5이고, 반지름은 내부 8, 외부 14입니다." loading="lazy"><i class="ring" style="left:3.3333%;top:93.5103%;width:96.6667%;height:6.4897%"></i></div></div><figcaption>기사의 광원입니다. 기사의 키는 11유닛이며, <a href="#where-to-put-the-light">스프라이트에 맞는 값</a>은 스프라이트의 높이로 정해집니다.</figcaption></figure>
+</li>
+<li>
+<p>광원의 <strong>Light 2D</strong> 컴포넌트에서 마지막 섹션인 <strong>노멀 맵</strong>(Normal Maps) 섹션을 열고 <strong>품질</strong>(Quality) 필드를 <strong>빠름</strong>(Fast) 옵션으로 설정합니다. 이제 스프라이트에서 광원 반대쪽을 향한 부분은 빛을 덜 받으므로, 이를 보충하도록 <strong>강도</strong>(Intensity) 필드를 올립니다.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/648"><img src="/guide/unity/2d-sprite-normal-maps/light-2d-e68dd1ce.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/light-2d-e68dd1ce.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/light-2d-e68dd1ce.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="324" alt="인스펙터의 Light 2D 컴포넌트. 컬러는 주황색, 강도는 3이고, 노멀 맵 섹션이 열려 있으며 품질은 빠름, 거리는 3입니다." loading="lazy"><i class="ring" style="left:3.3333%;top:85.1852%;width:96.6667%;height:8.0247%"></i></div></div><figcaption>그림의 광원은 강도가 3, 거리가 3입니다.</figcaption></figure>
+</li>
+<li>
+<p>계층 구조 창에서 <strong>Global Light 2D</strong> 게임 오브젝트를 선택하고 <strong>강도</strong> 필드를 1에서 0.5로 낮춥니다. 이 광원은 모든 스프라이트에 고르게 닿으며, 강도가 1이면 음영이 옅어져 잘 보이지 않습니다. 씬에 없으면 <strong>광원 &gt; 전역 광원 2D</strong>(Light &gt; Global Light 2D) 메뉴로 추가합니다. 그러지 않으면 그늘진 부분이 검은색이 됩니다.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/270"><img src="/guide/unity/2d-sprite-normal-maps/global-light-intensity-b0b97380.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/global-light-intensity-b0b97380.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/global-light-intensity-b0b97380.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="135" alt="인스펙터에 표시된 Global Light 2D의 Light 2D 컴포넌트. 광원 타입은 Global, 컬러는 회청색, 강도는 0.5입니다." loading="lazy"><i class="ring" style="left:3.3333%;top:48.1481%;width:96.6667%;height:19.2593%"></i></div></div><figcaption>회청색 컬러를 쓰면 그늘이 밤처럼 보입니다.</figcaption></figure>
+</li>
+<li>
+<p>스폿 광원 2D를 스프라이트의 반대쪽으로 옮깁니다. 음영이 광원을 따라 움직입니다.</p>
+<figure class="captures"><div class="row row-2" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.380w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.380w.webp 380w, /guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.760w.webp 760w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 379.95px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 36.1px) / 2 - 2px), min(400px, 379.95px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 36.1px) / 2 - 2px)" width="400" height="400" alt="화로와 그 광원이 왼쪽에 있는 기사. 갑옷에서 광원 쪽은 밝고, 반대쪽은 그늘져 있습니다." loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-light-right-cf69139d.scene.380w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-light-right-cf69139d.scene.380w.webp 380w, /guide/unity/2d-sprite-normal-maps/lit-light-right-cf69139d.scene.760w.webp 760w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 379.95px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 36.1px) / 2 - 2px), min(400px, 379.95px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 36.1px) / 2 - 2px)" width="400" height="400" alt="화로와 그 광원을 오른쪽으로 옮긴 같은 기사. 이제 갑옷의 그쪽이 밝고, 반대쪽은 그늘져 있습니다." loading="lazy"></div></div></div><figcaption>광원을 왼쪽과 오른쪽에 둔 같은 스프라이트. 화로는 광원이 있는 자리에 서 있습니다.</figcaption></figure>
+</li>
+</ol>
+<p>음영이 흐릿해 보이면 <a href="#the-shading-is-soft">렌더 스케일</a>을 올리세요.</p>
+<p>기사는 dark_igorek의 <a target="_blank" href="https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd">The Forgotten Knight</a>이며, <a target="_blank" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 라이선스를 따릅니다. <code>credits.txt</code>에 있는 문구로 원작자를 표기하면, 판매하는 게임을 포함해 직접 만드는 프로젝트에서 기사를 쓸 수 있습니다. 다운로드의 나머지 파일은 표기가 필요 없습니다.</p>
+<h2 id="where-to-put-the-light">광원을 두는 위치</h2>
+<p>광원은 스프라이트 옆, 스프라이트 높이의 절반쯤 떨어진 곳에 두세요. 값은 스프라이트의 크기에 따라 달라지며, 기사는 11유닛입니다.</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="where-to-put-the-light"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">설정</th><th role="columnheader" scope="col">모든 스프라이트</th><th role="columnheader" scope="col">0, 0에 있는 기사</th><th role="columnheader" scope="col">키가 2유닛인 캐릭터</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>Position</strong> X 값</td><td role="cell" data-label="모든 스프라이트">옆으로 스프라이트 높이의 절반</td><td role="cell" data-label="0, 0에 있는 기사">-5.6</td><td role="cell" data-label="키가 2유닛인 캐릭터">-1</td></tr>
+<tr role="row"><td role="cell"><strong>Position</strong> Y 값</td><td role="cell" data-label="모든 스프라이트">가운데보다 조금 아래</td><td role="cell" data-label="0, 0에 있는 기사">-0.5</td><td role="cell" data-label="키가 2유닛인 캐릭터">-0.1</td></tr>
+<tr role="row"><td role="cell"><strong>내부(Inner)</strong></td><td role="cell" data-label="모든 스프라이트">스프라이트 높이의 4분의 3</td><td role="cell" data-label="0, 0에 있는 기사">8</td><td role="cell" data-label="키가 2유닛인 캐릭터">1.5</td></tr>
+<tr role="row"><td role="cell"><strong>외부(Outer)</strong></td><td role="cell" data-label="모든 스프라이트">스프라이트 높이의 1과 3분의 1배</td><td role="cell" data-label="0, 0에 있는 기사">14</td><td role="cell" data-label="키가 2유닛인 캐릭터">2.7</td></tr>
+<tr role="row"><td role="cell"><strong>거리(Distance)</strong></td><td role="cell" data-label="모든 스프라이트">광원에서 스프라이트까지 거리의 절반</td><td role="cell" data-label="0, 0에 있는 기사">3</td><td role="cell" data-label="키가 2유닛인 캐릭터">0.5</td></tr>
+</tbody>
+</table></div>
+<p>그림에서 광원의 컬러는 <code>FFA050</code>, Global Light 2D의 컬러는 <code>8E9BC4</code>입니다. 기사 전체가 보이도록 메인 카메라의 <strong>크기</strong>(Size) 필드를 7.2로 설정하세요.</p>
+<h3 id="normal-map-distance">거리: 음영의 세기</h3>
+<p><strong>품질</strong>(Quality) 필드 아래의 <strong>거리</strong>(Distance) 필드는 노멀 맵 계산에서 광원이 스프라이트 앞쪽으로 얼마나 떨어져 있는지 정합니다. 광원 자체는 움직이지 않으며, 광원의 Z축 위치는 결과를 바꾸지 않습니다.</p>
+<figure class="captures"><div class="row row-3" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/distance-near-6081774a.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/distance-near-6081774a.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/distance-near-6081774a.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="같은 광원 아래 거리가 0.5인 기사. 갑옷에서 광원을 향한 부분은 밝고, 더 많은 부분이 짙은 그늘에 있습니다." loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="거리가 3인 기사. 갑옷에서 광원 쪽은 밝고, 먼 쪽은 그늘져 있습니다." loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/distance-far-2d47824b.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/distance-far-2d47824b.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/distance-far-2d47824b.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="거리가 10인 기사. 기사 대부분이 밝고, 음영이 부드럽습니다." loading="lazy"></div></div></div><figcaption>거리가 0.5, 3, 10인 같은 광원. 거리가 작으면 빛이 입체를 비스듬히 훑고, 크면 입체가 평평해집니다.</figcaption></figure>
+<p>거리는 씬의 유닛 단위이며, 새 광원의 값은 3입니다. 키가 2유닛인 캐릭터에게 3은 한참 앞쪽이므로, 값을 낮추기 전까지 음영이 약합니다.</p>
+<h2 id="fast-or-accurate">빠름(Fast) 또는 Accurate</h2>
+<p><strong>빠름</strong>(Fast) 옵션을 쓰세요. 데스크톱 GPU에서는 <strong>Accurate</strong> 옵션과 같은 그림을 그리면서 작업은 더 적습니다. 위 씬에서 255단계 중 1단계보다 크게 다른 픽셀은 없습니다. 휴대폰에서는 둘이 다를 수 있으므로 휴대폰에서 비교하세요. 입체에 음영을 넣는 모든 광원에는 같은 품질을 쓰세요. 섞어 쓰는 게임은 품질마다 셰이더 배리언트를 불러옵니다.</p>
+<p>Global Light 2D에는 <strong>노멀 맵</strong>(Normal Maps) 섹션이 없습니다. 빛이 특정 방향에서 오지 않으므로, 음영을 넣으려면 스폿, 자유형, 스프라이트 광원 중 하나가 필요합니다.</p>
+<h2 id="texture-type-for-a-sprite-normal-map">노멀 맵의 텍스처 타입은 노멀 맵, 스프라이트, 기본 중 무엇입니까?</h2>
+<p><strong>노멀 맵</strong>(Normal map) 옵션을 쓰세요. 스프라이트 타입이어야 하는 것은 스프라이트 자체의 텍스처뿐입니다. <strong>스프라이트(2D 및 UI)</strong>(Sprite (2D and UI)) 옵션이나 <strong>기본</strong>(Default) 옵션으로 두면 Unity가 맵을 컬러 이미지로 읽어 값을 변환하므로, 모든 표면이 잘못된 방향으로 기울고 스프라이트가 어두워집니다.</p>
+<p>일부 가이드는 이 변환을 끄는 <strong>sRGB(컬러 텍스처)</strong>(sRGB (Color Texture)) 체크박스를 끄라고 안내합니다. 노멀 맵 타입은 값을 변환하지 않으므로 이 체크박스가 없습니다.</p>
+<h3 id="only-pot-texture-can-be-compressed">Only POT texture can be compressed if mip-maps are enabled 경고</h3>
+<p>이 경고는 맵의 너비나 높이가 512나 1024 같은 2의 거듭제곱이 아니라는 뜻입니다. 맵은 작동하지만 Unity가 압축하지 않고 저장하므로 메모리를 더 차지합니다. 이를 해결하려면 맵의 임포트 설정에서 <strong>고급</strong>(Advanced) 섹션을 열고 <strong>Generate Mipmap</strong> 체크박스를 끈 다음 <strong>적용</strong>(Apply) 버튼을 클릭하세요. 그러면 두 변이 모두 4의 배수일 때 Unity가 맵을 압축합니다. 기사의 맵은 2.3MB에서 437KB로 줄고 모습은 그대로입니다.</p>
+<h2 id="where-normal-maps-come-from">스프라이트용 노멀 맵을 구하는 방법</h2>
+<p id="what-a-sprite-normal-map-stores">노멀 맵은 픽셀마다 표면이 향하는 방향을 담습니다. 빨간색은 오른쪽으로 기운 정도, 초록색은 위로 기운 정도, 파란색은 보는 사람을 향한 정도이므로, 평평한 표면은 연한 파란색 #8080FF입니다. 노멀 맵을 만드는 방법은 다음 세 가지입니다:</p>
+<ul>
+<li><strong>하이트 맵에서 만들기.</strong> 스프라이트의 입체를 회색으로 칠하되, 높은 곳일수록 밝게 칠하세요. <strong>텍스처 타입</strong>(Texture Type) 필드를 <strong>노멀 맵</strong>(Normal map) 옵션으로 두고 <strong>그레이스케일에서 생성</strong>(Create from Grayscale) 체크박스를 켜서 임포트하세요. Laigter 같은 무료 도구는 이 대신 그림에서 입체를 추측합니다.</li>
+<li><strong>직접 그리기.</strong> 방향 자체를 칠하세요. Krita에는 이를 위한 Tangent Normal 브러시가 있습니다. 애니메이션이 있는 캐릭터는 프레임마다 맵이 필요합니다.</li>
+<li><strong>3D 모델에서 만들기.</strong> 스프라이트가 모델을 렌더한 것이라면 같은 카메라로 모델의 노멀을 렌더하세요. 그러면 각 프레임의 맵이 그 프레임과 꼭 맞습니다. 블렌더의 Normal 패스는 방향을 월드 공간에서 -1~1로 담습니다. 방향을 카메라 뷰 기준으로 변환한 다음, 절반으로 줄이고 0.5를 더해 컬러로 만드세요. 유료 에셋 스토어 패키지인 <a href="/guide/sunforge/ko/baked-textures/" hreflang="ko">Sun Forge</a>는 3D 모델을 스프라이트 시트로 베이크하고, 시트마다 노멀 맵을 함께 만듭니다. 이 페이지에 나오는 기사의 노멀 맵도 이렇게 베이크했습니다.</li>
+</ul>
+<h2 id="flip-or-rotate-a-sprite-with-a-normal-map">노멀 맵이 있는 스프라이트 뒤집기와 회전</h2>
+<p>캐릭터를 돌려세우려면 Sprite Renderer 컴포넌트의 <strong>플립</strong>(Flip) 필드에서 X를 켜세요. X 플립, Y 플립, Z축 회전은 모두 음영을 올바르게 유지합니다. 다른 두 방법은 음영을 망가뜨립니다:</p>
+<ul>
+<li><strong>음수 Scale X</strong> 값은 음영의 위아래를 바꾸므로, 스프라이트 위의 광원이 아랫면을 비춥니다.</li>
+<li><strong>Y축을 중심으로 한 180도 회전</strong>은 스프라이트의 뒷면을 광원 쪽으로 돌리므로, 스프라이트가 받는 빛이 약 6분의 1로 줄어듭니다.</li>
+</ul>
+<h2 id="sprite-sheets-animations-and-atlases">스프라이트 시트, 애니메이션, 아틀라스, Tilemap</h2>
+<ul>
+<li><strong>스프라이트 시트.</strong> 시트의 텍스처에 맵을 한 번만 추가하세요. 시트에서 잘라 낸 모든 스프라이트에 그 맵이 쓰입니다.</li>
+<li><strong>애니메이션.</strong> 따로 할 일은 없습니다. 애니메이션이 스프라이트를 바꾸면 맵도 함께 바뀝니다.</li>
+<li><strong>스프라이트 아틀라스.</strong> Unity는 노멀 맵을 별도의 아틀라스로 패킹합니다. 함께 패킹하는 모든 스프라이트에 같은 보조 텍스처를 주세요. 그러지 않으면 패킹된 맵에 빈 공간이 생깁니다.</li>
+<li><strong>Tilemap.</strong> 타일의 스프라이트도 같은 방식으로 맵을 받습니다.</li>
+</ul>
+<h2 id="the-mask-texture-masktex">마스크 맵, _MaskTex</h2>
+<p>2D 광원이 읽는 다른 텍스처는 마스크이며, 빛이 닿을 수 있는 곳을 정합니다. 림 조명이나, 갑옷에만 생기는 반짝임에 씁니다. <strong>텍스처 타입</strong>(Texture Type) 필드를 <strong>기본</strong>(Default) 옵션으로 두고 <strong>sRGB(컬러 텍스처)</strong>(sRGB (Color Texture)) 체크박스를 끈 상태로 임포트한 다음, <strong>보조 텍스처</strong>(Secondary Textures) 패널에 <code>_MaskTex</code> 이름으로 추가하세요. 그러면 <strong>블렌드 스타일</strong>(Blend Style) 필드가 <strong>Multiply with Mask (R)</strong> 옵션이나 <strong>Additive with Mask (R)</strong> 옵션인 광원은 마스크에 빨간색이 있는 곳만 비춥니다.</p>
+<h2 id="add-normal-maps-to-many-sprites-with-a-script">스크립트로 여러 스프라이트에 노멀 맵 추가하기</h2>
+<p>이 스크립트를 <code>Editor</code> 폴더에 저장하고, 스프라이트의 텍스처를 선택한 다음 <strong>에셋 &gt; Add Normal Maps</strong>(Assets &gt; Add Normal Maps) 메뉴를 선택하세요. 각 텍스처는 옆에 있는 텍스처 중 이름 끝이 <code>_Normal</code>인 텍스처를 노멀 맵으로 받습니다.</p>
+<pre tabindex="0" translate="no"><code>using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+static class NormalMapMenu
+{
+    [MenuItem("Assets/Add Normal Maps")]
+    static void AddNormalMaps()
+    {
+        foreach (Texture2D texture in Selection.GetFiltered&lt;Texture2D&gt;(SelectionMode.Assets))
+        {
+            // Knight.png gets Knight_Normal.png.
+            string path = AssetDatabase.GetAssetPath(texture);
+            string mapPath = Path.ChangeExtension(path, null) + "_Normal" + Path.GetExtension(path);
+
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            var mapImporter = AssetImporter.GetAtPath(mapPath) as TextureImporter;
+            if (importer == null || mapImporter == null)
+                continue;
+
+            mapImporter.textureType = TextureImporterType.NormalMap;
+            mapImporter.SaveAndReimport();
+
+            // This replaces any secondary textures the sprite's texture already has.
+            importer.secondarySpriteTextures = new[]
+            {
+                new SecondarySpriteTexture { name = "_NormalMap", texture = AssetDatabase.LoadAssetAtPath&lt;Texture2D&gt;(mapPath) }
+            };
+            importer.SaveAndReimport();
+        }
+    }
+}</code></pre>
+<p>스크립트는 광원의 품질과 거리를 <code>Light2D.normalMapQuality</code> 프로퍼티와 <code>Light2D.normalMapDistance</code> 프로퍼티로 읽을 수 있지만, 설정할 수는 없습니다. 게임이 만드는 광원은 그 프리팹에서 설정하세요.</p>
+<p>직접 만든 Sprite Lit 셰이더 그래프에서는 <strong>Reference</strong> 필드가 <code>_NormalMap</code>인 Texture2D 프로퍼티를 추가하고, 노멀 맵으로 샘플링한 다음 <strong>Normal (Tangent Space)</strong> 블록에 연결하세요.</p>
+<h2 id="what-a-normal-map-cannot-do-alone">한계와 비용</h2>
+<ul>
+<li><strong>음영만 생깁니다.</strong> Unity의 2D 광원은 반짝이는 하이라이트를 더하지 않으므로, 강철과 천이 빛을 똑같이 받습니다. 노멀 맵은 그림자도 드리우지 않습니다. 그림자는 다음 가이드를 참조하세요: <a href="/ko/guide/unity/2d-shadows-top-down/">유니티 2D 그림자: 탑다운과 사이드 뷰 게임</a>. <a href="/guide/sunforge/ko/your-sprites/" hreflang="ko">Sun Forge</a>의 조명은 직접 그린 스프라이트에 하이라이트와 그림자를 모두 더합니다. 지정한 색은 금속처럼 반짝이고, 탑다운이나 아이소메트릭 씬에서는 서 있는 스프라이트가 그림자를 드리웁니다.</li>
+<li>스프라이트의 텍스처와 같은 크기의 <strong>텍스처 하나</strong>가 더 필요하고, 이런 광원이 닿는 정렬 레이어의 모든 스프라이트를 한 번 더 그립니다. 보조광으로만 쓰는 광원은 품질을 <strong>사용 안 함</strong>(Disabled) 옵션으로 두세요.</li>
+</ul>
+<h2 id="why-a-unity-sprite-normal-map-does-not-work">스프라이트 노멀 맵이 작동하지 않는 이유</h2>
+<h3 id="spot-light-2d-is-grayed-out">회색으로 비활성화된 스폿 광원 2D 또는 광원의 경고</h3>
+<p>"2D 렌더러 데이터는 유니버설 렌더 파이프라인 에셋 또는 카메라에 할당되어야 합니다."("2D renderer data must be assigned to your universal render pipeline asset or camera.") 경고는 프로젝트가 2D 렌더러를 쓰지 않는다는 뜻입니다. 2D 렌더러 없이는 어떤 2D 광원도 작동하지 않습니다.</p>
+<h3 id="the-light-does-not-light-the-sprite">스프라이트를 전혀 비추지 않는 광원</h3>
+<p>노멀 맵이 원인이 아닙니다. 다음 가이드를 참조하세요: <a href="/ko/guide/unity/2d-lights-not-working/">유니티 2D 광원이 적용되지 않을 때: 확인할 사항</a>.</p>
+<h3 id="the-sprite-is-lit-but-flat">빛은 받지만 입체감이 없는 스프라이트</h3>
+<ol>
+<li>이 광원의 <strong>품질</strong>(Quality) 필드가 사용 안 함(Disabled) 옵션이거나, 광원이 전역 광원입니다. 품질은 광원마다 따로 설정합니다.</li>
+<li><strong>이름이 <code>_NormalMap</code> 그대로가 아닙니다.</strong> <code>_Normal</code>, <code>NormalMap</code>, <code>_normalmap</code> 이름은 아무 효과가 없습니다.</li>
+<li><strong>맵이 이 텍스처에 없습니다.</strong> Sprite Renderer 컴포넌트의 <strong>스프라이트</strong>(Sprite) 필드를 클릭해 스프라이트를 가져온 텍스처를 찾고, 그 텍스처의 <strong>보조 텍스처</strong>(Secondary Textures) 패널을 확인하세요. <strong>적용</strong>(Apply) 버튼을 클릭하기 전까지는 아무것도 저장되지 않습니다.</li>
+<li><strong>머티리얼이 노멀 맵을 무시합니다.</strong> Sprite Renderer 컴포넌트의 <strong>머티리얼</strong>(Material) 필드를 Sprite-Lit-Default 머티리얼로 설정하세요.</li>
+<li><strong>Global Light 2D가 너무 밝거나,</strong> <strong>거리</strong>(Distance) 필드 값이 스프라이트에 비해 너무 큽니다. 둘 다 낮추세요.</li>
+</ol>
+<h3 id="the-shading-is-on-the-wrong-side">잘못된 쪽에 생긴 음영 또는 어두워진 스프라이트</h3>
+<ul>
+<li><strong>광원이 위에 있으면 어둡고, 광원이 왼쪽 아래에 있을 때 가장 밝습니다.</strong> 맵의 <strong>텍스처 타입</strong>(Texture Type) 필드가 <strong>노멀 맵</strong>(Normal map) 옵션이 아닙니다.</li>
+<li><strong>위아래가 뒤바뀌고 좌우는 올바릅니다.</strong> 맵은 DirectX(Y-) 방식용이고, Unity는 OpenGL(Y+) 방식을 기대합니다. 맵의 임포트 설정에서 <strong>녹색 채널 플립</strong>(Flip Green Channel) 체크박스를 켜고 <strong>적용</strong> 버튼을 클릭하세요.</li>
+<li><strong>캐릭터가 돌아설 때 잘못됩니다.</strong> 음수 Scale 값이나 회전 대신 <a href="#flip-or-rotate-a-sprite-with-a-normal-map">X 플립</a>을 쓰세요.</li>
+<li><strong>외곽선을 따라 엠보싱된 것처럼 보입니다.</strong> <strong>그레이스케일에서 생성</strong>(Create from Grayscale) 체크박스를 끄세요.</li>
+<li><strong>품질을 켜자 어두워졌습니다.</strong> 정상입니다. 광원의 <strong>강도</strong>(Intensity) 필드를 올리세요. 광원 쪽으로 기운 가장자리만 밝다면 <strong>거리</strong> 필드를 올리세요.</li>
+</ul>
+<figure class="captures"><div class="row row-3" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-light-above-eeff6398.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-light-above-eeff6398.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/lit-light-above-eeff6398.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="바로 위에 광원이 있고 맵이 올바른 기사. 투구 윗부분과 어깨는 밝고, 아래를 향한 부분은 그늘져 있습니다." loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/wrong-texture-type-9417573f.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/wrong-texture-type-9417573f.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/wrong-texture-type-9417573f.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="같은 광원 아래, 맵의 텍스처 타입을 스프라이트(2D 및 UI)로 둔 기사. 투구 윗부분을 포함해 기사 전체가 더 어둡습니다." loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/wrong-green-channel-8e73bc48.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/wrong-green-channel-8e73bc48.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/wrong-green-channel-8e73bc48.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="같은 광원 아래, 맵의 초록색 채널이 위아래로 뒤집힌 기사. 아래를 향한 부분이 밝고, 투구 윗부분은 더 어둡습니다." loading="lazy"></div></div></div><figcaption>기사 바로 위의 광원. 왼쪽: 올바른 맵. 가운데: 텍스처 타입이 스프라이트(2D 및 UI)인 맵. 오른쪽: 초록색 채널이 위아래로 뒤집힌 맵.</figcaption></figure>
+<h3 id="the-shading-is-soft">부드럽거나 흐릿한 음영</h3>
+<p>새 프로젝트는 2D 광원을 화면 해상도의 절반으로 그립니다. 2D 렌더러 에셋(새 프로젝트에서는 <code>Assets/Settings/Renderer2D</code>)을 선택하고 <strong>렌더 스케일</strong>(Render Scale) 필드를 0.5에서 1로 올리세요. 그러면 이 렌더러를 쓰는 모든 씬에서 광원 텍스처의 픽셀이 네 배가 됩니다.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/640"><img src="/guide/unity/2d-sprite-normal-maps/render-scale-c829ee5a.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/render-scale-c829ee5a.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/render-scale-c829ee5a.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(420px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="420" height="320" alt="인스펙터의 2D 렌더러 에셋. 광원 렌더 텍스처 아래에서 렌더 스케일은 1입니다." loading="lazy"><i class="ring" style="left:3.3333%;top:85.0000%;width:96.6667%;height:8.1250%"></i></div></div><figcaption>렌더 스케일은 광원 렌더 텍스처 아래에 있습니다.</figcaption></figure>
+<h3 id="works-in-the-editor-not-in-a-build">에디터에서는 작동하고 빌드에서는 작동하지 않는 노멀 맵</h3>
+<p>빌드에서, 프리팹 안의 광원처럼 게임이 실행 중에 만드는 광원 아래에서 스프라이트가 평평하거나 마젠타색으로 보입니다. <strong>편집 &gt; 프로젝트 설정 &gt; 그래픽스</strong>(Edit &gt; Project Settings &gt; Graphics) 창을 열고 <strong>Pipeline Specific Settings &gt; URP &gt; Additional Shader Stripping Settings</strong> 섹션에서 <strong>Strip 2D Unused Variants</strong> 체크박스를 찾으세요. 이 체크박스가 켜져 있으면 빌드는 씬의 광원이 쓰는 광원 셰이더만 남깁니다. 체크박스를 끄거나, 같은 설정의 비활성 광원을 씬 하나에 두세요. 프로젝트에 이 체크박스가 없다면 이 설정은 원인이 아닙니다.</p>
+<h3 id="the-shading-does-not-line-up">스프라이트와 맞지 않는 음영</h3>
+<p>Unity는 스프라이트의 텍스처와 같은 위치에서 맵을 읽습니다. 맵을 텍스처와 정확히 같은 크기로, 모든 프레임을 같은 위치에 두고 다시 내보내세요.</p>
+<h2 id="unity-manual">Unity 매뉴얼</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/secondary-textures">URP에서 스프라이트에 노멀 맵이나 마스크 맵 추가</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sprite-editor-window-reference/secondary-textures-editor-reference">스프라이트 에디터 창의 보조 텍스처 탭 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/textures/textures-reference/texture-type-normal-map">노멀 맵 텍스처 임포트 설정 창 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2dlight-properties">URP의 Light 2D 컴포넌트 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2drenderer-data-overview">URP의 2D 렌더러 에셋 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2d-light-batching-debugger">URP에서 2D 광원 최적화</a></li>
+<li><a target="_blank" href="https://learn.unity.com/course/2d-lighting-for-pixel-art/tutorial/make-normal-maps-affect-the-scene">노멀 맵을 씬에 적용하기</a>, 림 조명까지 다루는 Unity Learn 강의</li>
+</ul></article><div class="doors read-next"><a class="door" href="/ko/guide/unity/2d-day-night-cycle/"><span class="label">조명</span><b>낮과 밤</b><span>Global Light 2D를 제어하는 스크립트 하나, 해 질 녘에 서서히 켜지는 램프, 지면의 구름 그림자를 다룹니다.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="바닥글">
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ko/credits/">크레딧</a><span class="languages" role="group" aria-label="언어"><a href="/guide/unity/2d-sprite-normal-maps/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-sprite-normal-maps/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-sprite-normal-maps/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ko/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

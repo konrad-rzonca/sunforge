@@ -1,0 +1,4 @@
+<img src="/features/knight-page-normal.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="騎士の法線マップ">
+<img src="/features/knight-page-mask.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="騎士のマスク">
+<img src="/features/knight-page-geometry-texture.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="騎士のジオメトリテクスチャ">
+<img src="/features/knight-page-emission.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="発光する部分以外は黒い、騎士のエミッションテクスチャ">

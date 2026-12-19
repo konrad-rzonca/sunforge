@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니티에서 스프라이트 시트 자르기 | Sun Forge</title>
+<meta name="description" content="유니티에서 스프라이트 시트를 자르는 다섯 단계를 그림과 함께 설명합니다. 알맞은 분할 타입, 패딩과 오프셋의 역할, 분할(Slice) 버튼이 비활성화되는 이유를 다룹니다.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ko/guide/unity/slice-sprite-sheet/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ko/guide/unity/slice-sprite-sheet/">
+<meta property="og:title" content="유니티에서 스프라이트 시트 자르기 | Sun Forge">
+<meta property="og:description" content="유니티에서 스프라이트 시트를 자르는 다섯 단계를 그림과 함께 설명합니다. 알맞은 분할 타입, 패딩과 오프셋의 역할, 분할(Slice) 버튼이 비활성화되는 이유를 다룹니다.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unity 스프라이트 에디터에 연 Knight_Attack 스프라이트 시트와 기사가 검을 휘두르는 16프레임. 빨간 선이 시트를 같은 크기의 셀로 나누고, 그 아래에 Unity가 처음 분할한 고르지 않은 흰색 사각형이 보입니다.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "유니티에서 스프라이트 시트 자르기", "description": "유니티에서 스프라이트 시트를 자르는 다섯 단계를 그림과 함께 설명합니다. 알맞은 분할 타입, 패딩과 오프셋의 역할, 분할(Slice) 버튼이 비활성화되는 이유를 다룹니다.", "image": ["https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/ko/guide/unity/slice-sprite-sheet/", "inLanguage": "ko"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/ko/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "스프라이트", "item": "https://sunforgetools.com/ko/guide/unity/#sprites"}, {"@type": "ListItem", "position": 3, "name": "스프라이트 시트 자르기", "item": "https://sunforgetools.com/ko/guide/unity/slice-sprite-sheet/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="사이트 메뉴">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">기능</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ko/#features">모든 기능</a>
+<a href="/ko/sprite-baker/">스프라이트 베이커</a>
+<a href="/ko/2d-lighting/">2D 조명</a>
+</div>
+</div>
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<button type="button" class="support" popovertarget="support-address">지원</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a><div class="languages" role="group" aria-label="언어"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="언어"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="가이드의 각 부분"><a href="/guide/sunforge/ko/" hreflang="ko"><span translate="no">Sun Forge</span></a><a href="/ko/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>검색</span><input type="search" placeholder="검색" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="일치하는 항목이 없습니다." hidden></div></div><details open><summary>목차</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="목차"><ul><li><a href="/ko/guide/unity/">개요</a></li></ul><p class="label">스프라이트</p><ul><li><a href="/ko/guide/unity/slice-sprite-sheet/" aria-current=page>스프라이트 시트 자르기</a></li></ul><p class="label">조명</p><ul><li><a href="/ko/guide/unity/2d-lights-not-working/">작동하지 않는 2D 광원</a></li><li><a href="/ko/guide/unity/2d-sprite-normal-maps/">스프라이트 노멀 맵</a></li><li><a href="/ko/guide/unity/2d-day-night-cycle/">낮과 밤</a></li><li><a href="/ko/guide/unity/2d-fog-and-mist/">안개</a></li></ul><p class="label">그림자</p><ul><li><a href="/ko/guide/unity/2d-shadows-top-down/">2D 스프라이트 그림자</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ko/guide/unity/3d-models-to-2d-sprites/">3D 모델을 2D 스프라이트로</a></li><li><a href="/ko/guide/unity/8-directional-sprites/">8방향 스프라이트</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-slice-sprite-sheet"><div class="reading"><div class="head"><nav class="crumbs" aria-label="이동 경로"><ol><li><a href="/ko/guide/unity/">Unity 2D</a></li><li><a href="/ko/guide/unity/#sprites">스프라이트</a></li><li aria-current="page">스프라이트 시트 자르기</li></ol></nav><h1>유니티에서 스프라이트 시트 자르기</h1><p class="lead">Unity에서 스프라이트 시트를 자르려면 이미지를 선택하고, 인스펙터에서 <strong>스프라이트 모드</strong>(Sprite Mode) 필드를 <strong>다중</strong>(Multiple) 옵션으로 설정한 다음 <strong>스프라이트 에디터 열기</strong>(Open Sprite Editor) 버튼을 클릭하세요. <strong>분할</strong>(Slice) 메뉴를 열고 <strong>타입</strong>(Type) 필드를 <strong>Grid By Cell Size</strong> 옵션으로 설정한 뒤, 프레임 하나의 크기를 입력하고 <strong>분할</strong> 버튼과 <strong>적용</strong>(Apply) 버튼을 차례로 클릭하세요. 이제 각 프레임이 별도의 스프라이트가 됩니다.</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.798w.webp" srcset="/guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.798w.webp 798w, /guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="Unity 스프라이트 에디터에 연 Knight_Attack 스프라이트 시트와 기사가 검을 휘두르는 16프레임. 빨간 선이 시트를 같은 크기의 셀로 나누고, 그 아래에 Unity가 처음 분할한 고르지 않은 흰색 사각형이 보입니다." fetchpriority="high" elementtiming="first"></div></div><figcaption>빨간 선은 Unity가 곧 분할할 그리드입니다.</figcaption></figure></div><nav class="onpage" aria-label="이 페이지의 내용"><details open><summary>이 페이지의 내용</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#slice-a-sprite-sheet-step-by-step">스프라이트 시트를 단계별로 분할하기</a></li><li><a href="#automatic-grid-by-cell-size-or-grid-by-cell-count">자동(Automatic), Grid By Cell Size, Grid By Cell Count</a></li><li><a href="#padding-and-offset">패딩(Padding)과 오프셋(Offset): 간격이나 테두리가 있는 시트</a></li><li><a href="#automatic-slicing">자동 분할: 크기가 서로 다른 스프라이트</a></li><li><a href="#cut-resize-or-delete-one-sprite-by-hand">직접 분할하기: 스프라이트 하나 추가, 크기 조정, 삭제</a></li><li><a href="#slice-again-without-breaking-animations">애니메이션을 깨뜨리지 않고 다시 분할하기</a></li><li><a href="#slice-many-sprite-sheets-with-a-script">스크립트로 여러 스프라이트 시트 분할하기</a></li><li><a href="#slice-is-grayed-out-or-slicing-goes-wrong">분할(Slice) 버튼이 비활성화되거나 분할이 잘못될 때: 확인할 사항</a></li><li><a href="#unity-manual">Unity 매뉴얼</a></li></ul></details></nav><article class="doc"><p>시트 분할은 자르기나 나누기라고도 하며, 이미지 파일을 바꾸지 않습니다. Unity는 스프라이트마다 사각형 하나를 이미지의 임포트 설정에 저장하므로, 언제든 스프라이트 하나를 옮기거나 시트 전체를 다시 분할할 수 있습니다.</p>
+<h2 id="slice-a-sprite-sheet-step-by-step">스프라이트 시트를 단계별로 분할하기</h2>
+<p>예제는 기사가 검을 휘두르는 동작으로, 280 x 308픽셀 프레임 16개가 4열 4행으로 놓여 있습니다. 예제로 따라 하려면 <a href="/guide/unity/slice-sprite-sheet/example.zip">예제 파일</a>을 다운로드하고, 압축을 푼 다음 파일을 프로젝트 창으로 드래그하세요.</p>
+<ol>
+<li>
+<p>프로젝트 창에서 스프라이트 시트를 선택합니다. 인스펙터에서 <strong>텍스처 타입</strong>(Texture Type) 필드를 <strong>스프라이트(2D 및 UI)</strong>(Sprite (2D and UI)) 옵션으로, <strong>스프라이트 모드</strong>(Sprite Mode) 필드를 <strong>다중</strong>(Multiple) 옵션으로 설정하고, 설정 아래의 <strong>적용</strong>(Apply) 버튼을 클릭합니다. 2D 프로젝트라면 보통 두 설정이 이미 되어 있습니다.</p>
+<figure class="captures"><div class="shot" style="--own:520px"><div class="canvas" style="aspect-ratio:1040/1128"><img src="/guide/unity/slice-sprite-sheet/import-settings-aa930ee2.520w.webp" srcset="/guide/unity/slice-sprite-sheet/import-settings-aa930ee2.520w.webp 520w, /guide/unity/slice-sprite-sheet/import-settings-aa930ee2.1040w.webp 1040w" sizes="(max-width: 860px) min(520px, 100vw - 2px), (max-width: 1347px) min(520px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(520px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="520" height="564" alt="Knight_Attack 이미지의 Unity 인스펙터. 텍스처 타입은 스프라이트(2D 및 UI)이고, 원으로 표시한 스프라이트 모드는 다중입니다. 몇 줄 아래에 넓은 스프라이트 에디터 열기 버튼이 있고, 맨 아래 최대 크기와 압축 아래에 되돌리기 버튼과 적용 버튼이 있습니다." loading="lazy"><i class="ring" style="left:2.6923%;top:24.8227%;width:97.3077%;height:4.6099%"></i></div></div><figcaption>다중은 이미지 하나에 스프라이트가 둘 이상 있다는 뜻입니다.</figcaption></figure>
+</li>
+<li>
+<p>스프라이트 모드 몇 줄 아래에 있는 <strong>스프라이트 에디터 열기</strong>(Open Sprite Editor) 버튼을 클릭합니다. 3D 템플릿으로 만든 프로젝트처럼 버튼에 <strong>2D 스프라이트 패키지 설치</strong>(Install 2D Sprite Package)라고 표시되어 있으면 그 버튼을 클릭합니다. Unity가 스프라이트 에디터를 설치하고 엽니다.</p>
+</li>
+<li>
+<p>스프라이트 에디터 툴바에서 <strong>분할</strong>(Slice) 버튼을 클릭합니다. 열린 메뉴에서 <strong>타입</strong>(Type) 필드를 <strong>Grid By Cell Size</strong> 옵션으로, <strong>픽셀 크기</strong>(Pixel Size) 필드를 프레임 하나의 너비와 높이로 설정합니다. 예제에서는 280과 308입니다.</p>
+<figure class="captures"><div class="shot" style="--own:640px"><div class="canvas" style="aspect-ratio:1280/1940"><img src="/guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.640w.webp" srcset="/guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.640w.webp 640w, /guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.1280w.webp 1280w" sizes="(max-width: 860px) min(640px, 100vw - 2px), (max-width: 1347px) min(640px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(640px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="640" height="970" alt="시트 위에 분할 메뉴를 연 스프라이트 에디터. 타입은 Grid By Cell Size, 원으로 표시한 픽셀 크기는 280 x 308이며, 빨간 선이 시트를 같은 크기의 셀 16개로 나눠 셀마다 기사가 하나씩 있고, 그 아래에 첫 분할의 흰색 사각형이 보입니다." loading="lazy"><i class="ring" style="left:19.3750%;top:8.8660%;width:47.0312%;height:2.6804%"></i></div></div><figcaption>각 프레임이 빨간 셀 하나 안에 온전히 들어가야 합니다. 흰색 사각형은 Unity가 스스로 만든 첫 분할이며, 직접 분할하면 대체됩니다.</figcaption></figure>
+<p>프레임 크기는 모르지만 열과 행의 수를 안다면 대신 <strong>Grid By Cell Count</strong> 옵션을 고르세요. 빨간 선이 프레임을 가로지르면 시트에 <a href="#padding-and-offset">간격이나 테두리</a>가 있는 것입니다.</p>
+</li>
+<li>
+<p>메뉴 아래쪽의 <strong>분할</strong>(Slice) 버튼을 클릭한 다음 툴바의 <strong>적용</strong>(Apply) 버튼을 클릭합니다. 적용 버튼을 클릭하기 전에는 아무것도 저장되지 않습니다.</p>
+<figure class="captures"><div class="shot" style="--own:776px"><div class="canvas" style="aspect-ratio:1552/1843"><img src="/guide/unity/slice-sprite-sheet/sliced-d3fd78e8.776w.webp" srcset="/guide/unity/slice-sprite-sheet/sliced-d3fd78e8.776w.webp 776w, /guide/unity/slice-sprite-sheet/sliced-d3fd78e8.1552w.webp 1552w" sizes="(max-width: 860px) min(776px, 100vw - 2px), (max-width: 1347px) min(776px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(776px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="776" height="922" alt="분할한 뒤의 스프라이트 에디터. 프레임 16개에 각각 흰색 외곽선이 있고, 툴바의 적용 버튼에 원이 표시되어 있습니다." loading="lazy"><i class="ring" style="left:71.9072%;top:2.3874%;width:6.7010%;height:3.0385%"></i></div></div><figcaption>분할하면 각 프레임에 같은 크기의 흰색 외곽선이 생깁니다.</figcaption></figure>
+</li>
+<li>
+<p>스프라이트를 보려면 프로젝트 창에서 시트의 화살표를 클릭합니다.</p>
+<figure class="captures"><div class="shot" style="--own:160px"><div class="canvas" style="aspect-ratio:320/304"><img src="/guide/unity/slice-sprite-sheet/expand-sheet-45767b71.160w.webp" srcset="/guide/unity/slice-sprite-sheet/expand-sheet-45767b71.160w.webp 160w, /guide/unity/slice-sprite-sheet/expand-sheet-45767b71.320w.webp 320w" sizes="(max-width: 860px) min(160px, 100vw - 2px), (max-width: 1347px) min(160px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(160px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="160" height="152" alt="Knight_Attack 시트 아이콘의 오른쪽 가장자리에 있는 둥근 화살표 버튼에 원이 표시된 프로젝트 창" loading="lazy"><i class="ring" style="left:68.7500%;top:36.1842%;width:22.5000%;height:26.3158%"></i></div></div><figcaption>화살표로 시트를 펼치고 접습니다.</figcaption></figure>
+<figure class="captures"><div class="shot" style="--own:697px"><div class="canvas" style="aspect-ratio:1394/756"><img src="/guide/unity/slice-sprite-sheet/result-a13704e7.697w.webp" srcset="/guide/unity/slice-sprite-sheet/result-a13704e7.697w.webp 697w, /guide/unity/slice-sprite-sheet/result-a13704e7.1394w.webp 1394w" sizes="(max-width: 860px) min(697px, 100vw - 2px), (max-width: 1347px) min(697px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(697px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="697" height="378" alt="Knight_Attack 스프라이트 시트를 펼친 Unity 프로젝트 창. Knight_Attack_0부터 Knight_Attack_15까지 이름이 붙은 스프라이트 16개가 있으며, 각각 기사가 검을 휘두르는 한 프레임입니다." loading="lazy"></div></div><figcaption>이미지 하나, 스프라이트 16개. 번호는 프레임 순서를 따릅니다.</figcaption></figure>
+</li>
+</ol>
+<p>스프라이트 하나를 씬 뷰로 드래그하면 그 자리에 배치됩니다. 프레임이 움직이는 모습을 보려면 시트 자체를 씬 뷰로 드래그하세요. Unity가 파일 이름을 묻고, 시트의 모든 스프라이트로 초당 12프레임 애니메이션을 만든 다음, Play 버튼을 누르면 그 애니메이션을 재생하는 오브젝트를 추가합니다.</p>
+<p>Unity는 스프라이트에 0부터 번호를 매기며, 맨 위 행부터 한 행씩 왼쪽에서 오른쪽으로 셉니다. 빈 셀에는 스프라이트가 생기지 않으며, 다음 프레임이 그 번호를 받습니다. 모든 셀에 번호를 매기려면 분할 메뉴에서 <strong>빈 사각형 유지</strong>(Keep Empty Rects) 체크박스를 켜세요.</p>
+<p>기사는 dark_igorek의 <a target="_blank" href="https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd">The Forgotten Knight</a>이며, <a target="_blank" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 라이선스를 따릅니다. <code>credits.txt</code> 파일에 있는 문구로 원작자를 표기하면 판매하는 게임을 포함해 프로젝트에서 예제 시트를 쓸 수 있습니다. 검을 휘두르는 동작은 Adobe Mixamo 애니메이션이며, Adobe 약관은 이 애니메이션으로 AI를 학습시키는 것을 허용하지 않습니다. 다운로드에 포함된 프롭은 출처를 표기하지 않아도 됩니다.</p>
+<h2 id="automatic-grid-by-cell-size-or-grid-by-cell-count">자동(Automatic), Grid By Cell Size, Grid By Cell Count</h2>
+<p>메뉴는 처음에 <strong>자동</strong>(Automatic) 옵션으로 열리며, 다른 이미지에서 마지막으로 고른 값이 표시될 수도 있습니다. 분할하기 전에 <strong>타입</strong>(Type) 필드를 확인하세요.</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="automatic-grid-by-cell-size-or-grid-by-cell-count"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">타입</th><th role="columnheader" scope="col">용도</th><th role="columnheader" scope="col">입력할 값</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>Grid By Cell Size</strong></td><td role="cell" data-label="용도">애니메이션 프레임과 타일(프레임 하나의 크기를 픽셀 단위로 알 때).</td><td role="cell" data-label="입력할 값"><strong>픽셀 크기</strong>(Pixel Size): 프레임 하나의 너비와 높이.</td></tr>
+<tr role="row"><td role="cell"><strong>Grid By Cell Count</strong></td><td role="cell" data-label="용도">이미지 전체를 채우는 같은 크기의 프레임.</td><td role="cell" data-label="입력할 값"><strong>열과 행</strong>(Column &amp; Row): C에 열 수, R에 행 수.</td></tr>
+<tr role="row"><td role="cell"><strong>자동</strong></td><td role="cell" data-label="용도">프롭이나 아이콘처럼 크기가 서로 다르고 사이에 투명 픽셀이 있는 스프라이트.</td><td role="cell" data-label="입력할 값">없음.</td></tr>
+<tr role="row"><td role="cell"><strong>Isometric Grid</strong></td><td role="cell" data-label="용도">마름모 모양의 아이소메트릭 타일.</td><td role="cell" data-label="입력할 값"><strong>픽셀 크기</strong>(Pixel Size): 마름모 하나의 너비와 높이.</td></tr>
+</tbody>
+</table></div>
+<p>스프라이트를 반으로 자르려면 <strong>Grid By Cell Count</strong> 옵션을 2열 1행으로 쓰세요.</p>
+<h3 id="why-animation-frames-need-a-grid">애니메이션 프레임에 그리드가 필요한 이유</h3>
+<p>자동 분할은 각 사각형을 그 안의 픽셀에 맞추므로, 검을 내민 기사는 검을 치켜든 기사보다 사각형이 넓어집니다. Unity는 스프라이트를 사각형의 가운데를 기준으로 배치하므로, 캐릭터가 프레임마다 튑니다. 그리드는 모든 프레임에 같은 사각형을 줍니다.</p>
+<figure class="captures"><div class="row row-2 stays" style="--widest:172px"><div class="shot" style="--own:170px"><div class="canvas" style="aspect-ratio:340/360"><img src="/guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.170w.webp" srcset="/guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.170w.webp 170w, /guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.340w.webp 340w" sizes="(max-width: 860px) min(170px, (100vw - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), (max-width: 1347px) min(170px, 391px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), min(170px, 391px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 14px) / 2 - 2px)" width="170" height="180" alt="Unity가 처음 분할한 대로 한곳에 겹쳐 그린 공격 동작의 두 프레임. 앞 프레임은 흐리게 표시되며, 흐린 기사가 다른 기사보다 낮고 왼쪽에 서 있어 투구와 십자가가 두 개씩 보입니다." loading="lazy"></div></div><div class="shot" style="--own:170px"><div class="canvas" style="aspect-ratio:340/360"><img src="/guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.170w.webp" srcset="/guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.170w.webp 170w, /guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.340w.webp 340w" sizes="(max-width: 860px) min(170px, (100vw - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), (max-width: 1347px) min(170px, 391px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), min(170px, 391px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 14px) / 2 - 2px)" width="170" height="180" alt="그리드로 분할한 뒤의 같은 두 프레임. 기사는 하나이며, 그 위로 앞 프레임의 치켜든 검만 흐리게 보입니다." loading="lazy"></div></div></div><figcaption>연속된 두 프레임으로, 앞 프레임을 흐리게 표시했습니다. 자동 분할 후에는 기사가 튀고, 그리드 분할 후에는 검만 움직입니다.</figcaption></figure>
+<p>자동 옵션을 고르지 않아도 이런 일이 생길 수 있습니다. 2D 프로젝트에서 이미지를 처음 임포트하면 Unity가 스스로 자동 분할합니다. 예제에서는 떨어진 꽃잎 네 장이 각자 사각형을 받아, 16프레임에서 스프라이트 20개가 생겼습니다.</p>
+<h2 id="padding-and-offset">패딩(Padding)과 오프셋(Offset): 간격이나 테두리가 있는 시트</h2>
+<p>분할 선이 뒤로 갈수록 프레임 안쪽으로 조금씩 더 들어간다면, 시트에 그리드가 모르는 빈 픽셀이 있는 것입니다.</p>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/2244"><img src="/guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.798w.webp" srcset="/guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.798w.webp 798w, /guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="1122" alt="테두리가 있고 프레임 사이에 간격이 있는 시트를 연 스프라이트 에디터와, 오프셋과 패딩이 0인 분할 메뉴. 빨간 그리드는 이미지의 왼쪽 위 모서리에서 시작하고 선이 뒤로 갈수록 프레임 안쪽으로 더 들어가, 마지막 선은 오른쪽 아래 기사의 검을, 각 행 아래의 선은 기사의 발을 가로지르며, 오른쪽과 아래쪽에 띠가 남습니다." loading="lazy"></div></div><figcaption>오프셋과 패딩이 0이면 선이 점점 프레임 안으로 밀려 들어갑니다.</figcaption></figure>
+<ul>
+<li><strong>오프셋</strong>(Offset) 필드는 첫 프레임 앞의 테두리입니다. X는 이미지의 왼쪽 가장자리부터, Y는 위쪽 가장자리부터 잽니다.</li>
+<li><strong>패딩</strong>(Padding) 필드는 프레임 사이의 간격입니다. X는 열 사이, Y는 행 사이의 간격입니다. 스프라이트 주위에 여백을 더하지는 않습니다.</li>
+</ul>
+<p>다운로드에 포함된 Knight_Attack_Padded 시트는 왼쪽과 위쪽에서 24픽셀 떨어져 시작하고, 프레임 사이 간격은 16픽셀입니다. 시트의 값을 모른다면 각 프레임이 셀에 들어갈 때까지 값을 바꿔 보세요. 입력하는 동안 빨간 선이 움직입니다.</p>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/2244"><img src="/guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.798w.webp" srcset="/guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.798w.webp 798w, /guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="1122" alt="분할 메뉴에서 오프셋을 24, 24로, 원으로 표시한 패딩을 16, 16으로 설정한 같은 시트. 이제 빨간 사각형마다 기사 하나가 온전히 들어 있습니다." loading="lazy"><i class="ring" style="left:15.5388%;top:11.2299%;width:37.7193%;height:2.3173%"></i></div></div><figcaption>오프셋이 24, 패딩이 16이면 빨간 사각형마다 프레임 하나가 온전히 들어갑니다.</figcaption></figure>
+<p><strong>Grid By Cell Count</strong> 옵션에도 같은 두 값이 필요합니다. 이 옵션은 이미지 크기에서 두 값을 뺀 다음 열과 행의 수로 나눕니다.</p>
+<h2 id="automatic-slicing">자동 분할: 크기가 서로 다른 스프라이트</h2>
+<p>프롭, 아이콘, 캐릭터의 부위에는 <strong>타입</strong>(Type) 필드를 <strong>자동</strong>(Automatic) 옵션으로 설정하고 분할하세요. Unity는 서로 맞닿은 픽셀 그룹마다 사각형을 그립니다. 2D 프로젝트라면 시트를 임포트할 때 이미 제대로 분할되어 있을 수 있습니다.</p>
+<figure class="captures"><div class="shot" style="--own:440.5px"><div class="canvas" style="aspect-ratio:881/416"><img src="/guide/unity/slice-sprite-sheet/automatic-props-b5a39660.440w.webp" srcset="/guide/unity/slice-sprite-sheet/automatic-props-b5a39660.440w.webp 440w, /guide/unity/slice-sprite-sheet/automatic-props-b5a39660.880w.webp 880w" sizes="(max-width: 860px) min(440.5px, 100vw - 2px), (max-width: 1347px) min(440.5px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(440.5px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="440" height="208" alt="크기가 다른 프롭 시트를 자동 분할한 뒤의 스프라이트 에디터. 흰색 외곽선이 각 프롭에 꼭 맞게 둘러져 있고, 잔과 떨어진 동전도 하나하나 따로 둘러져 있습니다." loading="lazy"></div></div><figcaption>자동 분할은 크기와 관계없이 프롭마다 사각형을 맞춥니다.</figcaption></figure>
+<p>자동 분할이 잘못 나올 때:</p>
+<ul>
+<li><strong>스프라이트 하나가 이미지 전체를 덮습니다.</strong> 시트에 배경색이 있는데, 자동 분할에는 스프라이트 사이의 투명 픽셀이 필요합니다. 이미지 편집 프로그램에서 배경을 지우거나 그리드를 쓰세요.</li>
+<li><strong>작은 스프라이트가 더 생깁니다.</strong> 불꽃이나 떨어지는 잎처럼 다른 무엇과도 닿지 않는 부분은 따로 사각형을 받습니다. 그 사각형을 지우고, 그 부분이 속한 스프라이트의 사각형을 늘리세요.</li>
+<li><strong>사각형이 지나치게 크거나, 아주 작은 스프라이트를 여러 개 담습니다.</strong> 너비나 높이가 4픽셀보다 작은 조각은 사각형을 받지 못합니다. Unity는 가장 가까운 사각형을, 아무리 멀어도 그 조각까지 늘립니다. 떨어진 픽셀을 지우거나 사각형을 직접 그리세요.</li>
+<li><strong>메뉴에 "Texture is in compressed format"(텍스처가 압축 포맷입니다)라는 메시지가 표시됩니다.</strong> 압축으로 희미한 가장자리가 사라진 곳에서는 사각형이 1픽셀 짧게 나올 수 있습니다. 인스펙터에서 <strong>압축</strong>(Compression) 필드를 <strong>없음</strong>(None) 옵션으로 설정하고 <strong>적용</strong>(Apply) 버튼을 클릭한 다음 분할하세요. 설정을 되돌려도 스프라이트는 그대로 남습니다.</li>
+</ul>
+<h2 id="cut-resize-or-delete-one-sprite-by-hand">직접 분할하기: 스프라이트 하나 추가, 크기 조정, 삭제</h2>
+<p>스프라이트 에디터에서 사각형을 직접 그리고 바꿀 수 있습니다. 다 마치면 <strong>적용</strong>(Apply) 버튼을 클릭하세요.</p>
+<ul>
+<li><strong>스프라이트 추가:</strong> 이미지의 빈 부분을 드래그합니다.</li>
+<li><strong>옮기기와 크기 조정:</strong> 스프라이트나 파란색 핸들을 드래그하거나, <strong>Sprite</strong> 패널의 <strong>Position</strong> 필드에 정확한 값을 입력합니다. X와 Y는 사각형의 왼쪽 아래 모서리이며, 이미지의 왼쪽 아래부터 잽니다.</li>
+<li><strong>사각형을 픽셀에 맞추기:</strong> 스프라이트를 선택하고 툴바의 <strong>자르기</strong>(Trim) 버튼을 클릭하거나 Shift+T를 누릅니다.</li>
+<li><strong>이름 바꾸기:</strong> Sprite 패널의 <strong>Name</strong> 필드에 입력합니다.</li>
+<li><strong>삭제:</strong> 스프라이트를 선택하고 Delete 키(Mac에서는 Cmd+Delete)를 누릅니다.</li>
+</ul>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/1886"><img src="/guide/unity/slice-sprite-sheet/one-sprite-763e2e55.798w.webp" srcset="/guide/unity/slice-sprite-sheet/one-sprite-763e2e55.798w.webp 798w, /guide/unity/slice-sprite-sheet/one-sprite-763e2e55.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="943" alt="두 번째 프레임을 선택한 스프라이트 에디터. 프레임 주위에 둥근 핸들이 달린 파란색 외곽선이 있고, 오른쪽 아래 Sprite 패널에 이름 Knight_Attack_1과, 원으로 표시한 Position 값 X 280, Y 924, W 280, H 308이 보입니다." loading="lazy"><i class="ring" style="left:54.5113%;top:81.0180%;width:41.1028%;height:5.0901%"></i></div></div><figcaption>선택한 스프라이트에는 파란색 핸들이 있고, Sprite 패널에 이름과 위치가 표시됩니다.</figcaption></figure>
+<h2 id="slice-again-without-breaking-animations">애니메이션을 깨뜨리지 않고 다시 분할하기</h2>
+<p>이미 스프라이트가 있는 시트를 분할하면, 분할 메뉴의 <strong>메서드</strong>(Method) 필드가 기존 스프라이트와 그 스프라이트를 쓰는 애니메이션, 오브젝트에 어떤 일이 생길지 정합니다.</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="slice-again-without-breaking-animations"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">메서드</th><th role="columnheader" scope="col">동작</th><th role="columnheader" scope="col">쓰는 경우</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>기존 삭제(Delete Existing)</strong></td><td role="cell" data-label="동작">0부터 번호를 매긴 새 스프라이트를 만듭니다. Knight_Attack_3을 쓰던 곳은 이제 새 Knight_Attack_3을 씁니다. 이름을 바꾼 스프라이트를 쓰던 곳은 그 스프라이트를 잃습니다.</td><td role="cell" data-label="쓰는 경우">Unity의 첫 분할을 대체할 때, 또는 이름을 바꾼 스프라이트가 없을 때.</td></tr>
+<tr role="row"><td role="cell"><strong>스마트(Smart)</strong></td><td role="cell" data-label="동작">새 사각형의 절반 이상이 기존 스프라이트에 겹치면 그 스프라이트를 새 사각형으로 옮깁니다. 이름이 유지되므로 그 스프라이트를 쓰는 곳은 계속 작동합니다. 나머지 사각형은 새 스프라이트가 됩니다.</td><td role="cell" data-label="쓰는 경우">프레임의 위치나 크기가 바뀌었을 때, 또는 스프라이트 이름을 바꿨을 때.</td></tr>
+<tr role="row"><td role="cell"><strong>세이프(Safe)</strong></td><td role="cell" data-label="동작">모든 스프라이트를 그대로 두고, 어떤 스프라이트와도 겹치지 않는 사각형에만 새 스프라이트를 추가합니다.</td><td role="cell" data-label="쓰는 경우">프레임을 추가했고 기존 프레임은 움직이지 않았을 때.</td></tr>
+</tbody>
+</table></div>
+<p>메서드는 마지막에 설정하세요. <strong>타입</strong>(Type) 필드를 바꿀 때마다 Unity가 메서드를 <strong>기존 삭제</strong>(Delete Existing) 옵션으로 되돌립니다. Unity가 <strong>스프라이트 데이터의 잠재적 손실</strong>(Potential loss of Sprite data) 경고를 띄우면, 이번 분할로 사라질 스프라이트의 이름을 바꾼 적이 있는 것입니다. <strong>아니요</strong>(No) 버튼을 클릭하고 <strong>스마트</strong>(Smart) 옵션을 쓰세요.</p>
+<p>시트가 커질 때는 새 프레임을 빈 셀이나 오른쪽에 추가하세요. Unity는 스프라이트 위치를 이미지 아래쪽부터 세므로, 아래쪽에 행을 추가하면 저장된 사각형이 모두 더 아래쪽 프레임에 놓입니다. 이미 그렇게 되었다면 <strong>기존 삭제</strong>(Delete Existing) 옵션으로 분할하세요. 프레임 번호를 다시 위쪽부터 매깁니다.</p>
+<p>이미지 파일이 자주 바뀐다면 메뉴 맨 위의 <strong>Slice on Import</strong> 체크박스를 켜고, <strong>메서드</strong>(Method) 필드를 <strong>스마트</strong>(Smart) 옵션이나 <strong>세이프</strong>(Safe) 옵션으로 설정한 다음 <strong>분할</strong>(Slice) 버튼과 <strong>적용</strong>(Apply) 버튼을 클릭하세요. 그러면 파일이 바뀔 때마다 Unity가 시트를 다시 분할합니다. 인스펙터의 <strong>최대 크기</strong>(Max Size) 필드 값은 시트 크기 이상으로 두세요. Slice on Import는 축소된 이미지로 분할하므로, 그 이미지에 더 이상 맞지 않는 스프라이트를 제거합니다.</p>
+<h2 id="slice-many-sprite-sheets-with-a-script">스크립트로 여러 스프라이트 시트 분할하기</h2>
+<p>이 스크립트를 <code>Editor</code> 폴더에 저장하세요. 스크립트가 <strong>에셋 &gt; Slice Into 4 x 4 Grid</strong>(Assets &gt; Slice Into 4 x 4 Grid) 메뉴를 추가하며, 이 메뉴는 선택한 모든 이미지를 4열 4행으로 분할하고 기존 스프라이트를 대체합니다. 시트에 맞게 <code>Columns</code> 값과 <code>Rows</code> 값을 바꾸세요.</p>
+<pre tabindex="0" translate="no"><code>using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+
+static class SliceSelectedSheets
+{
+    const int Columns = 4, Rows = 4;
+
+    [MenuItem("Assets/Slice Into 4 x 4 Grid")]
+    static void Slice()
+    {
+        foreach (Texture2D sheet in Selection.GetFiltered&lt;Texture2D&gt;(SelectionMode.Assets))
+        {
+            string path = AssetDatabase.GetAssetPath(sheet);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            int cellWidth = width / Columns, cellHeight = height / Rows;
+
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            ISpriteEditorDataProvider data = factory.GetSpriteEditorDataProviderFromObject(importer);
+            data.InitSpriteEditorDataProvider();
+
+            var sprites = new List&lt;SpriteRect&gt;();
+            var names = new List&lt;SpriteNameFileIdPair&gt;();
+            for (int row = 0; row &lt; Rows; row++)
+            {
+                for (int column = 0; column &lt; Columns; column++)
+                {
+                    var sprite = new SpriteRect
+                    {
+                        name = Path.GetFileNameWithoutExtension(path) + "_" + sprites.Count,
+                        spriteID = GUID.Generate(),
+                        // A sprite's rectangle counts Y from the bottom of the image.
+                        rect = new Rect(column * cellWidth, height - (row + 1) * cellHeight, cellWidth, cellHeight),
+                    };
+                    sprites.Add(sprite);
+                    names.Add(new SpriteNameFileIdPair(sprite.name, sprite.spriteID));
+                }
+            }
+
+            data.SetSpriteRects(sprites.ToArray());
+            data.GetDataProvider&lt;ISpriteNameFileIdDataProvider&gt;().SetNameFileIdPairs(names);
+            data.Apply();
+            importer.SaveAndReimport();
+        }
+    }
+}</code></pre>
+<p>피벗도 설정하려면 각 <code>SpriteRect</code>의 <code>alignment</code> 필드에 <code>SpriteAlignment.BottomCenter</code> 같은 값을 지정하세요. 오래된 답변에서 쓰는 <code>TextureImporter.spritesheet</code> 프로퍼티는 더 이상 사용되지 않습니다.</p>
+<h2 id="slice-is-grayed-out-or-slicing-goes-wrong">분할(Slice) 버튼이 비활성화되거나 분할이 잘못될 때: 확인할 사항</h2>
+<h3 id="slice-is-grayed-out-in-the-sprite-editor">스프라이트 에디터에서 분할 버튼이 비활성화될 때</h3>
+<figure class="captures"><div class="shot" style="--own:364px"><div class="canvas" style="aspect-ratio:728/440"><img src="/guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.364w.webp" srcset="/guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.364w.webp 364w, /guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.728w.webp 728w" sizes="(max-width: 860px) min(364px, 100vw - 2px), (max-width: 1347px) min(364px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(364px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="364" height="220" alt="분할(Slice) 버튼과 자르기(Trim) 버튼이 비활성화된 스프라이트 에디터 툴바의 왼쪽 끝과, 그 아래 스프라이트 시트의 위쪽" loading="lazy"></div></div><figcaption>스프라이트 모드가 단일이면 분할(Slice) 버튼과 자르기(Trim) 버튼이 모두 회색입니다.</figcaption></figure>
+<ol>
+<li><strong>스프라이트 모드가 단일(Single)입니다.</strong> 가장 흔한 원인입니다. 인스펙터에서 <strong>스프라이트 모드</strong>(Sprite Mode) 필드를 <strong>다중</strong>(Multiple) 옵션으로 설정하고, 인스펙터의 <strong>적용</strong>(Apply) 버튼을 클릭하세요.</li>
+<li><strong>게임이 실행 중입니다.</strong> 스프라이트 에디터에 "플레이 모드에서는 편집이 비활성화됩니다."라는 메시지가 표시됩니다. 게임을 중지하세요.</li>
+<li><strong>Create/Delete 항목이 잠겨 있습니다.</strong> 스프라이트 에디터 툴바의 자물쇠를 클릭하고 <strong>Create/Delete</strong> 토글을 끄세요. 일부 Unity 버전에서는 이 토글을 끌 때까지 모든 프로젝트에서 잠금이 켜져 있습니다.</li>
+<li><strong>Aseprite 파일이나 Photoshop 파일입니다.</strong> 이런 파일은 임포터가 직접 스프라이트를 만듭니다. Aseprite 파일이라면 인스펙터에서 <strong>Import Mode</strong> 필드를 <strong>Sprite Sheet</strong> 옵션으로, Photoshop 파일이라면 <strong>Merged</strong> 옵션으로 설정하세요. 그런 다음 <strong>적용</strong>(Apply) 버튼을 클릭하세요.</li>
+<li><strong>이미지가 읽기 전용입니다.</strong> 스프라이트 에디터에 "에셋을 편집할 수 없기 때문에 편집이 비활성화되었습니다."라는 메시지가 표시됩니다. 이미지가 패키지 안에 있다면 <code>Assets</code> 폴더로 복사해 그 사본을 분할하세요. 버전 관리가 파일을 잠근다면 먼저 파일을 체크아웃하세요.</li>
+</ol>
+<h3 id="trim-is-grayed-out">자르기(Trim) 버튼이 비활성화될 때</h3>
+<p><strong>자르기</strong>(Trim) 버튼은 선택한 스프라이트에 적용되므로 먼저 스프라이트를 클릭하세요. <strong>스프라이트 모드</strong>(Sprite Mode) 필드가 <strong>단일</strong>(Single) 옵션일 때나, 자물쇠 메뉴에서 <strong>Position</strong> 토글이 잠겨 있을 때도 회색입니다.</p>
+<h3 id="the-sprite-editor-does-not-open">스프라이트 에디터가 열리지 않거나 분할 버튼이 없을 때</h3>
+<ul>
+<li><strong>버튼에 2D 스프라이트 패키지 설치(Install 2D Sprite Package)라고 표시됩니다.</strong> 그 버튼을 클릭하세요. 스프라이트 에디터는 이 패키지에 들어 있습니다.</li>
+<li><strong>인스펙터에 스프라이트 에디터 열기(Open Sprite Editor) 버튼이 없거나,</strong> 스프라이트 에디터에 "No suitable Sprite Editor module is compatible with the properties of the selected object."(선택한 오브젝트의 프로퍼티와 호환되는 스프라이트 에디터 모듈이 없습니다)라는 메시지가 표시됩니다. <strong>텍스처 타입</strong>(Texture Type) 필드를 <strong>스프라이트(2D 및 UI)</strong>(Sprite (2D and UI)) 옵션으로 설정하고 <strong>적용</strong>(Apply) 버튼을 클릭하세요.</li>
+<li><strong>스프라이트 에디터 열기(Open Sprite Editor) 버튼이 회색입니다.</strong> 이미지를 여러 개가 아니라 하나만 선택하세요.</li>
+</ul>
+<p><strong>창 &gt; 2D &gt; 스프라이트 에디터</strong>(Window &gt; 2D &gt; Sprite Editor) 메뉴로도 같은 창이 열립니다.</p>
+<h3 id="the-sprites-do-not-show-in-the-project-window">프로젝트 창에 스프라이트가 보이지 않을 때</h3>
+<p>스프라이트 에디터 툴바의 <strong>적용</strong>(Apply) 버튼을 클릭한 다음 시트의 화살표를 클릭하세요. 화살표가 없는 시트에는 아직 스프라이트가 없습니다.</p>
+<h3 id="a-sprite-is-cut-off-or-shows-part-of-another-frame">스프라이트가 잘리거나 다른 프레임의 일부가 보일 때</h3>
+<p>그리드가 시트와 맞지 않습니다. 이미지 너비를 열 수로 나누세요. 결과가 <strong>픽셀 크기</strong>(Pixel Size) 값과 다르면 <a href="#padding-and-offset">패딩과 오프셋</a>을 설정하세요.</p>
+<h3 id="too-many-sprites-or-the-animation-jitters">스프라이트가 너무 많거나 애니메이션에서 캐릭터가 떨릴 때</h3>
+<p>스프라이트가 <a href="#why-animation-frames-need-a-grid">자동 분할</a>에서 나왔습니다. Unity가 스스로 한 분할일 수도 있습니다. 그리드로 다시 분할한 다음, 시트를 쓰는 애니메이션을 모두 재생해 보세요. 이제 번호가 다른 프레임을 가리킬 수 있습니다.</p>
+<h3 id="the-sprites-look-blurry">스프라이트가 흐릿하게 보일 때</h3>
+<p>인스펙터의 <strong>최대 크기</strong>(Max Size) 필드 값보다 큰 이미지는 Unity가 축소합니다. 최대 크기 값을 시트의 긴 변 이상으로, 최대 16384까지 설정하고 <strong>적용</strong>(Apply) 버튼을 클릭하세요. 사각형은 그대로 맞게 남습니다.</p>
+<h2 id="unity-manual">Unity 매뉴얼</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/use-editor">텍스처에서 스프라이트 추출</a></li>
+<li>분할 메뉴의 모든 설정이 담긴 <a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sprite-editor-window-reference/reference">스프라이트 에디터 창의 스프라이트 에디터 탭 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/import-images-sprites">스프라이트 또는 스프라이트 시트 텍스처 임포트</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/textures/textures-reference/texture-type-sprite">스프라이트(2D 및 UI) 텍스처 임포트 설정 창 레퍼런스</a></li>
+<li>스크립트용 <a target="_blank" href="https://docs.unity3d.com/Packages/com.unity.2d.sprite@1.0/manual/DataProvider.html">Sprite Editor Data Provider API</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/ko/guide/unity/2d-lights-not-working/"><span class="label">조명</span><b>작동하지 않는 2D 광원</b><span>회색으로 비활성화되거나, 스프라이트를 비추지 않거나, 노멀 맵을 무시하거나, 빌드에서 사라지는 Light 2D를 다룹니다.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="바닥글">
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ko/credits/">크레딧</a><span class="languages" role="group" aria-label="언어"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ko/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D 光照性能：各项设置的开销 | Sun Forge 指南</title>
+<meta name="description" content="降低受光场景的绘制开销，并查看各项光照设置的开销。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/zh-hans/performance/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/zh-hans/performance/">
+<meta property="og:title" content="2D 光照性能：各项设置的开销 | Sun Forge 指南">
+<meta property="og:description" content="降低受光场景的绘制开销，并查看各项光照设置的开销。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-1508db10-68eb8c46.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2D 光照性能：各项设置的开销">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/zh-hans/"}, {"@type": "ListItem", "position": 2, "name": "光照", "item": "https://sunforgetools.com/guide/sunforge/zh-hans/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "性能", "item": "https://sunforgetools.com/guide/sunforge/zh-hans/performance/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "2D 光照性能：各项设置的开销 | Sun Forge 指南", "description": "降低受光场景的绘制开销，并查看各项光照设置的开销。", "image": ["https://sunforgetools.com/assets/share/guide-1508db10-68eb8c46.16x9.jpg", "https://sunforgetools.com/assets/share/guide-1508db10-68eb8c46.4x3.jpg", "https://sunforgetools.com/assets/share/guide-1508db10-68eb8c46.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/zh-hans/performance/", "inLanguage": "zh-Hans"}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/sunforge/en/performance/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/guide/sunforge/ja/performance/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/guide/sunforge/ko/performance/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/guide/sunforge/zh-hans/performance/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/sunforge/en/performance/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="网站">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">功能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/zh-hans/#features">全部功能</a>
+<a href="/zh-hans/sprite-baker/">精灵烘焙</a>
+<a href="/zh-hans/2d-lighting/">2D 光照</a>
+</div>
+</div>
+<a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans">指南</a>
+<button type="button" class="support" popovertarget="support-address">技术支持</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a><div class="languages" role="group" aria-label="语言"><a href="/guide/sunforge/en/performance/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/performance/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/ko/performance/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/performance/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="语言"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/en/performance/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/performance/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/ko/performance/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/performance/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="指南的各部分"><a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans" aria-current=true><span translate="no">Sun Forge</span></a><a href="/zh-hans/guide/unity/">Unity 2D</a></nav><label class="search"><span>搜索</span><input type="search" placeholder="搜索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="没有匹配的结果。" hidden></div></div><details open><summary>目录</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目录"><p class="label">入门</p><ul><li><a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans">概述</a></li><li><a href="/guide/sunforge/zh-hans/requirements/" hreflang="zh-Hans">系统要求</a></li><li><a href="/guide/sunforge/zh-hans/troubleshooting/" hreflang="zh-Hans">故障排除</a></li></ul><p class="label">烘焙</p><ul><li><a href="/guide/sunforge/zh-hans/first-bake/" hreflang="zh-Hans">首次烘焙</a></li><li><a href="/guide/sunforge/zh-hans/bake-window/" hreflang="zh-Hans">烘焙窗口</a></li><li><a href="/guide/sunforge/zh-hans/bake-output/" hreflang="zh-Hans">烘焙输出</a></li><li><a href="/guide/sunforge/zh-hans/rebaking/" hreflang="zh-Hans">重新烘焙</a></li><li><a href="/guide/sunforge/zh-hans/animations/" hreflang="zh-Hans">动画</a></li><li><a href="/guide/sunforge/zh-hans/adjust-a-prefab/" hreflang="zh-Hans">调整预制件</a></li><li><a href="/guide/sunforge/zh-hans/gameplay/" hreflang="zh-Hans">玩法</a></li><li><a href="/guide/sunforge/zh-hans/model-materials/" hreflang="zh-Hans">模型材质</a></li><li><a href="/guide/sunforge/zh-hans/baked-textures/" hreflang="zh-Hans">烘焙纹理</a></li><li><a href="/guide/sunforge/zh-hans/characters-in-props/" hreflang="zh-Hans">道具中的角色</a></li></ul><p class="label">光照</p><ul><li><a href="/guide/sunforge/zh-hans/set-up-lighting/" hreflang="zh-Hans">设置场景</a></li><li><a href="/guide/sunforge/zh-hans/lights/" hreflang="zh-Hans">光源</a></li><li><a href="/guide/sunforge/zh-hans/styles/" hreflang="zh-Hans">风格</a></li><li><a href="/guide/sunforge/zh-hans/tune-a-style/" hreflang="zh-Hans">调整风格</a></li><li><a href="/guide/sunforge/zh-hans/time-of-day/" hreflang="zh-Hans">一天中的时间</a></li><li><a href="/guide/sunforge/zh-hans/shadows/" hreflang="zh-Hans">阴影</a></li><li><a href="/guide/sunforge/zh-hans/mist/" hreflang="zh-Hans">薄雾</a></li><li><a href="/guide/sunforge/zh-hans/your-sprites/" hreflang="zh-Hans">手绘的精灵</a></li><li><a href="/guide/sunforge/zh-hans/baked-sprites/" hreflang="zh-Hans">场景中的烘焙精灵</a></li><li><a href="/guide/sunforge/zh-hans/performance/" hreflang="zh-Hans" aria-current=page>性能</a></li></ul><p class="label">按游戏类型</p><ul><li><a href="/guide/sunforge/zh-hans/pixel-art/" hreflang="zh-Hans">像素画</a></li><li><a href="/guide/sunforge/zh-hans/isometric/" hreflang="zh-Hans">等距</a></li><li><a href="/guide/sunforge/zh-hans/side-view/" hreflang="zh-Hans">侧视</a></li></ul><p class="label">参考</p><ul><li><a href="/guide/sunforge/zh-hans/menus/" hreflang="zh-Hans">菜单</a></li><li><a href="/guide/sunforge/zh-hans/scene-view/" hreflang="zh-Hans">“场景”视图</a></li><li><a href="/guide/sunforge/zh-hans/components/" hreflang="zh-Hans">组件</a></li><li><a href="/guide/sunforge/zh-hans/changelog/" hreflang="zh-Hans">变更日志</a></li></ul><p class="label">脚本编程与着色器</p><ul><li><a href="/guide/sunforge/zh-hans/scripting/" hreflang="zh-Hans">脚本编程</a></li><li><a href="/guide/sunforge/zh-hans/behaviors/" hreflang="zh-Hans">行为</a></li><li><a href="/guide/sunforge/zh-hans/platformers-and-physics/" hreflang="zh-Hans">平台跳跃游戏与物理</a></li><li><a href="/guide/sunforge/zh-hans/extending-a-bake/" hreflang="zh-Hans">扩展烘焙</a></li><li><a href="/guide/sunforge/zh-hans/baking-from-code/" hreflang="zh-Hans">从代码烘焙</a></li><li><a href="/guide/sunforge/zh-hans/lighting-from-code/" hreflang="zh-Hans">从代码设置光照</a></li><li><a href="/guide/sunforge/zh-hans/custom-shaders/" hreflang="zh-Hans">自定义着色器</a></li><li><a href="/guide/sunforge/zh-hans/geometry-texture-format/" hreflang="zh-Hans">几何信息纹理格式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-performance"><p class="notice" hidden data-other="本指南适用于 1.0 版本。{asked} 版本没有指南。" data-missing="此版本在该地址下没有条目。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="面包屑导航"><ol><li><a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/zh-hans/set-up-lighting/" hreflang="zh-Hans">光照</a></li><li aria-current="page">性能</li></ol></nav><h1 id="performance">2D 光照<wbr>性能：<wbr>各项<wbr>设置<wbr>的<wbr>开销</h1><p class="lead">降低受光场景的绘制开销，并查看各项光照设置的开销。</p></div><nav class="onpage" aria-label="本页内容"><details open><summary>本页内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#make-a-scene-cheaper-to-draw">降低场景的绘制开销</a></li><li><a href="#what-each-setting-costs">各项设置的开销</a></li><li><a href="#the-first-frame-in-a-web-player">Web Player 中的第一帧</a></li></ul></details></nav><article class="doc"><p>占用帧时间的设置会在名称后显示一个仪表，其工具提示会说明其开销。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-performance-first-1508db10.scene.webp" srcset="/guide/pictures/guide-performance-first-1508db10.scene.768w.webp 768w, /guide/pictures/guide-performance-first-1508db10.scene.960w.webp 960w, /guide/pictures/guide-performance-first-1508db10.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="make-a-scene-cheaper-to-draw">降<wbr>低场景<wbr>的<wbr>绘制<wbr>开销</h2>
+<ol>
+<li>选择 Lighting Setup，然后展开<strong>性能</strong>（Performance）。该部分列出已打开场景中占用帧时间或内存的项：先列出当前帧中产生开销的项，再列出已禁用的项，每组都按开销从大到小排列。</li>
+<li>单击<strong>最快</strong>（Fastest）、<strong>均衡</strong>（Balanced）或<strong>完整</strong>（Full），一次性设置这些开销。每个按钮的工具提示会说明该按钮设置哪些内容，按钮下方会有一行文字说明更改了哪些内容。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.5957"><div class="canvas" style="aspect-ratio:507/302"><img src="/guide/pictures/guide-performance-balanced-lit-271e5794.webp" width="507" height="302" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:36.6864%;top:81.4570%;width:31.3609%;height:9.2715%"></i></div></figure></li>
+<li>要调整单项开销，单击该项所在行旁的<strong>选择</strong>（Select），然后在该设置所在处直接更改。</li>
+</ol>
+<h2 id="what-each-setting-costs">各项<wbr>设置<wbr>的<wbr>开销</h2>
+<p>表中各数值均为占测试场景每帧 GPU 时间的比例，基准为不使用该设置时的时间，或使用该行所比较的值时的时间。台式机数值在 RTX 4060 上以 3840 × 2160 分辨率于 2026 年 11 月测得，另有注明的行除外。手机数值在 Pixel 8a 上以其原生分辨率于 2026 年 10 月测得，Cast Shadow Field 的每单位像素数（Pixels Per Unit）为 128。范围涵盖各次读数。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="what-each-setting-costs"><table class="stacks" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">设置</th>
+<th role="columnheader">设置位置</th>
+<th role="columnheader">开销</th>
+<th role="columnheader">实测</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><strong>渲染缩放</strong>（Render Scale）</td>
+<td role="cell" data-label="设置位置">每个质量级别的 URP 资产</td>
+<td role="cell" data-label="开销">大</td>
+<td role="cell" data-label="实测">台式机：0.5 与 1 相比，节省 54% 到 58%</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>启用薄雾</strong>（Mist Enabled）</td>
+<td role="cell" data-label="设置位置">Lighting Setup，或风格的<strong>默认光照值</strong>（Default Lighting Values）和<strong>时刻</strong>（Hours）</td>
+<td role="cell" data-label="开销">大</td>
+<td role="cell" data-label="实测">手机：47%。台式机：29% 到 31%</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>每单位像素数</strong></td>
+<td role="cell" data-label="设置位置">Cast Shadow Field</td>
+<td role="cell" data-label="开销">大</td>
+<td role="cell" data-label="实测">手机：64 与 128 相比，节省 36%。台式机：16 与 64 相比，差异太小，无法测出</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>风格</strong>（Style）</td>
+<td role="cell" data-label="设置位置">Lighting Setup</td>
+<td role="cell" data-label="开销">中</td>
+<td role="cell" data-label="实测">手机，三种风格都启用投射阴影拉伸（Cast Shadow Stretch）：Cinematic 比 Regular 多 30%，Flat 比 Regular 少 7%。台式机：Cinematic 比 Regular 多 30% 到 32%，Flat 比 Regular 多 36% 到 40%，其中包括这两种风格会启用的投射阴影拉伸</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>模式</strong>（Mode）</td>
+<td role="cell" data-label="设置位置">Cast Shadow Field</td>
+<td role="cell" data-label="开销">中</td>
+<td role="cell" data-label="实测">台式机，2560 × 1440，1,000 个角色：地面叠加层和精灵（Ground Overlay And Sprites）模式比仅地面叠加层（Ground Overlay Only）模式多 15% 到 17% 的 GPU 时间和 5% 到 17% 的主线程时间</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>启用投射阴影拉伸</strong>（Cast Shadow Stretch Enabled）</td>
+<td role="cell" data-label="设置位置">Lighting Setup，或风格的<strong>默认光照值</strong>和<strong>时刻</strong>（Hours）</td>
+<td role="cell" data-label="开销">中</td>
+<td role="cell" data-label="实测">台式机：拉长阴影时为 13%。Regular 的时刻会在黎明和黄昏启用该项</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>启用后处理</strong>（Post Processing Enabled）</td>
+<td role="cell" data-label="设置位置">Lighting Setup</td>
+<td role="cell" data-label="开销">中</td>
+<td role="cell" data-label="实测">手机：约 1%。台式机：开销太小，无法测出</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>来自受光地面的光</strong>（Light From Lit Ground）</td>
+<td role="cell" data-label="设置位置">风格的<strong>质量</strong>（Quality）</td>
+<td role="cell" data-label="开销">中</td>
+<td role="cell" data-label="实测">台式机，Cinematic 下：开销太小，无法测出</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>精灵上的精确阴影</strong>（Exact Shadows On Sprites）</td>
+<td role="cell" data-label="设置位置">风格的<strong>质量</strong></td>
+<td role="cell" data-label="开销">中</td>
+<td role="cell" data-label="实测">台式机：开销太小，无法测出</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>薄雾高度</strong>（Mist Height）</td>
+<td role="cell" data-label="设置位置">Lighting Setup，或风格的<strong>默认光照值</strong>和<strong>时刻</strong></td>
+<td role="cell" data-label="开销">小</td>
+<td role="cell" data-label="实测">随高度增加。未单独计时</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>地面半径</strong>（Ground Radius）</td>
+<td role="cell" data-label="设置位置">Light Source，以及 Scene Lights 上的<strong>强度</strong>（Intensity）</td>
+<td role="cell" data-label="开销">小</td>
+<td role="cell" data-label="实测">台式机：测试场景中所有 Light Source 合计 8% 到 12%</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Sorted Ground Cover</strong></td>
+<td role="cell" data-label="设置位置">草地覆盖物精灵上的该组件</td>
+<td role="cell" data-label="开销">小</td>
+<td role="cell" data-label="实测">台式机，2560 × 1440，1,000 个角色：约 5% 到 8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>在台式机上，<strong>云强度</strong>（Cloud Strength）、<strong>树冠阴影强度</strong>（Canopy Shade Strength）以及 Lighting Setup 的<strong>启用精灵自发光</strong>（Sprite Emission Enabled）、<strong>启用环境光遮蔽</strong>（Ambient Occlusion Enabled）和<strong>启用自阴影</strong>（Self Shadow Enabled）的开销太小，无法测出。在手机上，云、树冠阴影和环境光遮蔽的开销各为 1% 或更低。</p>
+<h2 id="the-first-frame-in-a-web-player">Web Player 中<wbr>的<wbr>第一<wbr>帧</h2>
+<p>在 Web Player 中，某个光照风格或某个风格下的材质第一次绘制时，这一帧可能耗时数秒，因为浏览器要准备其着色器：在 Windows 上的 Chrome 中，WebGPU 下约 2 到 3 秒，WebGL 2 下约 7 到 13 秒。要把这段时间安排在加载画面显示期间：</p>
+<ol>
+<li>在脚本中用 <code>SetStyle</code> 将 Lighting Setup 切换到游戏使用的每种风格，并为该风格下的每种材质绘制一个精灵，包括未激活对象的材质，以及稍后才生成的预制件的材质。</li>
+<li>如果有角色由 Sprite Skin 驱动动画，且<strong>项目设置 &gt; 玩家</strong>（Project Settings &gt; Player）中的 <strong>GPU 蒙皮</strong>（GPU Skinning）未设为 <strong>CPU</strong>，先在这些角色都未激活时执行一次上述操作，再在这些角色激活时执行一次。</li>
+<li>如果某个风格的<strong>质量</strong>（Quality）部分只在某些质量级别绘制某个选项，在其他级别不绘制，并且游戏在运行时会更改质量级别，还要在绘制和不绘制该选项的级别下各绘制一次这个风格。</li>
+</ol>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/zh-hans/baked-textures/" hreflang="zh-Hans"><span class="label">烘焙</span><b>烘焙纹理</b><span>查看烘焙写入的纹理、略去其中一种、将精灵表打包进图集，并设置纹理的导入方式。</span></a><a class="door" href="/guide/sunforge/zh-hans/animations/" hreflang="zh-Hans"><span class="label">烘焙</span><b>动画</b><span>烘焙模型自身文件或其他文件中的动画，并选择烘焙预制件播放各个动画的时机。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="页脚">
+<a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans">指南</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/zh-hans/credits/">致谢</a><span class="languages" role="group" aria-label="语言"><a href="/guide/sunforge/en/performance/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/performance/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/ko/performance/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/performance/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/zh-hans/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

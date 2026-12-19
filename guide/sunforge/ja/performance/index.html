@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D ライティングのパフォーマンス: 各設定の負荷 | Sun Forge ガイド</title>
+<meta name="description" content="ライティング済みのシーンの描画負荷を下げ、ライティングの各設定の負荷を確認します。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/performance/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/performance/">
+<meta property="og:title" content="2D ライティングのパフォーマンス: 各設定の負荷 | Sun Forge ガイド">
+<meta property="og:description" content="ライティング済みのシーンの描画負荷を下げ、ライティングの各設定の負荷を確認します。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-1508db10-68eb8c46.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2D ライティングのパフォーマンス: 各設定の負荷">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ライティング", "item": "https://sunforgetools.com/guide/sunforge/ja/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "パフォーマンス", "item": "https://sunforgetools.com/guide/sunforge/ja/performance/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "2D ライティングのパフォーマンス: 各設定の負荷 | Sun Forge ガイド", "description": "ライティング済みのシーンの描画負荷を下げ、ライティングの各設定の負荷を確認します。", "image": ["https://sunforgetools.com/assets/share/guide-1508db10-68eb8c46.16x9.jpg", "https://sunforgetools.com/assets/share/guide-1508db10-68eb8c46.4x3.jpg", "https://sunforgetools.com/assets/share/guide-1508db10-68eb8c46.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/performance/", "inLanguage": "ja"}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/sunforge/en/performance/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/guide/sunforge/ja/performance/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/guide/sunforge/ko/performance/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/guide/sunforge/zh-hans/performance/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/sunforge/en/performance/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/performance/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/performance/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/performance/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/performance/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/en/performance/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/performance/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/performance/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/performance/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/ja/rebaking/" hreflang="ja">再ベイク</a></li><li><a href="/guide/sunforge/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/ja/baked-textures/" hreflang="ja">ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/ja/characters-in-props/" hreflang="ja">小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/ja/lights/" hreflang="ja">ライト</a></li><li><a href="/guide/sunforge/ja/styles/" hreflang="ja">スタイル</a></li><li><a href="/guide/sunforge/ja/tune-a-style/" hreflang="ja">スタイルの調整</a></li><li><a href="/guide/sunforge/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/ja/mist/" hreflang="ja">霧</a></li><li><a href="/guide/sunforge/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/ja/performance/" hreflang="ja" aria-current=page>パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/ja/isometric/" hreflang="ja">アイソメトリック</a></li><li><a href="/guide/sunforge/ja/side-view/" hreflang="ja">サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-performance"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">ライティング</a></li><li aria-current="page">パフォーマンス</li></ol></nav><h1 id="performance">2D ライティングの<wbr>パフォーマンス: 各設定の<wbr>負荷</h1><p class="lead">ライティング済みのシーンの描画負荷を下げ、ライティングの各設定の負荷を確認します。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#make-a-scene-cheaper-to-draw">シーンの描画負荷の軽減</a></li><li><a href="#what-each-setting-costs">各設定の負荷</a></li><li><a href="#the-first-frame-in-a-web-player">Web プレイヤーの最初のフレーム</a></li></ul></details></nav><article class="doc"><p>フレーム時間に影響する設定には、名前の後ろにゲージが表示され、ツールチップに負荷の内容が表示されます。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-performance-first-1508db10.scene.webp" srcset="/guide/pictures/guide-performance-first-1508db10.scene.768w.webp 768w, /guide/pictures/guide-performance-first-1508db10.scene.960w.webp 960w, /guide/pictures/guide-performance-first-1508db10.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="make-a-scene-cheaper-to-draw">シーンの<wbr>描画負荷の<wbr>軽減</h2>
+<ol>
+<li>Lighting Setup を選択し、<strong>パフォーマンス</strong> (Performance) を開きます。開いているシーンでフレーム時間やメモリを消費している項目が一覧表示されます。現在のフレームで負荷になっている項目が先に、オフになっている項目が後に、それぞれ負荷の大きい順に並びます。</li>
+<li>それらの負荷をまとめて設定するには、<strong>最速</strong> (Fastest)、<strong>バランス</strong> (Balanced)、<strong>フル</strong> (Full) のいずれかをクリックします。各ボタンが設定する内容は、そのボタンのツールチップに表示され、変更された内容はボタンの下の行に表示されます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.5976"><div class="canvas" style="aspect-ratio:507/303"><img src="/guide/pictures/guide-performance-balanced-lit-d400839e.webp" width="507" height="303" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:36.2919%;top:81.1881%;width:33.3333%;height:9.2409%"></i></div></figure></li>
+<li>1 つの負荷だけを変えるには、その行の横にある<strong>選択</strong> (Select) をクリックし、その設定がある場所で変更します。</li>
+</ol>
+<h2 id="what-each-setting-costs">各設定の<wbr>負荷</h2>
+<p>各数値は、テストシーンの 1 フレームあたりの GPU 時間に対する割合で、その設定を使わない場合 (比較の基準となる値がある行では、その値の場合) を基準にしています。デスクトップの数値は、行に別の記載がない限り、RTX 4060、3840 × 2160 で 2026 年 11 月に計測したものです。スマートフォンの数値は、Pixel 8a 本体の画面解像度で、Cast Shadow Field の単位毎のピクセル数 (Pixels Per Unit) を 128 にして、2026 年 10 月に計測したものです。範囲は、複数の計測値の幅を示します。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="what-each-setting-costs"><table class="stacks" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">設定</th>
+<th role="columnheader">設定する場所</th>
+<th role="columnheader">負荷</th>
+<th role="columnheader">計測値</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><strong>レンダースケール</strong> (Render Scale)</td>
+<td role="cell" data-label="設定する場所">各品質レベルの URP アセット</td>
+<td role="cell" data-label="負荷">大</td>
+<td role="cell" data-label="計測値">デスクトップ: 1 に対して 0.5 では 54 から 58% 短縮</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>霧有効</strong> (Mist Enabled)</td>
+<td role="cell" data-label="設定する場所">Lighting Setup、またはスタイルの<strong>デフォルトのライティング値</strong> (Default Lighting Values) と<strong>時間帯</strong> (Hours)</td>
+<td role="cell" data-label="負荷">大</td>
+<td role="cell" data-label="計測値">スマートフォン: 47%。デスクトップ: 29 から 31%</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>単位毎のピクセル数</strong></td>
+<td role="cell" data-label="設定する場所">Cast Shadow Field</td>
+<td role="cell" data-label="負荷">大</td>
+<td role="cell" data-label="計測値">スマートフォン: 128 に対して 64 では 36% 短縮。デスクトップ: 64 に対して 16 では、計測できないほど小さい差</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>スタイル</strong> (Style)</td>
+<td role="cell" data-label="設定する場所">Lighting Setup</td>
+<td role="cell" data-label="負荷">中</td>
+<td role="cell" data-label="計測値">スマートフォン、3 つのスタイルすべてでキャストシャドウの引き伸ばし (Cast Shadow Stretch) をオン: Regular と比べて、Cinematic は 30% 増、Flat は 7% 減。デスクトップ: Regular と比べて、Cinematic は 30 から 32%、Flat は 36 から 40% 増 (この 2 つのスタイルがオンにするキャストシャドウの引き伸ばしを含む)</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>モード</strong> (Mode)</td>
+<td role="cell" data-label="設定する場所">Cast Shadow Field</td>
+<td role="cell" data-label="負荷">中</td>
+<td role="cell" data-label="計測値">デスクトップ、2560 × 1440、キャラクター 1,000 体: 地面オーバーレイとスプライト (Ground Overlay And Sprites) は、地面オーバーレイのみ (Ground Overlay Only) と比べて、GPU 時間は 15 から 17%、メインスレッドの時間は 5 から 17% 増</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>キャストシャドウの引き伸ばし有効</strong> (Cast Shadow Stretch Enabled)</td>
+<td role="cell" data-label="設定する場所">Lighting Setup、またはスタイルの<strong>デフォルトのライティング値</strong>と<strong>時間帯</strong> (Hours)</td>
+<td role="cell" data-label="負荷">中</td>
+<td role="cell" data-label="計測値">デスクトップ: 影を長くしている間は 13%。Regular では、夜明けと夕暮れの時刻にこの設定がオンになります</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>ポストプロセス有効</strong> (Post Processing Enabled)</td>
+<td role="cell" data-label="設定する場所">Lighting Setup</td>
+<td role="cell" data-label="負荷">中</td>
+<td role="cell" data-label="計測値">スマートフォン: 約 1%。デスクトップ: 計測できないほど小さい負荷</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>照らされた地面からの光</strong> (Light From Lit Ground)</td>
+<td role="cell" data-label="設定する場所">スタイルの<strong>品質</strong> (Quality)</td>
+<td role="cell" data-label="負荷">中</td>
+<td role="cell" data-label="計測値">デスクトップ、Cinematic: 計測できないほど小さい負荷</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>スプライト上の正確な影</strong> (Exact Shadows On Sprites)</td>
+<td role="cell" data-label="設定する場所">スタイルの<strong>品質</strong></td>
+<td role="cell" data-label="負荷">中</td>
+<td role="cell" data-label="計測値">デスクトップ: 計測できないほど小さい負荷</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>霧の高さ</strong> (Mist Height)</td>
+<td role="cell" data-label="設定する場所">Lighting Setup、またはスタイルの<strong>デフォルトのライティング値</strong>と<strong>時間帯</strong></td>
+<td role="cell" data-label="負荷">小</td>
+<td role="cell" data-label="計測値">高さに応じて増加。単独では未計測</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>地面での半径</strong> (Ground Radius)</td>
+<td role="cell" data-label="設定する場所">Light Source、および Scene Lights の<strong>強さ</strong> (Intensity)</td>
+<td role="cell" data-label="負荷">小</td>
+<td role="cell" data-label="計測値">デスクトップ: テストシーンの Light Source 全体で 8 から 12%</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Sorted Ground Cover</strong></td>
+<td role="cell" data-label="設定する場所">草のシートに付けたこのコンポーネント</td>
+<td role="cell" data-label="負荷">小</td>
+<td role="cell" data-label="計測値">デスクトップ、2560 × 1440、キャラクター 1,000 体: 約 5 から 8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>デスクトップでは、<strong>雲の強さ</strong> (Cloud Strength)、<strong>Canopy Shade の強さ</strong> (Canopy Shade Strength)、Lighting Setup の<strong>スプライトのエミッション有効</strong> (Sprite Emission Enabled)、<strong>アンビエントオクルージョン有効</strong> (Ambient Occlusion Enabled)、<strong>セルフシャドウ有効</strong> (Self Shadow Enabled) の負荷は、小さすぎて計測できません。スマートフォンでは、雲、樹冠の日陰、アンビエントオクルージョンの負荷は、それぞれ 1% 以下です。</p>
+<h2 id="the-first-frame-in-a-web-player">Web プレイヤーの<wbr>最初の<wbr>フレーム</h2>
+<p>Web プレイヤーでは、ライティングスタイル、またはスタイルで使うマテリアルを初めて描画するフレームに、ブラウザーがシェーダーを準備するため、数秒かかることがあります。Windows の Chrome では、WebGPU で約 2 から 3 秒、WebGL 2 で約 7 から 13 秒です。この時間をロード画面の裏で済ませるには、次のようにしてください。</p>
+<ol>
+<li>スクリプトから <code>SetStyle</code> で Lighting Setup をゲームで使う各スタイルに切り替え、そのスタイルで使う各マテリアルのスプライトを 1 枚ずつ描画します。非アクティブなオブジェクトのマテリアルと、後で生成するプレハブのマテリアルも含めます。</li>
+<li>Sprite Skin でアニメーションするキャラクターがいて、<strong>プロジェクト設定 &gt; プレイヤー</strong> (Project Settings &gt; Player) の <strong>GPU スキニング</strong> (GPU Skinning) が <strong>CPU</strong> に設定されていない場合は、この手順を、そうしたキャラクターがどれもアクティブでない状態で 1 回、アクティブな状態でもう 1 回実行します。</li>
+<li>スタイルの<strong>品質</strong> (Quality) セクションで、あるオプションを一部の品質レベルでは描画し、ほかのレベルでは描画しないようにしていて、ゲームが実行中に品質レベルを切り替える場合は、そのスタイルを、オプションを描画するレベルと描画しないレベルのそれぞれでも描画します。</li>
+</ol>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/ja/baked-textures/" hreflang="ja"><span class="label">ベイク</span><b>ベイクしたテクスチャ</b><span>ベイクが書き出すテクスチャを確認し、その一部を除外し、シートをアトラスにパックし、テクスチャのインポート方法を設定します。</span></a><a class="door" href="/guide/sunforge/ja/animations/" hreflang="ja"><span class="label">ベイク</span><b>アニメーション</b><span>モデルのアニメーションを、モデル自身のファイルやほかのファイルからベイクし、ベイクしたプレハブがそれぞれを再生するタイミングを選びます。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/performance/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/performance/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/performance/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/performance/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

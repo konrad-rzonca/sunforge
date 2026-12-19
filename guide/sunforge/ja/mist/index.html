@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 2D のフォグと地面を這う霧: 高さ、流れ、発光 | Sun Forge ガイド</title>
+<meta name="description" content="地面を這う霧をオンにして濃さ、高さ、まだらの度合いを設定し、ライトで霧を発光させたり、一部の時刻だけ霧を表示したりします。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/mist/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/mist/">
+<meta property="og:title" content="Unity 2D のフォグと地面を這う霧: 高さ、流れ、発光 | Sun Forge ガイド">
+<meta property="og:description" content="地面を這う霧をオンにして濃さ、高さ、まだらの度合いを設定し、ライトで霧を発光させたり、一部の時刻だけ霧を表示したりします。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unity 2D のフォグと地面を這う霧: 高さ、流れ、発光">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ライティング", "item": "https://sunforgetools.com/guide/sunforge/ja/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "霧", "item": "https://sunforgetools.com/guide/sunforge/ja/mist/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity 2D のフォグと地面を這う霧: 高さ、流れ、発光 | Sun Forge ガイド", "description": "地面を這う霧をオンにして濃さ、高さ、まだらの度合いを設定し、ライトで霧を発光させたり、一部の時刻だけ霧を表示したりします。", "image": ["https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.16x9.jpg", "https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.4x3.jpg", "https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/mist/", "inLanguage": "ja"}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/sunforge/en/mist/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/guide/sunforge/ja/mist/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/guide/sunforge/ko/mist/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/guide/sunforge/zh-hans/mist/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/sunforge/en/mist/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/mist/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/mist/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/mist/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/en/mist/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/mist/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/mist/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/ja/rebaking/" hreflang="ja">再ベイク</a></li><li><a href="/guide/sunforge/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/ja/baked-textures/" hreflang="ja">ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/ja/characters-in-props/" hreflang="ja">小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/ja/lights/" hreflang="ja">ライト</a></li><li><a href="/guide/sunforge/ja/styles/" hreflang="ja">スタイル</a></li><li><a href="/guide/sunforge/ja/tune-a-style/" hreflang="ja">スタイルの調整</a></li><li><a href="/guide/sunforge/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/ja/mist/" hreflang="ja" aria-current=page>霧</a></li><li><a href="/guide/sunforge/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/ja/performance/" hreflang="ja">パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/ja/isometric/" hreflang="ja">アイソメトリック</a></li><li><a href="/guide/sunforge/ja/side-view/" hreflang="ja">サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-mist"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">ライティング</a></li><li aria-current="page">霧</li></ol></nav><h1 id="mist">Unity 2D の<wbr>フォグと<wbr>地面を<wbr>這う<wbr>霧: 高さ、<wbr>流れ、<wbr>発光</h1><p class="lead">地面を這う霧をオンにして濃さ、高さ、まだらの度合いを設定し、ライトで霧を発光させたり、一部の時刻だけ霧を表示したりします。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#turn-on-the-mist">霧の有効化</a></li><li><a href="#shape-the-mist">霧の形の調整</a></li><li><a href="#light-the-mist">霧のライティング</a></li><li><a href="#show-mist-at-some-hours-only">一部の時刻だけに表示する霧</a></li></ul></details></nav><article class="doc"><p>見下ろしやアイソメトリックのシーンでは、霧が地面に層をなして流れ、各スプライトを足元から覆います。ライトの光が差し込む場所では、霧が発光します。サイドビューでは霧は表示されません。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-mist-first-lit-e7571de5.scene.webp" srcset="/guide/pictures/guide-mist-first-lit-e7571de5.scene.768w.webp 768w, /guide/pictures/guide-mist-first-lit-e7571de5.scene.960w.webp 960w, /guide/pictures/guide-mist-first-lit-e7571de5.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="turn-on-the-mist">霧の<wbr>有効化</h2>
+<ol>
+<li>シーンの Lighting Setup を選択し (<a href="/guide/sunforge/ja/styles/#pick-a-style" hreflang="ja">スタイル › スタイルの選択</a>を参照)、<strong>値</strong> (Values) を開きます。</li>
+<li><strong>霧有効</strong> (Mist Enabled) をオンにします。地面とその上のスプライトに霧がかかり、霧の形を決める行がその下に表示されます。<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.3600"><div class="canvas" style="aspect-ratio:1728/622"><img src="/guide/pictures/guide-mist-on-lit-c367bd36.scene.webp" srcset="/guide/pictures/guide-mist-on-lit-c367bd36.scene.768w.webp 768w, /guide/pictures/guide-mist-on-lit-c367bd36.scene.960w.webp 960w, /guide/pictures/guide-mist-on-lit-c367bd36.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="622" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li><strong>霧の強さ</strong> (Mist Strength) を設定します。値を大きくするほど、霧で隠れる部分が増えます。</li>
+</ol>
+<p>霧は、パーティクル、シェーダーが <strong>Sun Forge/Hand-Drawn Shadow</strong> ではない影スプライト、霧を描画しない自作のシェーダーを覆いません (<a href="/guide/sunforge/ja/custom-shaders/#shader-graph" hreflang="ja">カスタムシェーダー › Shader Graph</a>を参照)。</p>
+<h2 id="shape-the-mist">霧の<wbr>形の<wbr>調整</h2>
+<p>各行は Lighting Setup の<strong>値</strong> (Values) にあり、表でほかのセクションを示していない行は<strong>霧</strong> (Mist) の下にあります。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="shape-the-mist"><table>
+<thead>
+<tr>
+<th>目的</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>霧の層の高さを変える</td>
+<td>ワールド単位の<strong>霧の高さ</strong> (Mist Height)</td>
+</tr>
+<tr>
+<td>霧をまだらにする</td>
+<td>低めの<strong>霧のカバレッジ</strong> (Mist Coverage)</td>
+</tr>
+<tr>
+<td>流れる速さを変える</td>
+<td><strong>霧の速度</strong> (Mist Speed)</td>
+</tr>
+<tr>
+<td>流れる向きを変える</td>
+<td><strong>天候</strong> (Weather) の下の<strong>天候のスクロール方向</strong> (Weather Scroll Direction)。雲の影の向きも変わります</td>
+</tr>
+<tr>
+<td>色味を付ける</td>
+<td><strong>霧の色</strong> (Mist Color)</td>
+</tr>
+</tbody>
+</table></div><figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.3600"><div class="canvas" style="aspect-ratio:1728/622"><img src="/guide/pictures/guide-mist-height-lit-8231e779.scene.webp" srcset="/guide/pictures/guide-mist-height-lit-8231e779.scene.768w.webp 768w, /guide/pictures/guide-mist-height-lit-8231e779.scene.960w.webp 960w, /guide/pictures/guide-mist-height-lit-8231e779.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1728px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1728" height="622" alt="" loading="lazy" aria-hidden="true"></div></figure>
+<h2 id="light-the-mist">霧の<wbr>ライティング</h2>
+<ol>
+<li>霧がある場所に Light Source を追加します (<a href="/guide/sunforge/ja/lights/#add-a-light" hreflang="ja">ライト › ライトの追加</a>を参照)。ライトの周りで、霧がライトの色で発光します。<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.3600"><div class="canvas" style="aspect-ratio:1728/622"><img src="/guide/pictures/guide-mist-glow-lit-fe3952c2.scene.webp" srcset="/guide/pictures/guide-mist-glow-lit-fe3952c2.scene.768w.webp 768w, /guide/pictures/guide-mist-glow-lit-fe3952c2.scene.960w.webp 960w, /guide/pictures/guide-mist-glow-lit-fe3952c2.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="622" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>日中も霧の発光を強く残すには、<strong>日中の霧の発光</strong> (Mist Glow In Daylight) を上げます。</li>
+</ol>
+<h2 id="show-mist-at-some-hours-only">一部の<wbr>時刻だけに<wbr>表示する<wbr>霧</h2>
+<ol>
+<li>自作のスタイルを使う Lighting Setup を選択します (<a href="/guide/sunforge/ja/tune-a-style/#make-a-style-of-your-own" hreflang="ja">スタイルの調整 › 自作のスタイルの作成</a>を参照)。<strong>値</strong> (Values) の下にある<strong>霧</strong> (Mist) の各行のうち、円形の矢印があるものは、その矢印をクリックします。これで、霧がスタイルの値で設定されます。</li>
+<li>自作のスタイルの名前が付いたセクションで<strong>時間帯</strong> (Hours) を開き、<strong>'Dawn': 06:00</strong> ('Dawn' at 06:00) など、霧を表示する時刻を開きます。</li>
+<li><strong>霧</strong>の下で、<strong>霧有効</strong> (Mist Enabled) の横にあるボックスをオンにしてから、<strong>霧有効</strong>をオンにします。</li>
+<li>一日の中でその時刻の前後にある時刻を開きます。夜明けの場合は、<strong>'Night': 20:00 から 04:00 まで</strong> ('Night' from 20:00 to 04:00) と <strong>'Morning': 09:00</strong> ('Morning' at 09:00) です。それぞれで、<strong>霧有効</strong>の横にあるボックスをオンにし、<strong>霧有効</strong>はオフのままにします。</li>
+</ol>
+<p>霧は前の時刻から設定した時刻にかけて濃くなり、後の時刻までに消えます。</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/ja/lights/" hreflang="ja"><span class="label">ライティング</span><b>ライト</b><span>Light Source を追加し、その光の形を整え、既存の Light 2D のライトもそのまま使います。</span></a><a class="door" href="/guide/sunforge/ja/performance/" hreflang="ja"><span class="label">ライティング</span><b>パフォーマンス</b><span>ライティング済みのシーンの描画負荷を下げ、ライティングの各設定の負荷を確認します。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/mist/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/mist/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/mist/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니티 2D 스프라이트의 발광 효과와 금속 질감 | Sun Forge 가이드</title>
+<meta name="description" content="직접 그린 스프라이트의 불꽃이나 동전, 칼날을 인스펙터에서 클릭해 발광시키거나 금속으로 바꿉니다.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ko/your-sprites/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ko/your-sprites/">
+<meta property="og:title" content="유니티 2D 스프라이트의 발광 효과와 금속 질감 | Sun Forge 가이드">
+<meta property="og:description" content="직접 그린 스프라이트의 불꽃이나 동전, 칼날을 인스펙터에서 클릭해 발광시키거나 금속으로 바꿉니다.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-da8bc4ad-24b0be28.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="유니티 2D 스프라이트의 발광 효과와 금속 질감">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ko/"}, {"@type": "ListItem", "position": 2, "name": "조명", "item": "https://sunforgetools.com/guide/sunforge/ko/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "직접 그린 스프라이트", "item": "https://sunforgetools.com/guide/sunforge/ko/your-sprites/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "유니티 2D 스프라이트의 발광 효과와 금속 질감 | Sun Forge 가이드", "description": "직접 그린 스프라이트의 불꽃이나 동전, 칼날을 인스펙터에서 클릭해 발광시키거나 금속으로 바꿉니다.", "image": ["https://sunforgetools.com/assets/share/guide-da8bc4ad-24b0be28.16x9.jpg", "https://sunforgetools.com/assets/share/guide-da8bc4ad-24b0be28.4x3.jpg", "https://sunforgetools.com/assets/share/guide-da8bc4ad-24b0be28.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ko/your-sprites/", "inLanguage": "ko"}
+</script>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="사이트 메뉴">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">기능</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ko/#features">모든 기능</a>
+<a href="/ko/sprite-baker/">스프라이트 베이커</a>
+<a href="/ko/2d-lighting/">2D 조명</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/ko/" hreflang="ko">가이드</a>
+<button type="button" class="support" popovertarget="support-address">지원</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a><div class="languages" role="group" aria-label="언어"><a href="/guide/sunforge/1.0/en/your-sprites/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/your-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/your-sprites/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/guide/sunforge/1.0/zh-hans/your-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="언어"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/1.0/en/your-sprites/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/your-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/your-sprites/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/guide/sunforge/1.0/zh-hans/your-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="가이드의 각 부분"><a href="/guide/sunforge/1.0/ko/" hreflang="ko" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ko/guide/unity/">Unity 2D</a></nav><label class="search"><span>검색</span><input type="search" placeholder="검색" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="일치하는 항목이 없습니다." hidden></div></div><details open><summary>목차</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="목차"><p class="label">시작</p><ul><li><a href="/guide/sunforge/1.0/ko/" hreflang="ko">개요</a></li><li><a href="/guide/sunforge/1.0/ko/requirements/" hreflang="ko">요구 사항</a></li><li><a href="/guide/sunforge/1.0/ko/troubleshooting/" hreflang="ko">문제 해결</a></li></ul><p class="label">베이크</p><ul><li><a href="/guide/sunforge/1.0/ko/first-bake/" hreflang="ko">첫 베이크</a></li><li><a href="/guide/sunforge/1.0/ko/bake-window/" hreflang="ko">Bake Window</a></li><li><a href="/guide/sunforge/1.0/ko/bake-output/" hreflang="ko">베이크가 만드는 파일</a></li><li><a href="/guide/sunforge/1.0/ko/rebaking/" hreflang="ko">다시 베이크</a></li><li><a href="/guide/sunforge/1.0/ko/animations/" hreflang="ko">애니메이션</a></li><li><a href="/guide/sunforge/1.0/ko/adjust-a-prefab/" hreflang="ko">프리팹 조정</a></li><li><a href="/guide/sunforge/1.0/ko/gameplay/" hreflang="ko">게임플레이</a></li><li><a href="/guide/sunforge/1.0/ko/model-materials/" hreflang="ko">모델의 머티리얼</a></li><li><a href="/guide/sunforge/1.0/ko/baked-textures/" hreflang="ko">베이크된 텍스처</a></li><li><a href="/guide/sunforge/1.0/ko/characters-in-props/" hreflang="ko">프롭 속의 캐릭터</a></li></ul><p class="label">조명</p><ul><li><a href="/guide/sunforge/1.0/ko/set-up-lighting/" hreflang="ko">씬 설정</a></li><li><a href="/guide/sunforge/1.0/ko/lights/" hreflang="ko">광원</a></li><li><a href="/guide/sunforge/1.0/ko/styles/" hreflang="ko">스타일</a></li><li><a href="/guide/sunforge/1.0/ko/tune-a-style/" hreflang="ko">스타일 조정</a></li><li><a href="/guide/sunforge/1.0/ko/time-of-day/" hreflang="ko">하루 중 시각</a></li><li><a href="/guide/sunforge/1.0/ko/shadows/" hreflang="ko">그림자</a></li><li><a href="/guide/sunforge/1.0/ko/mist/" hreflang="ko">안개</a></li><li><a href="/guide/sunforge/1.0/ko/your-sprites/" hreflang="ko" aria-current=page>직접 그린 스프라이트</a></li><li><a href="/guide/sunforge/1.0/ko/baked-sprites/" hreflang="ko">씬의 베이크된 스프라이트</a></li><li><a href="/guide/sunforge/1.0/ko/performance/" hreflang="ko">성능</a></li></ul><p class="label">게임 유형별</p><ul><li><a href="/guide/sunforge/1.0/ko/pixel-art/" hreflang="ko">픽셀 아트</a></li><li><a href="/guide/sunforge/1.0/ko/isometric/" hreflang="ko">아이소메트릭</a></li><li><a href="/guide/sunforge/1.0/ko/side-view/" hreflang="ko">사이드 뷰</a></li></ul><p class="label">레퍼런스</p><ul><li><a href="/guide/sunforge/1.0/ko/menus/" hreflang="ko">메뉴</a></li><li><a href="/guide/sunforge/1.0/ko/scene-view/" hreflang="ko">씬 뷰</a></li><li><a href="/guide/sunforge/1.0/ko/components/" hreflang="ko">컴포넌트</a></li><li><a href="/guide/sunforge/1.0/ko/changelog/" hreflang="ko">변경 로그</a></li></ul><p class="label">스크립팅과 셰이더</p><ul><li><a href="/guide/sunforge/1.0/ko/scripting/" hreflang="ko">스크립팅</a></li><li><a href="/guide/sunforge/1.0/ko/behaviors/" hreflang="ko">비헤이비어</a></li><li><a href="/guide/sunforge/1.0/ko/platformers-and-physics/" hreflang="ko">플랫포머와 물리</a></li><li><a href="/guide/sunforge/1.0/ko/extending-a-bake/" hreflang="ko">베이크 확장</a></li><li><a href="/guide/sunforge/1.0/ko/baking-from-code/" hreflang="ko">코드로 베이크</a></li><li><a href="/guide/sunforge/1.0/ko/lighting-from-code/" hreflang="ko">코드로 조명 설정</a></li><li><a href="/guide/sunforge/1.0/ko/custom-shaders/" hreflang="ko">직접 만든 셰이더</a></li><li><a href="/guide/sunforge/1.0/ko/geometry-texture-format/" hreflang="ko">지오메트리 텍스처 포맷</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-your-sprites"><p class="notice" hidden data-other="이 가이드는 1.0 버전용입니다. {asked} 버전에는 가이드가 없습니다." data-missing="이 버전에는 이 주소에 해당하는 항목이 없습니다."></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="이동 경로"><ol><li><a href="/guide/sunforge/1.0/ko/" hreflang="ko"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/1.0/ko/set-up-lighting/" hreflang="ko">조명</a></li><li aria-current="page">직접 그린 스프라이트</li></ol></nav><h1 id="sprite-textures">유니티 2D 스프라이트의 발광 효과와 금속 질감</h1><p class="lead">직접 그린 스프라이트의 불꽃이나 동전, 칼날을 인스펙터에서 클릭해 발광시키거나 금속으로 바꿉니다.</p></div><nav class="onpage" aria-label="이 페이지의 내용"><details open><summary>이 페이지의 내용</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#make-a-color-glow">색이 발광하게 하기</a></li><li><a href="#set-a-sprite-s-metal-and-gloss">스프라이트의 금속과 광택 설정</a></li><li><a href="#round-a-sprite-s-edges">스프라이트 가장자리 둥글게 하기</a></li><li><a href="#see-the-textures-in-the-scene-view">씬 뷰에서 텍스처 보기</a></li><li><a href="#bring-your-own">직접 만든 텍스처 가져오기</a></li><li><a href="#what-each-texture-holds">각 텍스처의 내용</a></li><li><a href="#painting-a-geometry-texture">지오메트리 텍스처 그리기</a></li><li><a href="#stand-a-sprite-on-its-feet">스프라이트를 발 위에 세우기</a></li></ul></details></nav><article class="doc"><p>직접 그린 스프라이트가 발광하고, 금속처럼 보이고, 가장자리에서 빛을 받게 하는 텍스처는 Sun Forge가 작성합니다. Sun Forge는 직접 만든 노멀 맵과 그 밖의 텍스처도 가져와 씁니다(<a href="/guide/sunforge/1.0/ko/your-sprites/#bring-your-own" hreflang="ko">직접 그린 스프라이트 › 직접 만든 텍스처 가져오기</a> 참조).</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-sprites-first-drawn-da8bc4ad.scene.webp" srcset="/guide/pictures/guide-sprites-first-drawn-da8bc4ad.scene.768w.webp 768w, /guide/pictures/guide-sprites-first-drawn-da8bc4ad.scene.960w.webp 960w, /guide/pictures/guide-sprites-first-drawn-da8bc4ad.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="make-a-color-glow">색이 발광하게 하기</h2>
+<ol>
+<li><strong>조명용으로 설정</strong>(Set Up for Lighting) 창으로 설정한 스프라이트를 선택하고, 그 스프라이트의 Lighting Style Renderer 컴포넌트에서 <strong>발광, 표면, 가장자리</strong>(Glow, Surfaces and Edges) 섹션을 엽니다. 이 섹션에는 빛을 받지 않은 스프라이트 그림이 표시됩니다.</li>
+<li><strong>발광 컬러 추가</strong>(Add Glow Color) 버튼을 클릭한 다음, 그 그림에서 불꽃의 주황색처럼 발광하는 색을 클릭합니다.</li>
+<li><strong>발광 부분</strong>(Glows) 그림을 확인합니다. 이 그림은 그 색과 일치하는 부분을 보여 주고 나머지는 회색으로 표시합니다. 발광해야 할 부분이 회색으로 남아 있으면 그림에 그 부분이 나타날 때까지 그 색의 <strong>허용치</strong>(Tolerance) 슬라이더 값을 높이거나, 그 부분의 발광 컬러를 추가합니다.<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.6410"><div class="canvas" style="aspect-ratio:507/325"><img src="/guide/pictures/guide-sprites-glow-row-drawn-77d41ab0.webp" width="507" height="325" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li><strong>텍스처 작성</strong>(Write Textures) 버튼을 클릭합니다. 이제 그 색이 낮에도 밤에도 발광합니다.<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-sprites-glow-drawn-843665ae.scene.webp" srcset="/guide/pictures/guide-sprites-glow-drawn-843665ae.scene.768w.webp 768w, /guide/pictures/guide-sprites-glow-drawn-843665ae.scene.960w.webp 960w, /guide/pictures/guide-sprites-glow-drawn-843665ae.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>발광 부분이 그 둘레의 지면과 스프라이트도 비추게 하려면 <strong>발광 광원</strong>(Glow Light) 행의 <strong>추가</strong>(Add) 버튼을 클릭합니다.<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-sprites-glow-light-drawn-8e3a9c67.scene.webp" srcset="/guide/pictures/guide-sprites-glow-light-drawn-8e3a9c67.scene.768w.webp 768w, /guide/pictures/guide-sprites-glow-light-drawn-8e3a9c67.scene.960w.webp 960w, /guide/pictures/guide-sprites-glow-light-drawn-8e3a9c67.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="set-a-sprite-s-metal-and-gloss">스프라이트의 금속과 광택 설정</h2>
+<ol>
+<li>스프라이트의 Lighting Style Renderer 컴포넌트에서 <strong>발광, 표면, 가장자리</strong>(Glow, Surfaces and Edges) 섹션을 엽니다.</li>
+<li><strong>표면 컬러</strong>(Surface Colors) 아래에서 <strong>표면 컬러 추가</strong>(Add Surface Color) 버튼을 클릭한 다음, 스프라이트 그림에서 동전이나 칼날처럼 금속인 부분을 클릭합니다.</li>
+<li><strong>광택 부분</strong>(Shines) 그림을 확인합니다. 이 그림은 그 색과 일치하는 부분을 보여 줍니다. 더 넓은 부분이 일치하게 하려면 그 색의 <strong>허용치</strong>(Tolerance) 슬라이더 값을 높입니다.</li>
+<li>그 색의 <strong>메탈릭</strong>(Metallic) 슬라이더와 <strong>평활도</strong>(Smoothness) 슬라이더를 설정합니다. 새로 추가한 색은 처음에 금속입니다.</li>
+<li><strong>텍스처 작성</strong>(Write Textures) 버튼을 클릭합니다. 금속 부분이 제 색을 유지한 채 더 어두워집니다.</li>
+</ol>
+<h2 id="round-a-sprite-s-edges">스프라이트 가장자리 둥글게 하기</h2>
+<ol>
+<li>스프라이트의 Lighting Style Renderer 컴포넌트에서 <strong>발광, 표면, 가장자리</strong>(Glow, Surfaces and Edges) 섹션을 엽니다.</li>
+<li><strong>가장자리</strong>(Edges) 아래에서 <strong>둥근 가장자리</strong>(Round Edges) 토글을 켭니다.</li>
+<li><strong>텍스처 작성</strong>(Write Textures) 버튼을 클릭합니다. 이제 스프라이트의 윤곽이 빛이 오는 쪽에서 빛을 받고, 안쪽은 직접 칠한 음영을 유지합니다.<figure class="shot" aria-hidden="true" style="--own:1052px;--ratio:0.6141"><div class="canvas" style="aspect-ratio:1052/646"><img src="/guide/pictures/guide-sprites-edges-drawn-73671325.scene.webp" srcset="/guide/pictures/guide-sprites-edges-drawn-73671325.scene.768w.webp 768w, /guide/pictures/guide-sprites-edges-drawn-73671325.scene.960w.webp 960w, /guide/pictures/guide-sprites-edges-drawn-73671325.scene.webp 1052w" sizes="(max-width: 860px) min(1052px, 100vw - 2px), (max-width: 1347px) min(1052px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1052px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1052" height="646" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h2 id="see-the-textures-in-the-scene-view">씬 뷰에서 텍스처 보기</h2>
+<ol>
+<li>씬 뷰 오른쪽 아래에서 <strong>Sun Forge 기즈모</strong>(Sun Forge Gizmos) 패널을 찾습니다. 패널이 보이지 않으면 씬 뷰 위에서 ` 키를 누르고, 열리는 메뉴에서 패널을 켭니다.</li>
+<li>패널 맨 아래에 있는 <strong>텍스처 보기</strong>(Texture View) 행을 켜고, 그 옆의 메뉴에서 텍스처 하나를 고릅니다. <strong>텍스처 보기</strong> 행을 끌 때까지 씬 뷰의 모든 스프라이트에 그 텍스처가 표시됩니다.<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-sprites-texture-drawn-c14148b5.scene.webp" srcset="/guide/pictures/guide-sprites-texture-drawn-c14148b5.scene.768w.webp 768w, /guide/pictures/guide-sprites-texture-drawn-c14148b5.scene.960w.webp 960w, /guide/pictures/guide-sprites-texture-drawn-c14148b5.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<ul>
+<li><strong>마스크</strong>(Mask) 옵션에서는 <strong>채널</strong>(Channel) 옆에서 채널을 고르세요. R 채널은 메탈릭, G 채널은 평활도입니다.</li>
+<li><strong>이미션</strong>(Emission) 옵션과 <strong>지오메트리</strong>(Geometry) 옵션에서는 그 텍스처가 없는 것은 모양 그대로 어두운 회색으로 표시됩니다.</li>
+<li>뷰에는 릿 또는 언릿 URP 머티리얼이 그리는 것만 표시되므로, <code>Sprites/Default</code> 셰이더를 쓰는 스프라이트, 드리운 그림자, 선, 텍스트는 보이지 않습니다.</li>
+</ul>
+<h2 id="bring-your-own">직접 만든 텍스처 가져오기</h2>
+<ol>
+<li>각 텍스처를 스프라이트의 텍스처 옆에 PNG로 저장하고, 이름은 아래 표와 같이 짓습니다. 여기서 <code>&lt;sheet&gt;</code> 부분은 그 텍스처의 확장자를 뺀 파일 이름입니다.</li>
+<li><strong>게임 오브젝트 &gt; Sun Forge &gt; Set Up for Lighting</strong>(GameObject &gt; Sun Forge &gt; Set Up for Lighting) 메뉴를 선택하거나, 스프라이트의 Lighting Style Renderer 컴포넌트에서 <strong>설정 변경</strong>(Change Setup) 버튼을 클릭합니다.</li>
+<li><strong>스프라이트</strong>(Sprites) 섹션에서 그 스프라이트의 행에 찾은 파일의 이름이 각각 나옵니다. <strong>적용</strong>(Apply) 버튼을 클릭해 그 파일을 스프라이트에 지정합니다. 그 종류의 텍스처가 이미 있는 스프라이트는 기존 텍스처를 유지합니다.<figure class="shot" aria-hidden="true" style="--own:641px;--ratio:0.3978"><div class="canvas" style="aspect-ratio:641/255"><img src="/guide/pictures/guide-sprites-files-drawn-172cbc40.webp" width="641" height="255" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:0.7800%;top:40.0000%;width:98.4399%;height:19.2157%"></i></div></figure></li>
+</ol>
+<p>Unity의 스프라이트 에디터(Sprite Editor) 창에 있는 <strong>보조 텍스처</strong>(Secondary Textures) 모듈에서 직접 연결할 수도 있습니다.</p>
+<h2 id="what-each-texture-holds">각 텍스처의 내용</h2>
+<p>스타일 머티리얼은 스프라이트에 다음 텍스처가 있으면 읽습니다.</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="what-each-texture-holds"><table class="stacks" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">머티리얼 슬롯</th>
+<th role="columnheader">파일</th>
+<th role="columnheader">보조 텍스처 이름</th>
+<th role="columnheader">채널</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><strong>Normal Map</strong></td>
+<td role="cell" data-label="파일"><code>&lt;sheet&gt;_Normal.png</code></td>
+<td role="cell" data-label="보조 텍스처 이름"><code>_NormalMap</code></td>
+<td role="cell" data-label="채널">위에서 본 모습으로 그린 씬의 지면(Ground) 역할에서는 탑다운으로 그린 노멀 맵. 그 밖에는 서 있는 스프라이트와 같은 각도에서 그린 노멀 맵. 스프라이트 바깥의 텍셀은 평평한 노멀인 128, 128, 255로 채우세요. 그렇지 않으면 스프라이트 가장자리가 어둡게 표시됩니다.</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Mask</strong></td>
+<td role="cell" data-label="파일"><code>&lt;sheet&gt;_MaskTex.png</code></td>
+<td role="cell" data-label="보조 텍스처 이름"><code>_MaskTex</code></td>
+<td role="cell" data-label="채널">R 메탈릭, G 평활도, B 앰비언트 오클루전. 베이크된 스프라이트에서는 A 태양 빛이 닿는 정도. 선형</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Emission</strong></td>
+<td role="cell" data-label="파일"><code>&lt;sheet&gt;_Emission.png</code></td>
+<td role="cell" data-label="보조 텍스처 이름"><code>_EmissionTex</code></td>
+<td role="cell" data-label="채널">강도 1에서의 발광 컬러, sRGB. Sun Forge가 렌더링하거나 작성한 텍스처의 A는 스프라이트가 자체 발광에서 받는 빛의 양</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Geometry Texture</strong></td>
+<td role="cell" data-label="파일"><code>&lt;sheet&gt;_Geometry.png</code></td>
+<td role="cell" data-label="보조 텍스처 이름"><code>_GeometryTex</code></td>
+<td role="cell" data-label="채널">R 피벗 위의 높이. 피벗에서 검은색이고 밝을수록 높습니다. A는 선택 사항입니다(<a href="/guide/sunforge/1.0/ko/geometry-texture-format/#geometry-textures" hreflang="ko">지오메트리 텍스처 포맷</a> 참조). 선형이며 크런치 압축을 쓰지 않습니다</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>_MaskTex</code> 텍스처에 채널 배치가 다른 마스크가 있는 스프라이트는 조명이 잘못 표시됩니다.</p>
+<h2 id="painting-a-geometry-texture">지오메트리 텍스처 그리기</h2>
+<p>똑바로 서 있는 스프라이트에는 지오메트리 텍스처가 필요 없습니다. 탁자 상판, 수레, 누워 있는 인물처럼 똑바로 선 카드가 아닌 스프라이트에 그리세요.</p>
+<ol>
+<li>스프라이트가 덮는 모든 픽셀을 회색으로 칠합니다. 지면에서는 검은색이고, 높이 서 있을수록 밝습니다. 시트에서 어떤 스프라이트를 똑바로 선 카드로 두려면 그 스프라이트를 투명하게 남겨 둡니다.</li>
+<li>스프라이트의 피벗을 수레의 앞바퀴처럼 앞쪽 가장자리가 지면과 만나는 곳에 둡니다. 탁자 위의 램프처럼 다른 스프라이트 위에 서 있는 스프라이트는 피벗을 탁자와 만나는 곳에 두고, 그 스프라이트의 Lighting Style Renderer 컴포넌트에서 <strong>지면 위 높이</strong>(Height Above Ground) 필드를 탁자의 높이로 설정합니다.</li>
+<li>배경이 투명한 PNG를 시트 옆에 <code>&lt;sheet&gt;_Geometry.png</code> 이름으로 내보냅니다.</li>
+<li><strong>게임 오브젝트 &gt; Sun Forge &gt; Set Up for Lighting</strong>(GameObject &gt; Sun Forge &gt; Set Up for Lighting) 메뉴를 선택합니다. 스프라이트의 행에 그 텍스처의 이름이 나오고, <strong>적용</strong>(Apply) 버튼이 텍스처를 임포트해 스프라이트에 지정합니다. 이제 탁자 위의 촛불처럼 스프라이트의 윗부분에 놓인 광원이 그 윗부분을 비춥니다.<figure class="shot" aria-hidden="true" style="--own:1692px;--ratio:0.3818"><div class="canvas" style="aspect-ratio:1692/646"><img src="/guide/pictures/guide-sprites-geometry-drawn-15746a5a.scene.webp" srcset="/guide/pictures/guide-sprites-geometry-drawn-15746a5a.scene.768w.webp 768w, /guide/pictures/guide-sprites-geometry-drawn-15746a5a.scene.960w.webp 960w, /guide/pictures/guide-sprites-geometry-drawn-15746a5a.scene.webp 1692w" sizes="(max-width: 860px) min(1692px, 100vw - 2px), (max-width: 1347px) min(1692px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1692px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1692" height="646" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<ul>
+<li>픽셀 단위로 작업하려면 회색 값을 <code>height in pixels * 255 / (Pixels Per Unit * range)</code> 식으로 구하세요. 여기서 range 값은 머티리얼의 <strong>Height Range (World Units)</strong> 프로퍼티 값입니다. 단위당 픽셀(Pixels Per Unit) 32와 기본 범위 8에서는 회색 한 단계가 약 1픽셀입니다.</li>
+<li>굴뚝처럼 수직으로 서 있는 부분이 그림에서 N픽셀 높이라면 실제 높이는 <code>N / cos(elevation)</code> 픽셀입니다. 여기서 elevation 값은 Lighting Setup 컴포넌트의 <strong>아트 시점</strong>(Art View) 행에 설정한 고도각입니다.</li>
+</ul>
+<h2 id="stand-a-sprite-on-its-feet">스프라이트를 발 위에 세우기</h2>
+<p>스프라이트는 발이 닿는 선을 기준으로 그림자를 드리우고 정렬됩니다. 조명용으로 설정(Set Up for Lighting) 창은 아트에서 찾은 가장 낮은 발의 위치에 그 선을 둡니다. 상자 둘레에 흩어진 동전처럼 아트가 발보다 아래로 뻗어 있으면 선을 직접 옮기세요.</p>
+<ol>
+<li>스프라이트를 선택합니다. 씬 뷰의 <strong>Sun Forge 기즈모</strong>(Sun Forge Gizmos) 패널에서 <strong>발 기준선</strong>(Feet Line) 행을 켭니다.</li>
+<li>파선을 스프라이트의 발로 드래그합니다.<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-sprites-feet-line-lit-72de4d0e.scene.webp" srcset="/guide/pictures/guide-sprites-feet-line-lit-72de4d0e.scene.768w.webp 768w, /guide/pictures/guide-sprites-feet-line-lit-72de4d0e.scene.960w.webp 960w, /guide/pictures/guide-sprites-feet-line-lit-72de4d0e.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>인스펙터에서 그 스프라이트의 Lighting Style Renderer 컴포넌트에 있는 <strong>적용</strong>(Apply) 버튼을 클릭합니다. 적용하기 전에 <strong>초기화</strong>(Reset) 버튼을 클릭하면 선이 Sun Forge가 찾은 발의 위치로 돌아갑니다.</li>
+</ol>
+<p>조명용으로 설정 창과 발 기준선은 그 렌더러의 Animator 컴포넌트가 재생하는 다른 스프라이트의 피벗도 옮깁니다. 스크립트가 바꿔 넣는 스프라이트처럼 코드가 렌더러에 표시하는 그 밖의 스프라이트는 스프라이트 에디터(Sprite Editor) 창에서 피벗을 발에 맞추세요.</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/1.0/ko/lights/" hreflang="ko"><span class="label">조명</span><b>광원</b><span>Light Source 컴포넌트를 추가해 빛의 모양을 잡고, 기존 Light 2D 광원도 계속 사용합니다.</span></a><a class="door" href="/guide/sunforge/1.0/ko/shadows/" hreflang="ko"><span class="label">조명</span><b>그림자</b><span>그림자가 지는 곳을 정하고, 그림자를 더 진하게 하거나 길게 하거나 방향을 바꾸고, 구름 그림자와 나무 아래의 그늘을 추가합니다.</span></a><a class="door" href="/ko/guide/unity/2d-sprite-normal-maps/"><span class="label">Unity 2D</span><b>스프라이트 노멀 맵</b><span>2D 광원이 입체에 음영을 넣도록 스프라이트에 노멀 맵을 추가하는 방법과, 스프라이트가 평평하게 남을 때 확인할 사항을 다룹니다.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="바닥글">
+<a href="/guide/sunforge/1.0/ko/" hreflang="ko">가이드</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ko/credits/">크레딧</a><span class="languages" role="group" aria-label="언어"><a href="/guide/sunforge/1.0/en/your-sprites/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/your-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/your-sprites/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/guide/sunforge/1.0/zh-hans/your-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/1.0/ko/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

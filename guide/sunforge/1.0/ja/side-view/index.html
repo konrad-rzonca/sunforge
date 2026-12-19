@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 2D 横スクロールゲームのライティングとスプライト | Sun Forge ガイド</title>
+<meta name="description" content="横から見て描かれたシーンをライティングし、その壁にたいまつを置き、左右を向くアクターをベイクします。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/side-view/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/side-view/">
+<meta property="og:title" content="Unity 2D 横スクロールゲームのライティングとスプライト | Sun Forge ガイド">
+<meta property="og:description" content="横から見て描かれたシーンをライティングし、その壁にたいまつを置き、左右を向くアクターをベイクします。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-e9a619b4-748ca5ec.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unity 2D 横スクロールゲームのライティングとスプライト">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ゲームの種類別", "item": "https://sunforgetools.com/guide/sunforge/ja/pixel-art/"}, {"@type": "ListItem", "position": 3, "name": "サイドビュー", "item": "https://sunforgetools.com/guide/sunforge/ja/side-view/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity 2D 横スクロールゲームのライティングとスプライト | Sun Forge ガイド", "description": "横から見て描かれたシーンをライティングし、その壁にたいまつを置き、左右を向くアクターをベイクします。", "image": ["https://sunforgetools.com/assets/share/guide-e9a619b4-748ca5ec.16x9.jpg", "https://sunforgetools.com/assets/share/guide-e9a619b4-748ca5ec.4x3.jpg", "https://sunforgetools.com/assets/share/guide-e9a619b4-748ca5ec.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/side-view/", "inLanguage": "ja"}
+</script>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/1.0/en/side-view/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/side-view/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/side-view/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/side-view/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/1.0/en/side-view/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/side-view/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/side-view/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/side-view/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/1.0/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/1.0/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/1.0/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/1.0/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/1.0/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/1.0/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/1.0/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/1.0/ja/rebaking/" hreflang="ja">再ベイク</a></li><li><a href="/guide/sunforge/1.0/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/1.0/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/1.0/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/1.0/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/1.0/ja/baked-textures/" hreflang="ja">ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/1.0/ja/characters-in-props/" hreflang="ja">小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/1.0/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/1.0/ja/lights/" hreflang="ja">ライト</a></li><li><a href="/guide/sunforge/1.0/ja/styles/" hreflang="ja">スタイル</a></li><li><a href="/guide/sunforge/1.0/ja/tune-a-style/" hreflang="ja">スタイルの調整</a></li><li><a href="/guide/sunforge/1.0/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/1.0/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/1.0/ja/mist/" hreflang="ja">霧</a></li><li><a href="/guide/sunforge/1.0/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/1.0/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/1.0/ja/performance/" hreflang="ja">パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/1.0/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/1.0/ja/isometric/" hreflang="ja">アイソメトリック</a></li><li><a href="/guide/sunforge/1.0/ja/side-view/" hreflang="ja" aria-current=page>サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/1.0/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/1.0/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/1.0/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/1.0/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/1.0/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/1.0/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/1.0/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/1.0/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/1.0/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/1.0/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/1.0/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/1.0/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-side-view"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/1.0/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/1.0/ja/pixel-art/" hreflang="ja">ゲームの種類別</a></li><li aria-current="page">サイドビュー</li></ol></nav><h1 id="side-views">Unity 2D 横スクロールゲームの<wbr>ライティングと<wbr>スプライト</h1><p class="lead">横から見て描かれたシーンをライティングし、その壁にたいまつを置き、左右を向くアクターをベイクします。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#put-the-sun-on-one-side">片側からの太陽光</a></li><li><a href="#light-a-torch-on-a-wall">壁のたいまつのライティング</a></li><li><a href="#what-a-side-view-leaves-out">サイドビューで表示されないもの</a></li><li><a href="#side-view-bakes">サイドビューのベイク</a></li></ul></details></nav><article class="doc"><p>プラットフォーマーなど、横から見て描かれたシーンでは、ライティングをサイドビューとしてセットアップしてください。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-side-first-side-e9a619b4.scene.webp" srcset="/guide/pictures/guide-side-first-side-e9a619b4.scene.768w.webp 768w, /guide/pictures/guide-side-first-side-e9a619b4.scene.960w.webp 960w, /guide/pictures/guide-side-first-side-e9a619b4.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<ol>
+<li><strong>ゲームオブジェクト &gt; Sun Forge &gt; Set Up for Lighting</strong> (GameObject &gt; Sun Forge &gt; Set Up for Lighting) を選択します。</li>
+<li>ウィンドウの最初の行にある<strong>アートの視点</strong> (Art View) で<strong>サイドビュー</strong> (From the Side) を選び、<strong>適用する</strong> (Apply) をクリックします。これで、スプライト、床、壁が、どのスタイルとマテリアルでもサイドビューとして照らされます。<figure class="shot" aria-hidden="true" style="--own:520px;--ratio:0.8885"><div class="canvas" style="aspect-ratio:520/462"><img src="/guide/pictures/guide-step-side-textured-d6870361.webp" width="520" height="462" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:0.7692%;top:0.4329%;width:98.4615%;height:16.8831%"></i></div></figure></li>
+</ol>
+<p><strong>アートの視点</strong>は Lighting Setup にもあり、後からそこで変更できます。アートの視点はシーンの Lighting Setup ごとに設定されるため、1 つのプロジェクトにサイドビューのステージと見下ろしのステージを混在させられます。</p>
+<h2 id="put-the-sun-on-one-side">片側からの<wbr>太陽光</h2>
+<ol>
+<li>Lighting Setup を選択し、<strong>値</strong> (Values) を開きます。</li>
+<li><strong>太陽</strong> (Sun) の下で、<strong>太陽の方向</strong> (Sun Direction) を、太陽を右側に置くなら 145、左側に置くなら 215 に設定します。これで、法線マップを持つスプライトがその側から照らされます。</li>
+<li><strong>太陽の仰角</strong> (Sun Elevation) を、太陽の高さに合わせて設定します。</li>
+</ol>
+<span id="lights-in-a-side-view"></span><h2 id="light-a-torch-on-a-wall">壁の<wbr>たいまつの<wbr>ライティング</h2>
+<ol>
+<li><strong>ゲームオブジェクト &gt; Sun Forge &gt; Light Source &gt; Fire &gt; Torch</strong> (GameObject &gt; Sun Forge &gt; Light Source &gt; Fire &gt; Torch) を選択し、ライトをアートのたいまつの位置に移動します。</li>
+<li>Lighting Setup を選択し、<strong>スタイル</strong> (Style) の下にある<strong>時刻</strong> (Time Of Day) を、22 など夜の時刻に設定します。たいまつが周りの壁と近くのスプライトを照らします。</li>
+</ol>
+<ul>
+<li>昼間に太陽の光で照射範囲が見えなくなる場合は、ライトの<strong>強さ</strong> (Intensity) を上げてください。Flat スタイルでは、Lighting Setup の<strong>太陽光下の Light Source</strong> (Light Sources In Sunlight) も上げてください。</li>
+<li><strong>地面からの高さ</strong> (Height Above Ground) は、ライトがアートからどれだけ手前に離れているかを表し、<strong>地面での半径</strong> (Ground Radius) は、光が画面上でどこまで届くかを表します。壁に掛けたランプや手に持ったランプでは、どれだけ高い位置にあっても、<strong>地面からの高さ</strong>を小さく設定してください。</li>
+<li>ライトは、背景も含め、届く範囲にあるサイドビューのスプライトをすべて照らします。背景を照らさないようにするには、ライトの<strong>除外するオブジェクト</strong> (Excluded Objects) に追加してください。</li>
+<li>壁のたいまつの前を歩くキャラクターのように、<strong>Z</strong> がライトより小さいスプライトは、ライトの手前にあります。この場合、光はスプライトの縁にしか届かず、Flat ではスプライトにまったく届きません。スプライトの正面を照らすには、ライトの Z をスプライトの Z 以下にしてください。</li>
+</ul>
+<h2 id="what-a-side-view-leaves-out">サイドビューで<wbr>表示されない<wbr>もの</h2>
+<ul>
+<li>雲の影、樹冠の日陰、霧、グラウンドカバー、キャストシャドウ、<strong>キャストシャドウの引き伸ばし</strong> (Cast Shadow Stretch)、<strong>照らされた地面からの光</strong> (Light From Lit Ground)、<strong>スプライト上の正確な影</strong> (Exact Shadows On Sprites) は表示されません。サイドビューには、これらがかかる地面が映らないためです。</li>
+<li>角度を付けてベイクしたスプライトには、<strong>見下ろし</strong> (From Above) を使ってください。</li>
+</ul>
+<h2 id="side-view-bakes">サイドビューの<wbr>ベイク</h2>
+<p>プラットフォーマーなど、サイドビューのゲーム用にアクターをベイクする手順は次のとおりです。</p>
+<ol>
+<li>ベイク (Bake) タブで、<strong>アーキタイプ</strong> (Archetype) の隣にある<strong>編集</strong> (Edit) をクリックします。アーキタイプ (Archetypes) タブが開き、ベイクのアーキタイプが表示されます。</li>
+<li>カメラ (CAMERA) セクションで、<strong>俯角</strong> (Elevation Angle) を 0 に設定します。プレビューに、横から見たモデルが表示されます。影 (SHADOW) セクションで、<strong>太陽の方向</strong> (Sun Direction) を、Lighting Setup の<strong>値</strong> (Values) にある<strong>太陽の方向</strong>と同じ値 (145 など) に設定します。こうすると、シーンの太陽は置いた側にとどまります。</li>
+<li><strong>方向</strong> (Directions) を 4 に設定します。その横の ▸ をクリックしてリングを表示し、0° と 180° を向く方向をクリックしてオフにします。こうすると、アクターは左または右を向き、最初は右を向きます。</li>
+<li>コライダーが足元ではなく本体全体を覆うようにするには、<strong>俯角</strong>の下にある<strong>全体を覆う</strong> (Cover Whole Body) をクリックします。</li>
+<li><strong>保存</strong> (Save) をクリックしてから、ベイクタブの<strong>ベイク</strong> (Bake) をクリックします。</li>
+</ol>
+<p>サイドビューのベイクが使う各アーキタイプで、小道具用のものも含めて、<strong>俯角</strong>を 0 に設定してください。</p>
+<p>プラットフォーマーでは、自作のスクリプトでアクターを動かしてください (<a href="/guide/sunforge/1.0/ja/platformers-and-physics/#side-view-games" hreflang="ja">プラットフォーマーと物理</a>を参照)。</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/1.0/ja/platformers-and-physics/" hreflang="ja"><span class="label">スクリプティングとシェーダー</span><b>プラットフォーマーと物理</b><span>自作のスクリプトで、ベイクしたアクターをサイドビューで歩かせてジャンプさせ、ベイクしたプレハブを低レベル 2D 物理ワールドで動かします。</span></a><a class="door" href="/guide/sunforge/1.0/ja/lights/" hreflang="ja"><span class="label">ライティング</span><b>ライト</b><span>Light Source を追加し、その光の形を整え、既存の Light 2D のライトもそのまま使います。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/1.0/en/side-view/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/side-view/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/side-view/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/side-view/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/1.0/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

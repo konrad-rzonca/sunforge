@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>베이크가 만드는 파일, Addressables, 버전 관리 | Sun Forge 가이드</title>
+<meta name="description" content="베이크가 만드는 모든 파일과 그 위치, Addressables 패키지로 출력을 로드하는 방법, 커밋할 파일.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ko/bake-output/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ko/bake-output/">
+<meta property="og:title" content="베이크가 만드는 파일, Addressables, 버전 관리 | Sun Forge 가이드">
+<meta property="og:description" content="베이크가 만드는 모든 파일과 그 위치, Addressables 패키지로 출력을 로드하는 방법, 커밋할 파일.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-7625ae86-ea9415e3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="베이크가 만드는 파일, Addressables, 버전 관리">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ko/"}, {"@type": "ListItem", "position": 2, "name": "베이크", "item": "https://sunforgetools.com/guide/sunforge/ko/first-bake/"}, {"@type": "ListItem", "position": 3, "name": "베이크가 만드는 파일", "item": "https://sunforgetools.com/guide/sunforge/ko/bake-output/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "베이크가 만드는 파일, Addressables, 버전 관리 | Sun Forge 가이드", "description": "베이크가 만드는 모든 파일과 그 위치, Addressables 패키지로 출력을 로드하는 방법, 커밋할 파일.", "image": ["https://sunforgetools.com/assets/share/guide-7625ae86-ea9415e3.16x9.jpg", "https://sunforgetools.com/assets/share/guide-7625ae86-ea9415e3.4x3.jpg", "https://sunforgetools.com/assets/share/guide-7625ae86-ea9415e3.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ko/bake-output/", "inLanguage": "ko"}
+</script>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="사이트 메뉴">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">기능</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ko/#features">모든 기능</a>
+<a href="/ko/sprite-baker/">스프라이트 베이커</a>
+<a href="/ko/2d-lighting/">2D 조명</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/ko/" hreflang="ko">가이드</a>
+<button type="button" class="support" popovertarget="support-address">지원</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a><div class="languages" role="group" aria-label="언어"><a href="/guide/sunforge/1.0/en/bake-output/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/bake-output/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/bake-output/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/guide/sunforge/1.0/zh-hans/bake-output/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="언어"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/1.0/en/bake-output/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/bake-output/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/bake-output/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/guide/sunforge/1.0/zh-hans/bake-output/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="가이드의 각 부분"><a href="/guide/sunforge/1.0/ko/" hreflang="ko" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ko/guide/unity/">Unity 2D</a></nav><label class="search"><span>검색</span><input type="search" placeholder="검색" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="일치하는 항목이 없습니다." hidden></div></div><details open><summary>목차</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="목차"><p class="label">시작</p><ul><li><a href="/guide/sunforge/1.0/ko/" hreflang="ko">개요</a></li><li><a href="/guide/sunforge/1.0/ko/requirements/" hreflang="ko">요구 사항</a></li><li><a href="/guide/sunforge/1.0/ko/troubleshooting/" hreflang="ko">문제 해결</a></li></ul><p class="label">베이크</p><ul><li><a href="/guide/sunforge/1.0/ko/first-bake/" hreflang="ko">첫 베이크</a></li><li><a href="/guide/sunforge/1.0/ko/bake-window/" hreflang="ko">Bake Window</a></li><li><a href="/guide/sunforge/1.0/ko/bake-output/" hreflang="ko" aria-current=page>베이크가 만드는 파일</a></li><li><a href="/guide/sunforge/1.0/ko/rebaking/" hreflang="ko">다시 베이크</a></li><li><a href="/guide/sunforge/1.0/ko/animations/" hreflang="ko">애니메이션</a></li><li><a href="/guide/sunforge/1.0/ko/adjust-a-prefab/" hreflang="ko">프리팹 조정</a></li><li><a href="/guide/sunforge/1.0/ko/gameplay/" hreflang="ko">게임플레이</a></li><li><a href="/guide/sunforge/1.0/ko/model-materials/" hreflang="ko">모델의 머티리얼</a></li><li><a href="/guide/sunforge/1.0/ko/baked-textures/" hreflang="ko">베이크된 텍스처</a></li><li><a href="/guide/sunforge/1.0/ko/characters-in-props/" hreflang="ko">프롭 속의 캐릭터</a></li></ul><p class="label">조명</p><ul><li><a href="/guide/sunforge/1.0/ko/set-up-lighting/" hreflang="ko">씬 설정</a></li><li><a href="/guide/sunforge/1.0/ko/lights/" hreflang="ko">광원</a></li><li><a href="/guide/sunforge/1.0/ko/styles/" hreflang="ko">스타일</a></li><li><a href="/guide/sunforge/1.0/ko/tune-a-style/" hreflang="ko">스타일 조정</a></li><li><a href="/guide/sunforge/1.0/ko/time-of-day/" hreflang="ko">하루 중 시각</a></li><li><a href="/guide/sunforge/1.0/ko/shadows/" hreflang="ko">그림자</a></li><li><a href="/guide/sunforge/1.0/ko/mist/" hreflang="ko">안개</a></li><li><a href="/guide/sunforge/1.0/ko/your-sprites/" hreflang="ko">직접 그린 스프라이트</a></li><li><a href="/guide/sunforge/1.0/ko/baked-sprites/" hreflang="ko">씬의 베이크된 스프라이트</a></li><li><a href="/guide/sunforge/1.0/ko/performance/" hreflang="ko">성능</a></li></ul><p class="label">게임 유형별</p><ul><li><a href="/guide/sunforge/1.0/ko/pixel-art/" hreflang="ko">픽셀 아트</a></li><li><a href="/guide/sunforge/1.0/ko/isometric/" hreflang="ko">아이소메트릭</a></li><li><a href="/guide/sunforge/1.0/ko/side-view/" hreflang="ko">사이드 뷰</a></li></ul><p class="label">레퍼런스</p><ul><li><a href="/guide/sunforge/1.0/ko/menus/" hreflang="ko">메뉴</a></li><li><a href="/guide/sunforge/1.0/ko/scene-view/" hreflang="ko">씬 뷰</a></li><li><a href="/guide/sunforge/1.0/ko/components/" hreflang="ko">컴포넌트</a></li><li><a href="/guide/sunforge/1.0/ko/changelog/" hreflang="ko">변경 로그</a></li></ul><p class="label">스크립팅과 셰이더</p><ul><li><a href="/guide/sunforge/1.0/ko/scripting/" hreflang="ko">스크립팅</a></li><li><a href="/guide/sunforge/1.0/ko/behaviors/" hreflang="ko">비헤이비어</a></li><li><a href="/guide/sunforge/1.0/ko/platformers-and-physics/" hreflang="ko">플랫포머와 물리</a></li><li><a href="/guide/sunforge/1.0/ko/extending-a-bake/" hreflang="ko">베이크 확장</a></li><li><a href="/guide/sunforge/1.0/ko/baking-from-code/" hreflang="ko">코드로 베이크</a></li><li><a href="/guide/sunforge/1.0/ko/lighting-from-code/" hreflang="ko">코드로 조명 설정</a></li><li><a href="/guide/sunforge/1.0/ko/custom-shaders/" hreflang="ko">직접 만든 셰이더</a></li><li><a href="/guide/sunforge/1.0/ko/geometry-texture-format/" hreflang="ko">지오메트리 텍스처 포맷</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-bake-output"><p class="notice" hidden data-other="이 가이드는 1.0 버전용입니다. {asked} 버전에는 가이드가 없습니다." data-missing="이 버전에는 이 주소에 해당하는 항목이 없습니다."></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="이동 경로"><ol><li><a href="/guide/sunforge/1.0/ko/" hreflang="ko"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/1.0/ko/first-bake/" hreflang="ko">베이크</a></li><li aria-current="page">베이크가 만드는 파일</li></ol></nav><h1>베이크가 만드는 파일, Addressables, 버전 관리</h1><p class="lead">베이크가 만드는 모든 파일과 그 위치, Addressables 패키지로 출력을 로드하는 방법, 커밋할 파일.</p></div><nav class="onpage" aria-label="이 페이지의 내용"><details open><summary>이 페이지의 내용</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#files">파일</a></li><li><a href="#addressables">Addressables</a></li><li><a href="#version-control">버전 관리</a></li></ul></details></nav><article class="doc"><h2 id="files">파일</h2>
+<p>베이크는 <code>&lt;Output Root&gt;/&lt;Output Name&gt;/</code> 폴더에 파일을 씁니다. <strong>출력 루트</strong>(Output Root) 필드가 비어 있는 아키타입은 Sun Forge 폴더의 <code>Output/&lt;archetype&gt;</code> 폴더에 베이크합니다. Sun Forge 폴더는 <strong>프로젝트 설정 &gt; Sun Forge</strong>(Project Settings &gt; Sun Forge) 창에서 바꾸지 않으면 <code>Assets/SunForge</code> 폴더입니다.</p><figure class="shot" aria-hidden="true" style="--own:1080px;--ratio:0.6278"><div class="canvas" style="aspect-ratio:1080/678"><img src="/guide/pictures/guide-bake-output-first-empty-4ed5adab.webp" width="1080" height="678" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<div class="table" tabindex="0" role="group" aria-labelledby="files"><table>
+<thead>
+<tr>
+<th>파일</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Name&gt;.prefab</code></td>
+<td>씬에 배치할 프리팹</td>
+</tr>
+<tr>
+<td><code>&lt;Name&gt;_BakedData.asset</code></td>
+<td>베이크가 측정한 모든 값. 스크립트가 읽는 데이터</td>
+</tr>
+<tr>
+<td><code>&lt;Name&gt;_Controller.controller</code></td>
+<td>베이크에 애니메이션이 있고 <strong>애니메이션 플레이어</strong>(Animation Player) 필드(고급(Advanced) 보기)가 <strong>자동</strong>(Auto) 옵션이나 <strong>애니메이터</strong>(Animator) 옵션일 때의 애니메이터 컨트롤러</td>
+</tr>
+<tr>
+<td><code>&lt;Name&gt;_Dnn.png</code></td>
+<td>기본 자세. 방향마다 시트 1장. 베이크는 <strong>모드</strong>(Mode) 필드가 <strong>대기</strong>(Idle) 옵션인 애니메이션 항목이 없을 때만 이 시트와 그 그림자를 씁니다</td>
+</tr>
+<tr>
+<td><code>&lt;Name&gt;_&lt;Clip&gt;_Dnn.png</code></td>
+<td>애니메이션과 방향마다 시트 1장. <code>&lt;Clip&gt;</code> 부분은 애니메이션 항목의 출력 이름이며, 점은 모두 <code>_</code> 문자로 바뀝니다. 그 항목의 Animator 상태 이름도 이 이름입니다</td>
+</tr>
+<tr>
+<td><code>&lt;Name&gt;_Shadow_Dnn.png</code>, <code>&lt;Name&gt;_&lt;Clip&gt;_Shadow_Dnn.png</code></td>
+<td>지면 투영 그림자</td>
+</tr>
+<tr>
+<td><code>&lt;Name&gt;_EllipseShadow_Dnn.png</code>, <code>&lt;Name&gt;_&lt;Clip&gt;_EllipseShadow_Dnn.png</code></td>
+<td>타원형 그림자</td>
+</tr>
+<tr>
+<td><code>&lt;Name&gt;_Particles_Dnn.png</code>, <code>&lt;Name&gt;_Particles_Controller.controller</code></td>
+<td>파티클 플립북과, Animator 컴포넌트가 플립북을 재생할 때(<strong>애니메이터</strong> 옵션일 때, 또는 애니메이션이 있는 베이크에서 <strong>자동</strong> 옵션일 때) 쓰는 컨트롤러</td>
+</tr>
+<tr>
+<td><code>&lt;sheet&gt;_Normal.png</code>, <code>_MaskTex.png</code>, <code>_Emission.png</code>, <code>_Geometry.png</code>, <code>_CastHeight.png</code></td>
+<td>시트 옆의 추가 텍스처</td>
+</tr>
+<tr>
+<td><code>&lt;Name&gt;_Atlas.spriteatlasv2</code>, <code>_Shadow_Atlas</code>, <code>_Particles_Atlas</code></td>
+<td>스프라이트 아틀라스. <strong>그림자 하이트 맵 베이크</strong>(Bake Cast Height Texture) 체크박스(고급 보기)가 켜져 있으면 타원형 그림자는 <code>_EllipseShadow_Atlas</code> 아틀라스에 패킹됩니다</td>
+</tr>
+<tr>
+<td><code>&lt;Name&gt;_Atlas_2.spriteatlasv2</code>, <code>_Atlas_3</code> 등(위의 각 아틀라스도 같음)</td>
+<td>아틀라스 하나를 패킹하는 데 16GB 컴퓨터의 여유 메모리보다 많은 메모리가 필요할 때 추가로 만드는 같은 종류의 아틀라스</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>Dnn</code> 부분은 방향의 번호입니다. <code>D00</code> 방향은 모델의 뒷면을 보여 주며, 번호는 시계 방향으로 커집니다. 애니메이션이 베이크하지 않는 방향은 파일을 쓰지 않으므로 그 번호는 건너뜁니다.</li>
+<li>각 시트에는 프레임이 그리는 부분만 들어가므로, 시트 크기는 애니메이션마다 다릅니다.</li>
+<li>베이크는 두 종류의 그림자를 모두 쓸 수 있습니다. 그러면 프리팹은 지면 투영 그림자를 표시하고 타원형 그림자는 비활성화해 둡니다. 베이크된 그림자는 베이크할 때의 태양 반대쪽으로 드리웁니다(<a href="/guide/sunforge/1.0/ko/shadows/#turn-the-shadows" hreflang="ko">그림자 › 그림자 방향 바꾸기</a> 참조).</li>
+</ul>
+<h3 id="a-body-that-leaves-the-ground">지면을 떠나는 본체</h3>
+<p><strong>지면 이탈</strong>(Leaves The Ground) 토글(아키타입(Archetypes) 탭, 물리(PHYSICS) 섹션, 고급(Advanced) 보기)이 켜져 있으면 프리팹의 <code>Body</code> 자식이 본체를 그리며, 루트는 콜라이더, 이동 비헤이비어, 그림자를 지면에 유지합니다. 프리팹 전체를 무언가 위에 세우려면 <a href="/guide/sunforge/1.0/ko/isometric/#stand-a-prefab-on-a-block" hreflang="ko">아이소메트릭 › 블록 위에 프리팹 세우기</a>을 참조하세요. 게임이 실행되는 동안 본체의 높이를 바꾸려면 스크립트를 사용하세요(<a href="/guide/sunforge/1.0/ko/scripting/#reading-baked-data" hreflang="ko">스크립팅 › 베이크 데이터 읽기</a> 참조).</p>
+<h2 id="addressables">Addressables</h2>
+<h3 id="load-baked-prefabs-through-addressables">Addressables로 베이크된 프리팹 로드하기</h3>
+<ol>
+<li>패키지 관리자에서 Unity의 Addressables 패키지를 설치합니다.</li>
+<li>Bake Window의 아키타입(Archetypes) 탭에 있는 출력(OUTPUT) 섹션에서 <strong>Addressable로 표시</strong>(Mark Addressable) 체크박스(고급(Advanced) 보기)를 켭니다.</li>
+<li>표시되는 알림에서 <strong>Addressables 설정</strong>(Set Up Addressables) 버튼을 클릭합니다. Addressables 설정이 이미 있는 프로젝트에는 알림이 표시되지 않습니다.<figure class="shot" aria-hidden="true" style="--own:1120px;--ratio:0.6429"><div class="canvas" style="aspect-ratio:1120/720"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-step-addressables-set-up-62331182.phone.webp" type="image/webp"><img src="/guide/pictures/guide-step-addressables-set-up-62331182.webp" width="1120" height="720" alt="" loading="lazy" aria-hidden="true"></picture><i class="ring" style="left:74.1071%;top:46.8056%;width:11.6964%;height:4.1667%"></i></div></figure></li>
+<li><strong>저장</strong>(Save) 버튼을 클릭한 다음, 베이크(Bake) 탭에서 <strong>베이크</strong>(Bake) 버튼을 클릭합니다. 그 아키타입을 베이크할 때마다 프리팹과 스프라이트 아틀라스가 등록되며, 각각의 주소는 그 경로입니다.</li>
+</ol>
+<p>아키타입의 <strong>Addressables 레이블</strong>(Addressables Label) 필드(출력(OUTPUT) 섹션, 고급(Advanced) 보기)에 있는 레이블로 로드하면 프리팹과 함께 아틀라스도 반환되므로, 로드할 때 <code>GameObject</code> 타입을 지정하세요.</p>
+<ul>
+<li>다시 베이크해도 각 항목의 주소와 그룹, 직접 추가한 레이블은 모두 유지됩니다.</li>
+<li>아키타입의 <strong>Addressables 그룹</strong>(Addressables Group) 필드(고급 보기)를 바꿔도 이미 등록된 항목은 그대로 있습니다. 프리팹과 그 아틀라스는 Addressables Groups 창에서 함께 옮기세요.</li>
+<li>베이크가 옮겼든 직접 옮겼든 출력 폴더를 옮긴 뒤에는, 직접 바꾸기 전까지 그 항목의 주소는 이전 경로로 남습니다.</li>
+</ul>
+<h2 id="version-control">버전 관리</h2>
+<div class="table" tabindex="0" role="group" aria-labelledby="version-control"><table>
+<thead>
+<tr>
+<th>커밋 대상</th>
+<th>커밋하는 경우</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>베이크 프리셋과, <code>Output</code> 폴더를 뺀 Sun Forge 폴더. 이 폴더에는 아키타입 라이브러리, 편집한 머티리얼, 조명 스타일이 들어 있습니다</td>
+<td>항상</td>
+</tr>
+<tr>
+<td>Sun Forge 폴더의 <code>Output</code> 폴더를 포함한 베이크 출력</td>
+<td>씬이나 프리팹이 베이크된 에셋을 참조하거나, 플랫폼 오버라이드나 Addressables 항목처럼 베이크된 파일의 설정을 바꾼 경우</td>
+</tr>
+</tbody>
+</table></div>
+<p>베이크는 프리셋으로 출력을 다시 만들 수 있으므로, 베이크된 콘텐츠를 Addressables 패키지로만 로드한다면 출력은 커밋하지 않아도 됩니다. 첫 베이크 뒤에 출력 폴더의 이름을 바꾸거나 폴더를 옮겼다면 다시 만든 파일을 가리키는 참조가 깨집니다.</p>
+<p>Unity의 버전 관리 통합 기능이 켜져 있으면 베이크는 변경하는 출력 파일을 각각 체크아웃합니다.</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/1.0/ko/rebaking/" hreflang="ko"><span class="label">베이크</span><b>다시 베이크</b><span>프리팹을 다시 베이크하고, 여러 개를 한 번에 베이크하고, 다시 베이크해도 유지되는 것과 덮어쓰는 것을 확인합니다.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="바닥글">
+<a href="/guide/sunforge/1.0/ko/" hreflang="ko">가이드</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ko/credits/">크레딧</a><span class="languages" role="group" aria-label="언어"><a href="/guide/sunforge/1.0/en/bake-output/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/bake-output/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/1.0/ko/bake-output/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/guide/sunforge/1.0/zh-hans/bake-output/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/1.0/ko/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

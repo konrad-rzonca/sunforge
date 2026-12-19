@@ -1,0 +1,4 @@
+<img src="/features/knight-page-normal.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="The knight's normal map">
+<img src="/features/knight-page-mask.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="The knight's mask">
+<img src="/features/knight-page-geometry-texture.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="The knight's Geometry texture">
+<img src="/features/knight-page-emission.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="The knight's emission texture: black but for what glows">

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니티 2D 강좌: 스프라이트, 조명, 그림자, 2.5D | Sun Forge</title>
+<meta name="description" content="유니티에서 스프라이트 시트 분할, 2D 스프라이트 조명, 노멀 맵과 그림자 추가, 3D 모델의 스프라이트 변환을 다룹니다. 페이지마다 질문 하나에 단계별로 답합니다.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ko/guide/unity/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ko/guide/unity/">
+<meta property="og:title" content="유니티 2D 강좌: 스프라이트, 조명, 그림자, 2.5D | Sun Forge">
+<meta property="og:description" content="유니티에서 스프라이트 시트 분할, 2D 스프라이트 조명, 노멀 맵과 그림자 추가, 3D 모델의 스프라이트 변환을 다룹니다. 페이지마다 질문 하나에 단계별로 답합니다.">
+<meta property="og:image" content="https://sunforgetools.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="대성당 안 모루 위에 떠 있는 금빛 별">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="사이트 메뉴">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">기능</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ko/#features">모든 기능</a>
+<a href="/ko/sprite-baker/">스프라이트 베이커</a>
+<a href="/ko/2d-lighting/">2D 조명</a>
+</div>
+</div>
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<button type="button" class="support" popovertarget="support-address">지원</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a><div class="languages" role="group" aria-label="언어"><a href="/guide/unity/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="언어"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="가이드의 각 부분"><a href="/guide/sunforge/ko/" hreflang="ko"><span translate="no">Sun Forge</span></a><a href="/ko/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>검색</span><input type="search" placeholder="검색" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="일치하는 항목이 없습니다." hidden></div></div><details open><summary>목차</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="목차"><ul><li><a href="/ko/guide/unity/" aria-current=page>개요</a></li></ul><p class="label">스프라이트</p><ul><li><a href="/ko/guide/unity/slice-sprite-sheet/">스프라이트 시트 자르기</a></li></ul><p class="label">조명</p><ul><li><a href="/ko/guide/unity/2d-lights-not-working/">작동하지 않는 2D 광원</a></li><li><a href="/ko/guide/unity/2d-sprite-normal-maps/">스프라이트 노멀 맵</a></li><li><a href="/ko/guide/unity/2d-day-night-cycle/">낮과 밤</a></li><li><a href="/ko/guide/unity/2d-fog-and-mist/">안개</a></li></ul><p class="label">그림자</p><ul><li><a href="/ko/guide/unity/2d-shadows-top-down/">2D 스프라이트 그림자</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ko/guide/unity/3d-models-to-2d-sprites/">3D 모델을 2D 스프라이트로</a></li><li><a href="/ko/guide/unity/8-directional-sprites/">8방향 스프라이트</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-home"><section class="top of-part"><h1>유니티 2D 강좌: 스프라이트, 조명, 그림자, 2.5D</h1><p class="lead">Unity 2D나 2.5D 게임에서 하려는 작업을 고르세요. 각 페이지는 답을 먼저 알려 준 다음, 단계와 그대로 해도 안 될 때 확인할 사항을 보여 줍니다.</p><nav class="onpage" aria-label="이 페이지의 내용"><details open><summary>이 페이지의 내용</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#sprites">스프라이트</a></li><li><a href="#lighting">조명</a></li><li><a href="#shadows">그림자</a></li><li><a href="#2-5d">2.5D</a></li></ul></details></nav></section><section class="block group" id="sprites"><h2>스프라이트</h2><p class="also">스프라이트 시트를 스프라이트로 분할하고, 잘못 분할되는 시트를 바로잡습니다.</p><ul class="entries pair"><li><h3><a href="/ko/guide/unity/slice-sprite-sheet/">유니티에서 스프라이트 시트 자르기</a></h3><p>이미지 하나를 여러 스프라이트로 자르는 방법, 알맞은 분할 타입, 분할 버튼이 비활성화될 때 해결하는 방법을 다룹니다.</p></li></ul></section><section class="block group" id="lighting"><h2>조명</h2><p class="also">첫 노멀 맵부터 낮과 밤이 바뀌는 하루 전체까지, Unity의 2D 광원으로 스프라이트를 비춥니다.</p><ul class="entries pair"><li><h3><a href="/ko/guide/unity/2d-lights-not-working/">유니티 2D 광원이 적용되지 않을 때: 확인할 사항</a></h3><p>회색으로 비활성화되거나, 스프라이트를 비추지 않거나, 노멀 맵을 무시하거나, 빌드에서 사라지는 Light 2D를 다룹니다.</p></li><li><h3><a href="/ko/guide/unity/2d-sprite-normal-maps/">유니티 2D 스프라이트에 노멀 맵 적용하기</a></h3><p>2D 광원이 입체에 음영을 넣도록 스프라이트에 노멀 맵을 추가하는 방법과, 스프라이트가 평평하게 남을 때 확인할 사항을 다룹니다.</p></li><li><h3><a href="/ko/guide/unity/2d-day-night-cycle/">유니티 2D 낮과 밤 사이클 구현 스크립트</a></h3><p>Global Light 2D를 제어하는 스크립트 하나, 해 질 녘에 서서히 켜지는 램프, 지면의 구름 그림자를 다룹니다.</p></li><li><h3><a href="/ko/guide/unity/2d-fog-and-mist/">유니티 2D 안개 효과: 안개를 만드는 네 가지 방법</a></h3><p>스크롤되는 스프라이트, 파티클, 전체 화면 패스, 색을 입힌 레이어로 안개를 만드는 방법과 너무 많이 덮는 안개를 고치는 방법을 다룹니다.</p></li></ul></section><section class="block group" id="shadows"><h2>그림자</h2><p class="also">벽, 프롭, 캐릭터에 게임의 시점에 맞는 그림자를 넣습니다.</p><ul class="entries pair"><li><h3><a href="/ko/guide/unity/2d-shadows-top-down/">유니티 2D 그림자: 탑다운과 사이드 뷰 게임</a></h3><p>벽과 Tilemap에는 Shadow Caster 2D, 탑다운 캐릭터에는 블롭, 기울인 사본, 3D 렌더 중 하나를 쓰는 방법을 다룹니다.</p></li></ul></section><section class="block group" id="2-5d"><h2>2.5D</h2><p class="also">3D 모델로 스프라이트를 만들고, 캐릭터를 모든 방향에서 보여 줍니다.</p><ul class="entries pair"><li><h3><a href="/ko/guide/unity/3d-models-to-2d-sprites/">유니티나 블렌더에서 3D 모델을 2D 스프라이트로 변환하기</a></h3><p>3D 모델의 모든 프레임과 방향을 PNG로 저장하는 스크립트, 블렌더 설정, 스프라이트 애니메이션을 만드는 방법을 다룹니다.</p></li><li><h3><a href="/ko/guide/unity/8-directional-sprites/">유니티 8방향 스프라이트: 방향에 맞는 스프라이트 표시</a></h3><p>방향에 맞는 스프라이트를 고르는 스크립트, Animator 설정, 4방향, 8방향, 16방향에 드는 비용을 다룹니다.</p></li></ul></section><p>이 가이드의 작성자는 Unity에서 3D 모델을 2D 스프라이트로 베이크하고 2D 씬을 비추는 유료 에셋 스토어 패키지인 <a href="/ko/">Sun Forge</a>를 만듭니다.</p></div></div>
+<footer class="foot">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="바닥글">
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ko/credits/">크레딧</a><span class="languages" role="group" aria-label="언어"><a href="/guide/unity/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ko/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

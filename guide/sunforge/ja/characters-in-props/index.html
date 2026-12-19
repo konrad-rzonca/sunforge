@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D キャラクターを茂みの中や木の下に立たせる方法 | Sun Forge ガイド</title>
+<meta name="description" content="木の下や、茂みや草の中にキャラクターを立たせ、木や茂み、草のうち手前にある部分をキャラクターの上に描画します。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/characters-in-props/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/characters-in-props/">
+<meta property="og:title" content="2D キャラクターを茂みの中や木の下に立たせる方法 | Sun Forge ガイド">
+<meta property="og:description" content="木の下や、茂みや草の中にキャラクターを立たせ、木や茂み、草のうち手前にある部分をキャラクターの上に描画します。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-7b3445bf-3f8729f7.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2D キャラクターを茂みの中や木の下に立たせる方法">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ベイク", "item": "https://sunforgetools.com/guide/sunforge/ja/first-bake/"}, {"@type": "ListItem", "position": 3, "name": "小道具の中のキャラクター", "item": "https://sunforgetools.com/guide/sunforge/ja/characters-in-props/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "2D キャラクターを茂みの中や木の下に立たせる方法 | Sun Forge ガイド", "description": "木の下や、茂みや草の中にキャラクターを立たせ、木や茂み、草のうち手前にある部分をキャラクターの上に描画します。", "image": ["https://sunforgetools.com/assets/share/guide-7b3445bf-3f8729f7.16x9.jpg", "https://sunforgetools.com/assets/share/guide-7b3445bf-3f8729f7.4x3.jpg", "https://sunforgetools.com/assets/share/guide-7b3445bf-3f8729f7.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/characters-in-props/", "inLanguage": "ja"}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/sunforge/en/characters-in-props/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/guide/sunforge/ja/characters-in-props/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/guide/sunforge/ko/characters-in-props/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/guide/sunforge/zh-hans/characters-in-props/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/sunforge/en/characters-in-props/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/characters-in-props/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/characters-in-props/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/characters-in-props/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/characters-in-props/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/en/characters-in-props/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/characters-in-props/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/characters-in-props/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/characters-in-props/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/ja/rebaking/" hreflang="ja">再ベイク</a></li><li><a href="/guide/sunforge/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/ja/baked-textures/" hreflang="ja">ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/ja/characters-in-props/" hreflang="ja" aria-current=page>小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/ja/lights/" hreflang="ja">ライト</a></li><li><a href="/guide/sunforge/ja/styles/" hreflang="ja">スタイル</a></li><li><a href="/guide/sunforge/ja/tune-a-style/" hreflang="ja">スタイルの調整</a></li><li><a href="/guide/sunforge/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/ja/mist/" hreflang="ja">霧</a></li><li><a href="/guide/sunforge/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/ja/performance/" hreflang="ja">パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/ja/isometric/" hreflang="ja">アイソメトリック</a></li><li><a href="/guide/sunforge/ja/side-view/" hreflang="ja">サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-characters-in-props"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/ja/first-bake/" hreflang="ja">ベイク</a></li><li aria-current="page">小道具の中のキャラクター</li></ol></nav><h1 id="characters-in-props">2D キャラクターを<wbr>茂みの<wbr>中や<wbr>木の<wbr>下に<wbr>立たせる<wbr>方法</h1><p class="lead">木の下や、茂みや草の中にキャラクターを立たせ、木や茂み、草のうち手前にある部分をキャラクターの上に描画します。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#find-why-a-prop-stays-whole">小道具が分割されない原因の確認</a></li><li><a href="#choose-which-prefabs-are-characters">キャラクターにするプレハブの選択</a></li><li><a href="#change-where-props-split">小道具が分割される位置の変更</a></li><li><a href="#keep-a-prop-whole">小道具の分割の無効化</a></li><li><a href="#split-props-around-a-character-you-made">自作のキャラクターの周りでの小道具の分割</a></li><li><a href="#let-a-character-stand-in-grass">草の中に立つキャラクター</a></li><li><a href="#splitting-with-your-own-shader">自作のシェーダーでの分割</a></li></ul></details></nav><article class="doc"><p>ベイクした木の下にいるキャラクターを、その枝の間に挟んで描画できます。キャラクターより手前の枝はキャラクターの上に、木の残りの部分は後ろに描画されます。この機能をオンにすると、再生モードとビルドで小道具が分割されます。編集モードでは、小道具は常に分割されずに描画されます。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-characters-in-props-first-7b3445bf.scene.webp" srcset="/guide/pictures/guide-characters-in-props-first-7b3445bf.scene.768w.webp 768w, /guide/pictures/guide-characters-in-props-first-7b3445bf.scene.960w.webp 960w, /guide/pictures/guide-characters-in-props-first-7b3445bf.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<ol>
+<li><strong>編集 &gt; プロジェクト設定</strong> (Edit &gt; Project Settings) を選び、<strong>Sun Forge</strong> を選択します。</li>
+<li><strong>ピクセル単位の小道具ソート</strong> (Per-Pixel Prop Sorting) で、ビルドで小道具を分割するプラットフォームごとにチェックを入れます。再生モードでは、プロジェクトが現在ビルド対象に設定しているプラットフォームの値が使われるため、そのプラットフォームにもチェックを入れます。<figure class="shot" aria-hidden="true" style="--own:773px;--ratio:0.2639"><div class="canvas" style="aspect-ratio:773/204"><img src="/guide/pictures/guide-props-settings-empty-2524cb2b.webp" width="773" height="204" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:0.7762%;top:33.8235%;width:98.4476%;height:64.2157%"></i></div></figure></li>
+<li>ライティング用にセットアップしたシーンに、ベイクしたキャラクターとベイクした木を置きます (<a href="/guide/sunforge/ja/first-bake/#first-bake" hreflang="ja">最初のベイク</a>の手順 5 を参照)。ベイク済みのプレハブを再ベイクする必要はありません。スターターのアーキタイプでは、<strong>Hero</strong>、<strong>Enemy</strong>、<strong>Character</strong>、<strong>Wildlife</strong> がキャラクターを、<strong>Prop</strong>、<strong>Tree</strong> が小道具をベイクします。</li>
+<li>Play を押し、キャラクターを木の枝の下まで歩かせます。木はキャラクターのコライダーの前端で分割され、その前端より手前の枝がキャラクターの上に描画されます。<figure class="shot" aria-hidden="true" style="--own:1928px;--ratio:0.5602"><div class="canvas" style="aspect-ratio:1928/1080"><img src="/guide/pictures/guide-props-split-outside-78a6ea89.scene.webp" srcset="/guide/pictures/guide-props-split-outside-78a6ea89.scene.768w.webp 768w, /guide/pictures/guide-props-split-outside-78a6ea89.scene.960w.webp 960w, /guide/pictures/guide-props-split-outside-78a6ea89.scene.webp 1928w" sizes="(max-width: 860px) min(1928px, 100vw - 2px), (max-width: 1347px) min(1928px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1928px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1928" height="1080" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<p>小道具が分割されるのは、その下や中に立っているキャラクターの周りだけです。<strong>Tree</strong> アーキタイプでベイクした木はキャラクターを幹でだけ止め、<strong>Prop</strong> アーキタイプでベイクした小道具は接地部分の端で止めます。</p>
+<p>オプションメニューなどのスクリプトからは、<code>SunForgePixelSort.Enabled</code> で、実行が終わるまでの間、分割のオンとオフを切り替えられます。</p>
+<span id="props-that-stay-whole"></span><h2 id="find-why-a-prop-stays-whole">小道具が<wbr>分割されない<wbr>原因の<wbr>確認</h2>
+<ol>
+<li>小道具を選択し、その <strong>Baked Renderer Binding</strong> の<strong>キャラクターの周りで分割</strong> (Split Around Characters) にチェックが入っていることを確認します。その下の行に、この小道具が分割されない原因が表示されます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.4892"><div class="canvas" style="aspect-ratio:507/248"><img src="/guide/pictures/guide-props-binding-empty-3bd99e5d.webp" width="507" height="248" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:2.1696%;top:46.3710%;width:97.4359%;height:11.2903%"></i></div></figure></li>
+<li>シーンの Lighting Setup を選択し、<strong>セットアップを確認</strong> (Check Setup) をクリックします。<strong>ピクセル単位の小道具ソート</strong> (Per-Pixel Prop Sorting) でいずれかのプラットフォームにチェックが入っている間、<strong>セットアップを確認</strong>は、小道具のレイヤーを描画する<strong>透視投影</strong> (Perspective) のカメラと、分割された部分をソートできないソート軸を報告します。そのようなカメラがあると、小道具はどのカメラでも分割されません。</li>
+</ol>
+<p>どちらにも原因が表示されない場合は、次のいずれかが原因です。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="find-why-a-prop-stays-whole"><table>
+<thead>
+<tr>
+<th>小道具が分割されない状況</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>再生モードで、どのキャラクターの周りでも</td>
+<td>プロジェクトがビルド対象に設定しているプラットフォームで、<strong>ピクセル単位の小道具ソート</strong>のチェックを外してあります</td>
+</tr>
+<tr>
+<td>キャラクターが歩けるどの場所でも</td>
+<td>小道具のコライダーが、キャラクターを接地部分の端で止めています</td>
+</tr>
+<tr>
+<td>1 体のキャラクターの周りで</td>
+<td>そのキャラクターに <strong>Pixel Sort Character</strong> がないか、そのチェックを外してあるか、小道具とは別の<strong>ソートレイヤー</strong> (Sorting Layer)、<strong>レイヤーの順序</strong> (Order in Layer)、またはレンダーキューで描画されています</td>
+</tr>
+<tr>
+<td>4 体目のキャラクターの周りや、カメラから遠い場所で</td>
+<td>小道具が分割されるのは最大 3 体のキャラクターの周りで、同時に分割される小道具は数個だけです。動いているキャラクターがいる小道具が優先され、次にカメラに近い小道具が選ばれます</td>
+</tr>
+<tr>
+<td>ベイクで作っていない小道具で</td>
+<td>分割されるのは、ベイクした小道具だけです</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="choose-which-prefabs-are-characters">キャラクターに<wbr>する<wbr>プレハブの<wbr>選択</h2>
+<p>アーキタイプの<strong>ピクセルソート</strong> (Pixel Sort) は、そのアーキタイプのプレハブのうち、どれがキャラクターで、どれが小道具かを決めます。変更する手順は次のとおりです。</p>
+<ol>
+<li>アーキタイプのゲームプレイ (GAMEPLAY) セクション (アーキタイプ (Archetypes) タブ、上級者向け (Advanced) 表示) を開き、<strong>ピクセルソート</strong>を設定します。<figure class="shot" aria-hidden="true" style="--own:454px;--ratio:0.3348"><div class="canvas" style="aspect-ratio:454/152"><img src="/guide/pictures/guide-step-archetype-gameplay-prop-c3682fe7-652x548x454x152.webp" width="454" height="152" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li><strong>保存</strong> (Save) をクリックしてから、ベイク (Bake) タブの<strong>ベイク</strong> (Bake) をクリックします。</li>
+</ol>
+<div class="table" tabindex="0" role="group" aria-labelledby="choose-which-prefabs-are-characters"><table>
+<thead>
+<tr>
+<th>ピクセルソート</th>
+<th>そのアーキタイプでベイクしたプレハブ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>自動</strong> (Automatic)</td>
+<td>アニメーションを再生するか、自身を動かすビヘイビアを持つ場合はキャラクター、それ以外は小道具になります</td>
+</tr>
+<tr>
+<td><strong>キャラクター</strong> (Character)</td>
+<td>キャラクターになり、小道具はその周りで分割されます</td>
+</tr>
+<tr>
+<td><strong>小道具</strong> (Prop)</td>
+<td>小道具になり、その中に立つキャラクターの周りで分割されます</td>
+</tr>
+<tr>
+<td><strong>オフ</strong> (Off)</td>
+<td>1 つのスプライトとしてソートされるため、キャラクターは丸ごと、その手前か後ろに描画されます</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>自動</strong>では、風に揺れる植物はアニメーションを再生するため、キャラクターとしてベイクされ、分割されません。分割させるには、その植物の <strong>Pixel Sort Character</strong> のチェックを外すか、<strong>ピクセルソート</strong>を<strong>小道具</strong>にしたアーキタイプでベイクしてください。</p>
+<h2 id="change-where-props-split">小道具が<wbr>分割される<wbr>位置の<wbr>変更</h2>
+<p>小道具は、キャラクターのコライダーの前端で分割されます。この前端は、キャラクターの足元にあるピボットより手前にあります。別の位置で分割する手順は次のとおりです。</p>
+<ol>
+<li>キャラクターを選択し、その <strong>Pixel Sort Character</strong> の<strong>奥行きを自動設定</strong> (Automatic Depth) をオフにします。</li>
+<li>表示される<strong>奥行き</strong> (Depth) に、ピボットからどれだけ手前で小道具を分割するかを、ワールド単位で設定します。0 では、ピボットで分割されます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.1400"><div class="canvas" style="aspect-ratio:507/71"><img src="/guide/pictures/guide-props-depth-empty-0f5ddf4b.webp" width="507" height="71" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:2.1696%;top:56.3380%;width:97.4359%;height:39.4366%"></i></div></figure></li>
+</ol>
+<span id="correcting-one-prefab"></span><h2 id="keep-a-prop-whole">小道具の<wbr>分割の<wbr>無効化</h2>
+<ol>
+<li>小道具を選択し、その <strong>Baked Renderer Binding</strong> の<strong>キャラクターの周りで分割</strong> (Split Around Characters) のチェックを外します。再ベイクしてもその選択は保たれます。</li>
+</ol>
+<p>特定のキャラクターの周りですべての小道具を分割せずに描画するには、そのキャラクターの <strong>Pixel Sort Character</strong> のチェックを外してください。削除はしないでください。再ベイクで追加し直されます。</p>
+<h2 id="split-props-around-a-character-you-made">自作の<wbr>キャラクターの<wbr>周りでの<wbr>小道具の<wbr>分割</h2>
+<ol>
+<li>自作のキャラクターのゲームオブジェクトを選択し、<strong>コンポーネントを追加 &gt; Sun Forge &gt; Pixel Sort Character</strong> (Add Component &gt; Sun Forge &gt; Pixel Sort Character) を選択します。再生モードでは、ベイクした小道具が、そのキャラクターの周りで、コライダーの前端で分割されます。そのゲームオブジェクトにコライダーが見つからない場合は、キャラクターのスプライトのピボットで分割されます。</li>
+<li>スプライトエディターで、キャラクターのスプライトのピボットを足元に置き、その Sprite Renderer の<strong>スプライトソートポイント</strong> (Sprite Sort Point) を<strong>ピボット</strong> (Pivot) に設定します。</li>
+</ol>
+<p>自作のスクリプトで動かすベイクした小道具にもこのコンポーネントを追加すると、ほかの小道具がその周りで分割されます。</p>
+<h2 id="let-a-character-stand-in-grass">草の<wbr>中に<wbr>立つキャラクター</h2>
+<p>自分で描いた草のスプライトに Sorted Ground Cover を付けると、その上に立つスプライトの足元より手前にある草の葉が、そのスプライトの上に描画されます。ベイクしたスプライトにも、自分で描いたスプライトにも使えます。ピクセル単位の小道具ソート (Per-Pixel Prop Sorting) は必要ありません。</p>
+<ol>
+<li>草のテクスチャ用のジオメトリテクスチャを描きます。地面を黒にし、各葉の上に向かって明るくします (<a href="/guide/sunforge/ja/your-sprites/#painting-a-geometry-texture" hreflang="ja">自分で描いたスプライト › ジオメトリテクスチャの描き方</a>を参照)。</li>
+<li>シーン内の草のスプライトを選択し、その上に立つスプライトより後ろに描画されることを確認します。草の Sprite Renderer の<strong>レイヤーの順序</strong> (Order in Layer) をそれらのスプライトより小さくするか、それらより後ろの<strong>ソートレイヤー</strong> (Sorting Layer) に設定します。</li>
+<li><strong>コンポーネントを追加 &gt; Sun Forge &gt; Lighting &gt; Sorted Ground Cover</strong> (Add Component &gt; Sun Forge &gt; Lighting &gt; Sorted Ground Cover) を選択します。追加すると、草の役割が<strong>地面の小物</strong> (Ground Clutter) になります。</li>
+<li><strong>フォールバックジオメトリテクスチャ</strong> (Fallback Geometry Texture) に、描いたテクスチャを設定します。</li>
+<li><strong>高さの範囲</strong> (Height Range) に、そのテクスチャの白が表す高さをワールド単位で設定し、<strong>適用する</strong> (Apply) をクリックします。草にほかに必要なものがあれば、コンポーネントに、その対処方法とともに一覧表示されます。何も表示されなければ、草の上に立つスプライトの足元に草の葉が重なって表示されます。</li>
+</ol>
+<p>草がベイクしたスプライトの上に描画されるのは、地面から 0.25 ワールド単位以内にある部分より手前だけです。アニメーションがそれより高く持ち上げる部分の上に草を描画させるには、<strong>サイズの計測元</strong> (Measure Sizes From、ベイク (Bake) タブのアニメーション (ANIMATION)、上級者向け (Advanced) 表示) でそのアニメーションにチェックを入れてください。</p>
+<h2 id="splitting-with-your-own-shader">自作の<wbr>シェーダーでの<wbr>分割</h2>
+<p>自作のシェーダーで描画される小道具は、そのシェーダーが、分割された部分のうち自身が受け持つ部分を描画する場合にだけ分割されます。</p>
+<ul>
+<li>Shader Graph: グラフの <strong>Alpha</strong> を <strong>Sun Forge Sprite Lit</strong> または <strong>Sun Forge Lit Color</strong> ノードからつなぎ、小道具の本体スプライトの<strong>キャラクターの周りで分割</strong> (Split Around Characters) にチェックを入れてください。マテリアルのグラフにこのどちらかのノードがある小道具では、ベイクはチェックを入れないままにします。Alpha がそのノードを通らないグラフは、キャラクターが小道具の中に立っている箇所で、小道具を二重に描画するためです。</li>
+<li>HLSL シェーダー: <code>SunForgeWalkBands.hlsl</code> のヘッダーに従ってください (<a href="/guide/sunforge/ja/custom-shaders/#hand-written-shaders" hreflang="ja">カスタムシェーダー › HLSL シェーダー</a>を参照)。シェーダーが分割に対応していない小道具は、分割されずに描画されます。</li>
+</ul>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja"><span class="label">ライティング</span><b>シーンのセットアップ</b><span>シーンのスプライトをライティングし、最初のライトを追加します。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/characters-in-props/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/characters-in-props/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/characters-in-props/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/characters-in-props/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

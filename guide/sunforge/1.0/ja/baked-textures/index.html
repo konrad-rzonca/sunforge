@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ベイクしたスプライトの法線マップ、マスク、アトラス | Sun Forge ガイド</title>
+<meta name="description" content="ベイクが書き出すテクスチャを確認し、その一部を除外し、シートをアトラスにパックし、テクスチャのインポート方法を設定します。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/baked-textures/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/baked-textures/">
+<meta property="og:title" content="ベイクしたスプライトの法線マップ、マスク、アトラス | Sun Forge ガイド">
+<meta property="og:description" content="ベイクが書き出すテクスチャを確認し、その一部を除外し、シートをアトラスにパックし、テクスチャのインポート方法を設定します。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-55f3f5a3-5b791b1c.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ベイクしたスプライトの法線マップ、マスク、アトラス">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ベイク", "item": "https://sunforgetools.com/guide/sunforge/ja/first-bake/"}, {"@type": "ListItem", "position": 3, "name": "ベイクしたテクスチャ", "item": "https://sunforgetools.com/guide/sunforge/ja/baked-textures/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "ベイクしたスプライトの法線マップ、マスク、アトラス | Sun Forge ガイド", "description": "ベイクが書き出すテクスチャを確認し、その一部を除外し、シートをアトラスにパックし、テクスチャのインポート方法を設定します。", "image": ["https://sunforgetools.com/assets/share/guide-55f3f5a3-5b791b1c.16x9.jpg", "https://sunforgetools.com/assets/share/guide-55f3f5a3-5b791b1c.4x3.jpg", "https://sunforgetools.com/assets/share/guide-55f3f5a3-5b791b1c.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/baked-textures/", "inLanguage": "ja"}
+</script>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/1.0/en/baked-textures/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/baked-textures/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/baked-textures/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/baked-textures/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/1.0/en/baked-textures/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/baked-textures/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/baked-textures/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/baked-textures/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/1.0/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/1.0/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/1.0/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/1.0/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/1.0/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/1.0/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/1.0/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/1.0/ja/rebaking/" hreflang="ja">再ベイク</a></li><li><a href="/guide/sunforge/1.0/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/1.0/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/1.0/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/1.0/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/1.0/ja/baked-textures/" hreflang="ja" aria-current=page>ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/1.0/ja/characters-in-props/" hreflang="ja">小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/1.0/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/1.0/ja/lights/" hreflang="ja">ライト</a></li><li><a href="/guide/sunforge/1.0/ja/styles/" hreflang="ja">スタイル</a></li><li><a href="/guide/sunforge/1.0/ja/tune-a-style/" hreflang="ja">スタイルの調整</a></li><li><a href="/guide/sunforge/1.0/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/1.0/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/1.0/ja/mist/" hreflang="ja">霧</a></li><li><a href="/guide/sunforge/1.0/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/1.0/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/1.0/ja/performance/" hreflang="ja">パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/1.0/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/1.0/ja/isometric/" hreflang="ja">アイソメトリック</a></li><li><a href="/guide/sunforge/1.0/ja/side-view/" hreflang="ja">サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/1.0/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/1.0/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/1.0/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/1.0/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/1.0/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/1.0/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/1.0/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/1.0/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/1.0/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/1.0/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/1.0/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/1.0/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-baked-textures"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/1.0/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/1.0/ja/first-bake/" hreflang="ja">ベイク</a></li><li aria-current="page">ベイクしたテクスチャ</li></ol></nav><h1 id="extra-textures">ベイクした<wbr>スプライトの<wbr>法線マップ、<wbr>マスク、<wbr>アトラス</h1><p class="lead">ベイクが書き出すテクスチャを確認し、その一部を除外し、シートをアトラスにパックし、テクスチャのインポート方法を設定します。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#see-each-texture-in-the-preview">プレビューでの各テクスチャの確認</a></li><li><a href="#leave-a-texture-out">テクスチャの除外</a></li><li><a href="#urp-s-shader-graph-templates">URP の Shader Graph テンプレート</a></li><li><a href="#unity-s-2d-lights">Unity の 2D ライト</a></li><li><a href="#texture-settings">テクスチャ設定</a></li></ul></details></nav><article class="doc"><p>ベイクは、各スプライトシートのほかに、ライティング用の法線、マスク、エミッション、ジオメトリテクスチャの最大 4 つのテクスチャを書き出します。地面に投影した各影のシートのほかには、キャストハイトテクスチャを書き出します。何も発光しないベイクではエミッションテクスチャが書き出されず、地面タイルやパーティクルのシートではジオメトリテクスチャが書き出されません。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-baked-textures-first-55f3f5a3.scene.webp" srcset="/guide/pictures/guide-baked-textures-first-55f3f5a3.scene.768w.webp 768w, /guide/pictures/guide-baked-textures-first-55f3f5a3.scene.960w.webp 960w, /guide/pictures/guide-baked-textures-first-55f3f5a3.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="see-each-texture-in-the-preview">プレビューでの<wbr>各テクスチャの<wbr>確認</h2>
+<ol>
+<li>Bake Window のプレビューで、<strong>2D 出力</strong> (2D Output) がオンになっていることを確認します。<strong>3D ベイク元</strong> (3D Source) をクリックしてモデルを隠し、スプライトだけを表示します。</li>
+<li><strong>2D 出力</strong>の横にある、<strong>ゲーム内</strong> (In Game) と表示されたメニューをクリックし、<strong>法線</strong> (Normal) や<strong>ジオメトリ</strong> (Geometry) などのテクスチャを選びます。プレビューには、照らされたスプライトの代わりにそのテクスチャが描画されます。<figure class="shot" aria-hidden="true" style="--own:639px;--ratio:1.0626"><div class="canvas" style="aspect-ratio:639/679"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-step-texture-normal-060b5515-0x41x639x679.phone.webp" type="image/webp"><img src="/guide/pictures/guide-step-texture-normal-060b5515-0x41x639x679.webp" width="639" height="679" alt="" loading="lazy" aria-hidden="true"></picture></div></figure></li>
+<li>1 つのチャンネルだけを表示するには、<strong>R</strong>、<strong>G</strong>、<strong>B</strong>、<strong>A</strong> のいずれかをクリックします。<strong>マスク</strong> (Mask) では、各ボタンのツールチップに、そのチャンネルの内容が表示されます。<figure class="shot" aria-hidden="true" style="--own:639px;--ratio:1.0626"><div class="canvas" style="aspect-ratio:639/679"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-step-texture-mask-alpha-64fad898-0x41x639x679.phone.webp" type="image/webp"><img src="/guide/pictures/guide-step-texture-mask-alpha-64fad898-0x41x639x679.webp" width="639" height="679" alt="" loading="lazy" aria-hidden="true"></picture></div></figure></li>
+<li>照らされたスプライトをもう一度表示するには、<strong>ゲーム内</strong>を選びます。</li>
+</ol>
+<p>シーン内のプレハブのテクスチャを表示するには、<strong>テクスチャビュー</strong> (Texture View) をオンにしてください (<a href="/guide/sunforge/1.0/ja/your-sprites/#see-the-textures-in-the-scene-view" hreflang="ja">自分で描いたスプライト › シーンビューでのテクスチャの確認</a>を参照)。</p>
+<h2 id="leave-a-texture-out">テクスチャの<wbr>除外</h2>
+<ol>
+<li>ベイク (Bake) タブの補助的テクスチャ (SECONDARY TEXTURES) で、<strong>法線</strong> (Normal)、<strong>マスク</strong> (Mask)、<strong>エミッション</strong> (Emission)、<strong>ジオメトリテクスチャ</strong> (Geometry Texture) のいずれかをオフにします。ツールチップに、スプライトから失われるものが表示されます。<figure class="shot" aria-hidden="true" style="--own:454px;--ratio:0.5859"><div class="canvas" style="aspect-ratio:454/266"><img src="/guide/pictures/guide-step-secondary-textures-3bd690b3-652x266x454x266.webp" width="454" height="266" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>もう一度ベイクします。ベイクは、そのテクスチャ用に書き出したファイルを削除します。</li>
+</ol>
+<p>キャストハイトテクスチャのオンとオフは、<strong>キャストハイトテクスチャをベイク</strong> (Bake Cast Height Texture、アーキタイプ (Archetypes) タブの影 (SHADOW)、上級者向け (Advanced) 表示) で切り替えます。</p>
+<h2 id="urp-s-shader-graph-templates">URP の Shader Graph テンプレート</h2>
+<p>URP の 2D Sprite Lit または 2D Sprite Custom Lit テンプレートから作った Shader Graph では、マスクの名前が <code>_MaskMap</code> です。ベイクしたマスクを読むには、そのプロパティの Reference を <code>_MaskTex</code> にしてください。Custom Lit テンプレートでは法線マップの名前も <code>_Normal_Map</code> なので、その Reference を <code>_NormalMap</code> にしてください。ベイクしたテクスチャの名前とチャンネルについては、<a href="/guide/sunforge/1.0/ja/custom-shaders/#a-shader-of-your-own" hreflang="ja">カスタムシェーダー › 自作のシェーダー</a>を参照してください。</p>
+<h2 id="unity-s-2d-lights">Unity の 2D ライト</h2>
+<p>2D レンダラーの Unity Lights マテリアルでは、チャンネルでマスクされた Light 2D のブレンドスタイルが、マスクのそのチャンネルに応じてテクセルを照らします。Unity 標準の Multiply with Mask と Additive with Mask のブレンドスタイルは赤チャンネルを読むため、ベイクしたスプライトの金属の部分だけを照らします。これらが青またはアルファのチャンネルを読むように設定するか、マスクなしのブレンドスタイルを使ってください。アルファでマスクされたブレンドスタイルは、マスクにベイクされたセルフシャドウも適用します。Unity Lights マテリアルは、通常これを省きます。</p>
+<h2 id="texture-settings">テクスチャ設定</h2>
+<h3 id="pack-the-sheets-into-atlases">アトラスへの<wbr>シートの<wbr>パック</h3>
+<p>スプライトアトラス V2 でスプライトアトラスをパックしないプロジェクトでは、ベイクした各シートは個別のテクスチャとしてビルドに含まれ、ベイク (Bake) タブに<strong>各シートが個別のテクスチャのままビルドに含まれます</strong> (Sheets ship as separate textures) という通知が表示されます。ベイクが書き出すアトラスにシートをパックする手順は次のとおりです。</p>
+<ol>
+<li>その通知で<strong>スプライトアトラス V2 を使用</strong> (Use Sprite Atlas V2) をクリックします。アーキタイプの出力 (OUTPUT) セクション (アーキタイプ (Archetypes) タブ) にも同じボタンがあります。<figure class="shot" aria-hidden="true" style="--own:1120px;--ratio:0.6429"><div class="canvas" style="aspect-ratio:1120/720"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-step-texture-packer-414e1b28.phone.webp" type="image/webp"><img src="/guide/pictures/guide-step-texture-packer-414e1b28.webp" width="1120" height="720" alt="" loading="lazy" aria-hidden="true"></picture><i class="ring" style="left:58.6607%;top:62.2222%;width:39.8214%;height:19.1667%"></i></div></figure></li>
+<li>以前にベイクしたものをもう一度ベイクして、そのシートもパックします。</li>
+</ol>
+<p>このボタンは、<strong>プロジェクト設定 &gt; エディター</strong> (Project Settings &gt; Editor) の<strong>スプライトアトラス</strong> (Sprite Atlas) にある<strong>モード</strong> (Mode) を <strong>Sprite Atlas V2 - Enabled</strong> に設定します。<strong>Sprite Atlas V2 - Enabled for Builds</strong> でもアトラスはパックされます。</p>
+<h3 id="see-how-much-texture-memory-a-bake-takes">ベイクの<wbr>テクスチャメモリ量の<wbr>確認</h3>
+<ol>
+<li>ベイクします。ベイクが完了すると、ベイク (Bake) タブにそのレポートが表示されます。</li>
+<li>レポートには、そこに示されたプラットフォームで出力が使うテクスチャメモリが表示されます。<strong>詳細</strong> (Details) を開くと、各テクスチャがそこに加える量が表示されます。</li>
+<li>あとでレポートをもう一度表示するには、<strong>出力名</strong> (Output Name、ベイクタブのベイク元と出力 (SOURCE &amp; OUTPUT)) の横にある矢印ボタンを右クリックし、<strong>テクスチャメモリレポート</strong> (Texture Memory Report) を選びます。<figure class="shot" aria-hidden="true" style="--own:1120px;--ratio:0.6429"><div class="canvas" style="aspect-ratio:1120/720"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-step-texture-memory-8383979d.phone.webp" type="image/webp"><img src="/guide/pictures/guide-step-texture-memory-8383979d.webp" width="1120" height="720" alt="" loading="lazy" aria-hidden="true"></picture><i class="ring" style="left:59.0179%;top:35.0000%;width:38.9286%;height:4.7222%"></i></div></figure></li>
+</ol>
+<p>テクスチャメモリを減らすには、<strong>方向</strong> (Directions) を減らすか、<strong>単位毎のピクセル数</strong> (Pixels Per Unit、アーキタイプ (Archetypes) タブのカメラ (CAMERA)) を下げてベイクするか、テクスチャを除外してください。</p>
+<h3 id="change-how-the-textures-import">テクスチャの<wbr>インポート方法の<wbr>変更</h3>
+<ol>
+<li>アーキタイプの出力 (OUTPUT) セクション (アーキタイプ (Archetypes) タブ、上級者向け (Advanced) 表示) を開きます。</li>
+<li><strong>アトラスの最大サイズ</strong> (Atlas Max Size)、<strong>圧縮</strong> (Compression)、<strong>クランチ圧縮を使用</strong> (Use Crunch Compression)、<strong>フィルターモード</strong> (Filter Mode)、<strong>ミップマップの生成</strong> (Generate Mip Maps) を設定します。各行のツールチップに、その行で変わるものが表示されます。<figure class="shot" aria-hidden="true" style="--own:454px;--ratio:0.6520"><div class="canvas" style="aspect-ratio:454/296"><img src="/guide/pictures/guide-step-archetype-output-b92d02b1-652x157x454x296.webp" width="454" height="296" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li><strong>保存</strong> (Save) をクリックしてから、ベイク (Bake) タブの<strong>ベイク</strong> (Bake) をクリックします。そのアーキタイプでベイクした各プレハブには、次のベイクで新しい値が適用されます。</li>
+</ol>
+<p>次のベイクでは、ベイクしたファイルで設定した値が、アーキタイプの<strong>フィルターモード</strong>、<strong>圧縮</strong>、<strong>ミップマップの生成</strong>、<strong>アトラスの最大サイズ</strong>の値で上書きされます (<a href="/guide/sunforge/1.0/ja/rebaking/#what-a-rebake-writes-over" hreflang="ja">再ベイク › 再ベイクで上書きされるもの</a>を参照)。</p>
+<ul>
+<li>アトラスがパックされる間は、<strong>圧縮</strong>はアトラスに適用され、シート自体は圧縮なしでインポートされます。</li>
+<li><strong>アトラスの最大サイズ</strong>を小さくすると、アトラスがより多くのページに分かれますが、メモリはほとんど節約できません。</li>
+</ul>
+<h3 id="a-format-or-a-max-size-of-your-own">自分で<wbr>設定する<wbr>形式と<wbr>最大サイズ</h3>
+<ul>
+<li>ベイクしたアトラスのデフォルト (Default) タブまたはプラットフォームのタブで自分で設定した<strong>形式</strong> (Format) は、そのタブではベイクの形式より優先されます。<strong>形式</strong>を<strong>自動</strong> (Automatic) に戻すと、次のベイクでベイクの形式がもう一度書き込まれます。</li>
+<li>ベイクしたスプライトシートに自分で設定した<strong>最大サイズ</strong> (Max Size) は保たれ、それより大きいシートはインポート時に縮小されます。ベイクのたびにシートに合わせて設定されるようにするには、<strong>最大サイズをオーバーライド</strong> (Override Max Size、ベイク (Bake) タブのベイク元と出力 (SOURCE &amp; OUTPUT)、上級者向け (Advanced) 表示) をオンにしてください。</li>
+</ul>
+<h3 id="a-web-build-for-phones">スマートフォン向けの Web ビルド</h3>
+<p>DXT 圧縮では、ほとんどのスマートフォンのブラウザーが、ベイクした圧縮テクスチャをそれぞれ 4 倍のメモリ量に展開します。スマートフォンで動かすビルドの手順は次のとおりです。</p>
+<ol>
+<li><strong>ファイル &gt; ビルドプロファイル</strong> (File &gt; Build Profiles) の Web プラットフォームで、<strong>テクスチャ圧縮</strong> (Texture Compression) を ASTC に設定します。ETC2 も使えますが、ETC2 では、背の高いスプライトの近くにライトがあると、そのスプライトが帯状に照らされることがあります。</li>
+<li>もう一度ベイクします。</li>
+</ol>
+<p>Unity 6000.6 では、<strong>テクスチャ圧縮</strong>が<strong>プレイヤー設定を使用</strong> (Use Player Settings) のビルドと、形式を指定しないビルドスクリプトからのビルドで、スプライトアトラスのページが以前の形式のままビルドに含まれることがあります。<strong>テクスチャ圧縮形式</strong> (Texture compression format、<strong>プレイヤー設定 &gt; Web</strong> (Player Settings &gt; Web)) を変更したら、<strong>テクスチャ圧縮</strong>が<strong>プレイヤー設定を使用</strong>の間に、スプライトアトラスを選択し、右クリックして<strong>再インポート</strong> (Reimport) を選んでください。</p>
+<h3 id="crunching-one-platform">1 つの<wbr>プラットフォームだけの<wbr>クランチ圧縮</h3>
+<ol>
+<li>出力フォルダー内のベイクした各アトラスでそのプラットフォームのタブを開き、<strong>Override</strong> と<strong>クランチ圧縮を使用</strong> (Use Crunch Compression) をオンにして、<strong>形式</strong> (Format) は<strong>自動</strong> (Automatic) のままにします。アトラスがパックされないときは、ベイクしたスプライトシートにも同じ設定をします。その法線マップやジオメトリテクスチャには設定しません。</li>
+<li>もう一度ベイクします。ベイクは、そのプラットフォームで、アトラスの法線マップ、ジオメトリテクスチャ、キャストハイトテクスチャをクランチ圧縮しないままにします。</li>
+</ol>
+<p>再ベイクしてもオーバーライドは保たれます。</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/1.0/ja/characters-in-props/" hreflang="ja"><span class="label">ベイク</span><b>小道具の中のキャラクター</b><span>木の下や、茂みや草の中にキャラクターを立たせ、木や茂み、草のうち手前にある部分をキャラクターの上に描画します。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/1.0/en/baked-textures/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/baked-textures/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/baked-textures/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/baked-textures/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/1.0/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

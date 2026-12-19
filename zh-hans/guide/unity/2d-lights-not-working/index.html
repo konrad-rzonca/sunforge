@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 2D 光照不生效：排查要点 | Sun Forge</title>
+<meta name="description" content="查明 Unity 的 Light 2D 为何呈灰色不可用、对精灵不生效、让场景变黑或在构建中消失，并更改能修复问题的设置。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/zh-hans/guide/unity/2d-lights-not-working/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/zh-hans/guide/unity/2d-lights-not-working/">
+<meta property="og:title" content="Unity 2D 光照不生效：排查要点 | Sun Forge">
+<meta property="og:description" content="查明 Unity 的 Light 2D 为何呈灰色不可用、对精灵不生效、让场景变黑或在构建中消失，并更改能修复问题的设置。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-lights-not-working.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="石板地面上的骑士出现两次：左边他不受 2D 光源影响，整体均匀明亮；右边身旁燃烧的火盆把他靠近火的一侧照得温暖，远离火的一侧留在暗处">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity 2D 光照不生效：排查要点", "description": "查明 Unity 的 Light 2D 为何呈灰色不可用、对精灵不生效、让场景变黑或在构建中消失，并更改能修复问题的设置。", "image": ["https://sunforgetools.com/assets/share/guide-unity-2d-lights-not-working.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-lights-not-working.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-lights-not-working.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/zh-hans/guide/unity/2d-lights-not-working/", "inLanguage": "zh-Hans"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/zh-hans/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "光照", "item": "https://sunforgetools.com/zh-hans/guide/unity/#lighting"}, {"@type": "ListItem", "position": 3, "name": "2D 光照不生效", "item": "https://sunforgetools.com/zh-hans/guide/unity/2d-lights-not-working/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-lights-not-working/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-lights-not-working/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-lights-not-working/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-lights-not-working/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-lights-not-working/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="网站">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">功能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/zh-hans/#features">全部功能</a>
+<a href="/zh-hans/sprite-baker/">精灵烘焙</a>
+<a href="/zh-hans/2d-lighting/">2D 光照</a>
+</div>
+</div>
+<a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans">指南</a>
+<button type="button" class="support" popovertarget="support-address">技术支持</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a><div class="languages" role="group" aria-label="语言"><a href="/guide/unity/2d-lights-not-working/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-lights-not-working/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-lights-not-working/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-lights-not-working/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="语言"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-lights-not-working/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-lights-not-working/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-lights-not-working/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-lights-not-working/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="指南的各部分"><a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans"><span translate="no">Sun Forge</span></a><a href="/zh-hans/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>搜索</span><input type="search" placeholder="搜索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="没有匹配的结果。" hidden></div></div><details open><summary>目录</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目录"><ul><li><a href="/zh-hans/guide/unity/">概述</a></li></ul><p class="label">精灵</p><ul><li><a href="/zh-hans/guide/unity/slice-sprite-sheet/">切割精灵表</a></li></ul><p class="label">光照</p><ul><li><a href="/zh-hans/guide/unity/2d-lights-not-working/" aria-current=page>2D 光照不生效</a></li><li><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/">精灵法线贴图</a></li><li><a href="/zh-hans/guide/unity/2d-day-night-cycle/">昼夜</a></li><li><a href="/zh-hans/guide/unity/2d-fog-and-mist/">雾与薄雾</a></li></ul><p class="label">阴影</p><ul><li><a href="/zh-hans/guide/unity/2d-shadows-top-down/">2D 精灵的阴影</a></li></ul><p class="label">2.5D</p><ul><li><a href="/zh-hans/guide/unity/3d-models-to-2d-sprites/">3D 模型转 2D 精灵</a></li><li><a href="/zh-hans/guide/unity/8-directional-sprites/">八方向精灵</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-lights-not-working"><div class="reading"><div class="head"><nav class="crumbs" aria-label="面包屑导航"><ol><li><a href="/zh-hans/guide/unity/">Unity 2D</a></li><li><a href="/zh-hans/guide/unity/#lighting">光照</a></li><li aria-current="page">2D 光照不生效</li></ol></nav><h1>Unity 2D 光照不<wbr>生效：<wbr>排查要<wbr>点</h1><p class="lead">Light 2D 需要满足三个条件：项目使用通用渲染管线（URP）的 2D Renderer，精灵的材质是 Sprite-Lit-Default，并且光源的<strong>目标排序层</strong>（Target Sorting Layers）包含精灵的排序图层。请在表中找到看到的现象，然后转到对应的修复方法。</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/2d-lights-not-working/first-unlit-lit-05add133.scene.798w.webp" srcset="/guide/unity/2d-lights-not-working/first-unlit-lit-05add133.scene.798w.webp 798w, /guide/unity/2d-lights-not-working/first-unlit-lit-05add133.scene.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="石板地面上的骑士出现两次：左边他不受 2D 光源影响，整体均匀明亮；右边身旁燃烧的火盆把他靠近火的一侧照得温暖，远离火的一侧留在暗处" fetchpriority="high" elementtiming="first"></div></div><figcaption>先用 Sprite-Unlit-Default，再用 Sprite-Lit-Default。</figcaption></figure></div><nav class="onpage" aria-label="本页内容"><details open><summary>本页内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#unity-2d-lights-grayed-out-in-the-menu">Unity 2D 光源在菜单中呈灰色</a></li><li><a href="#unity-2d-light-not-affecting-a-sprite">2D 光源对精灵不生效</a></li><li><a href="#the-light-s-target-sorting-layers-leave-the-sprite-out">光源照得到部分精灵，照不到另一些</a></li><li><a href="#everything-outside-the-light-is-black">光照范围以外全是黑色</a></li><li><a href="#unity-light-2d-not-showing-blend-style-and-intensity">Light 2D 不显示或几乎看不出效果</a></li><li><a href="#unity-2d-normal-map-not-working">2D 法线贴图不生效</a></li><li><a href="#lights-show-in-the-game-view-but-not-in-the-scene-view">光源在游戏视图中显示，在场景视图中不显示</a></li><li><a href="#unity-light-2d-not-showing-in-a-build">2D 光源在构建中不显示</a></li><li><a href="#unity-manual">Unity 手册中的相关页面</a></li></ul></details></nav><article class="doc"><div class="table" tabindex="0" role="group" aria-label="Unity 2D 光照不生效：排查要点"><table>
+<thead><tr><th scope="col">看到的现象</th><th scope="col">要更改的设置</th></tr></thead>
+<tbody>
+<tr><td>菜单中的 2D 光源呈灰色</td><td><a href="#unity-2d-lights-grayed-out-in-the-menu">项目的渲染器</a></td></tr>
+<tr><td>无论光源如何变化，精灵始终保持完全亮度</td><td><a href="#unity-2d-light-not-affecting-a-sprite">精灵的材质</a></td></tr>
+<tr><td>光源照得到部分精灵，照不到另一些</td><td><a href="#the-light-s-target-sorting-layers-leave-the-sprite-out">光源的目标排序层</a></td></tr>
+<tr><td>光照范围以外全是黑色</td><td><a href="#everything-outside-the-light-is-black">添加 Global Light 2D</a></td></tr>
+<tr><td>光源几乎看不出效果</td><td><a href="#unity-light-2d-not-showing-blend-style-and-intensity">Global Light 2D 的强度</a></td></tr>
+<tr><td>精灵受到光照，但其法线贴图没有作用</td><td><a href="#unity-2d-normal-map-not-working">光源的法线贴图设置</a></td></tr>
+<tr><td>光源只在游戏（Game）视图中显示</td><td><a href="#lights-show-in-the-game-view-but-not-in-the-scene-view">场景（Scene）视图的光照开关</a></td></tr>
+<tr><td>光源在编辑器中有效，在构建中无效</td><td><a href="#unity-light-2d-not-showing-in-a-build">构建使用的质量级别</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="unity-2d-lights-grayed-out-in-the-menu">Unity 2D 光源<wbr>在<wbr>菜单<wbr>中<wbr>呈灰色</h2>
+<p>项目没有使用 2D Renderer。这时，场景中已有的 Light 2D 会显示“必须将 2D 渲染器数据分配给通用渲染管线配置文件或摄像机”（2D renderer data must be assigned to your universal render pipeline asset or camera）。</p>
+<ol>
+<li>选择<strong>资产 &gt; 创建 &gt; 渲染 &gt; URP 配置文件（带 2D 渲染器）</strong>（Assets &gt; Create &gt; Rendering &gt; URP Asset (with 2D Renderer)）。Unity 会创建 URP 资产和 2D Renderer 资产。</li>
+<li>打开<strong>编辑 &gt; 项目设置 &gt; 图形</strong>（Edit &gt; Project Settings &gt; Graphics），将 <strong>Default Render Pipeline</strong> 设为新的 URP 资产。</li>
+<li id="a-quality-level-names-another-urp-asset">打开<strong>编辑 &gt; 项目设置 &gt; 质量</strong>（Edit &gt; Project Settings &gt; Quality），依次单击每个级别。如果<strong>渲染管线资产</strong>（Render Pipeline Asset）指定了另一个资产，将其设为新的资产。该级别处于活动状态时，Unity 使用这个资产，而不是图形（Graphics）设置中的资产。</li>
+</ol>
+<p>如果要保留现有的 URP 资产，请选择<strong>资产 &gt; 创建 &gt; 渲染 &gt; URP 2D 渲染器</strong>（Assets &gt; Create &gt; Rendering &gt; URP 2D Renderer），将新的渲染器添加到该资产的<strong>渲染器列表</strong>（Renderer List），然后单击旁边的<strong>设置默认值</strong>（Set Default）。</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/364"><img src="/guide/unity/2d-lights-not-working/urp-asset-renderer-6463bc0e.420w.webp" srcset="/guide/unity/2d-lights-not-working/urp-asset-renderer-6463bc0e.420w.webp 420w, /guide/unity/2d-lights-not-working/urp-asset-renderer-6463bc0e.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(420px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="420" height="182" alt="检查器中的 URP 资产，其渲染器列表中有 Renderer2D (Renderer 2D Data)" loading="lazy"><i class="ring" style="left:8.3333%;top:57.6923%;width:90.2381%;height:14.2857%"></i></div></div><figcaption>Unity 2D 模板的 URP 资产。</figcaption></figure>
+<h2 id="unity-2d-light-not-affecting-a-sprite">2D 光源<wbr>对<wbr>精灵<wbr>不生效</h2>
+<p>请选择精灵，将其 Sprite Renderer 上的<strong>材质</strong>（Material）设为 <strong>Sprite-Lit-Default</strong>。2D 光源不会照亮 Sprite-Unlit-Default，也不会照亮内置渲染管线的材质，例如 Sprites-Default，迁移到 URP 之前制作的精灵仍在使用这种材质。</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/390"><img src="/guide/unity/2d-lights-not-working/sprite-material-9b258546.420w.webp" srcset="/guide/unity/2d-lights-not-working/sprite-material-9b258546.420w.webp 420w, /guide/unity/2d-lights-not-working/sprite-material-9b258546.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(420px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="420" height="195" alt="检查器中的 Sprite Renderer，材质设为 Sprite-Lit-Default" loading="lazy"><i class="ring" style="left:3.3333%;top:87.6923%;width:96.6667%;height:12.3077%"></i></div></div></figure>
+<p>要转换整个项目，请先备份项目，然后打开<strong>窗口 &gt; 渲染 &gt; 渲染管线转换器</strong>（Window &gt; Rendering &gt; Render Pipeline Converter）。将 <strong>Target Pipeline</strong> 设为 <strong>Universal Render Pipeline (2D Renderer)</strong>，选中 <strong>Material Reference Converter</strong> 和 <strong>Material Shader Converter</strong>，然后单击 <strong>Scan</strong>，再单击 <strong>Convert Assets</strong>。如果窗口中没有 Target Pipeline，请选择 <strong>2D Converters &gt; Built-in to 2D URP Material Upgrader</strong>，勾选 <strong>Material and Material Reference Upgrade</strong>，然后单击 <strong>Initialize Converters</strong>，再单击 <strong>Convert Assets</strong>。</p>
+<p>要编写自己的着色器，请从<strong>资产 &gt; 创建 &gt; Shader Graph &gt; URP &gt; 精灵光照 Shader Graph</strong>（Assets &gt; Create &gt; Shader Graph &gt; URP &gt; Sprite Lit Shader Graph）开始。</p>
+<h2 id="the-light-s-target-sorting-layers-leave-the-sprite-out">光源<wbr>照<wbr>得到<wbr>部分<wbr>精灵，<wbr>照不<wbr>到<wbr>另<wbr>一些</h2>
+<p>Light 2D 只照亮其<strong>目标排序层</strong>（Target Sorting Layers）中的排序图层。请查看精灵的 Sprite Renderer 上的<strong>排序图层</strong>（Sorting Layer），然后选择光源，添加该图层。如果看不到<strong>目标排序层</strong>，请展开名为<strong>过滤</strong>（Filtering）的部分。</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/298"><img src="/guide/unity/2d-lights-not-working/light-target-sorting-layers-62aa6a40.420w.webp" srcset="/guide/unity/2d-lights-not-working/light-target-sorting-layers-62aa6a40.420w.webp 420w, /guide/unity/2d-lights-not-working/light-target-sorting-layers-62aa6a40.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(420px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="420" height="149" alt="检查器中的 Spot Light 2D，目标排序层设为 Default，即新项目中唯一的排序图层" loading="lazy"><i class="ring" style="left:3.3333%;top:83.8926%;width:96.6667%;height:16.1074%"></i></div></div></figure>
+<p>新建的光源以所有图层为目标。如果添加排序图层时某个场景或预制件没有打开，其中的光源不会获得这个新图层。</p>
+<p>光源的 Z 位置无关紧要。2D 光源能照亮位于其前方或后方任意距离处的精灵。</p>
+<h2 id="everything-outside-the-light-is-black">光照<wbr>范<wbr>围<wbr>以<wbr>外全<wbr>是<wbr>黑色</h2>
+<p>请选择<strong>游戏对象 &gt; 灯光 &gt; 全局光源 2D</strong>（GameObject &gt; Light &gt; Global Light 2D），并设置其<strong>颜色</strong>（Color）和<strong>强度</strong>（Intensity），使场景在其他光源照不到的地方呈现应有的样子。</p>
+<p>场景中没有 Light 2D 时，Unity 以精灵自身的颜色绘制精灵。从第一个光源起，精灵只显示照到其上的光。</p>
+<p>如果控制台（Console）窗口显示“More than one global light on layer”，请删除两个中的一个，或为每个光源设置各自的<strong>目标排序层</strong>（Target Sorting Layers）。Unity 对排序图层与混合样式的每种组合只允许一个全局光源。</p>
+<h2 id="unity-light-2d-not-showing-blend-style-and-intensity">Light 2D 不<wbr>显示<wbr>或<wbr>几乎<wbr>看<wbr>不出<wbr>效果</h2>
+<p>请降低 Global Light 2D 的<strong>强度</strong>（Intensity），例如降到 0.3。强度为 1 且为白色时，全局光源已经以完整的颜色显示每个精灵，其他光源能增加的效果很少。</p>
+<p>然后选择该 Light 2D，展开其<strong>正在混合</strong>（Blending）部分，检查<strong>混合样式</strong>（Blend Style）。<strong>Multiply with Mask (R)</strong> 和 <strong>Additive with Mask (R)</strong> 只照亮精灵遮罩贴图中的红色部分。要照亮整个精灵，请选择 <strong>Multiply</strong> 或 <strong>Additive</strong>。</p>
+<h2 id="unity-2d-normal-map-not-working">2D 法线<wbr>贴图<wbr>不生<wbr>效</h2>
+<p>请选择光源，展开<strong>法线贴图</strong>（Normal Maps），将<strong>质量</strong>（Quality）设为<strong>快速</strong>（Fast）。新建光源的这项设置为<strong>已禁用</strong>（Disabled）。Global Light 2D 没有这项设置，因此场景中还需要一个 Spot、Freeform 或 Sprite 类型的光源。</p>
+<p>如果精灵仍然显得平坦，可能是贴图的名称或导入设置不对。<a href="/zh-hans/guide/unity/2d-sprite-normal-maps/#why-a-unity-sprite-normal-map-does-not-work">Unity 2D 精灵如何添加法线贴图</a>逐一介绍了各种原因。</p>
+<h2 id="lights-show-in-the-game-view-but-not-in-the-scene-view">光<wbr>源<wbr>在<wbr>游戏<wbr>视图<wbr>中<wbr>显示，<wbr>在<wbr>场<wbr>景<wbr>视图<wbr>中<wbr>不<wbr>显示</h2>
+<p>请单击场景（Scene）视图工具栏中的灯泡。灯泡关闭时，场景视图绘制的精灵不受光源影响。游戏（Game）视图和构建不使用这个开关。</p>
+<h2 id="unity-light-2d-not-showing-in-a-build">2D 光源<wbr>在<wbr>构建<wbr>中<wbr>不显示</h2>
+<p>构建使用的质量级别可能与编辑器不同，并使用另一个 URP 资产。</p>
+<ol>
+<li>打开<strong>编辑 &gt; 项目设置 &gt; 质量</strong>（Edit &gt; Project Settings &gt; Quality）。对于目标平台一列中复选框已勾选的每个级别，确认<strong>渲染管线资产</strong>（Render Pipeline Asset）为空，或指定了带 2D Renderer 的资产。</li>
+<li>如果使用的构建配置文件有自己的图形（Graphics）设置，也检查其中的渲染管线资产。</li>
+<li>如果只有游戏运行时创建的光源（例如预制件中的光源）不正常，打开<strong>编辑 &gt; 项目设置 &gt; 图形</strong>（Edit &gt; Project Settings &gt; Graphics），在 <strong>Pipeline Specific Settings &gt; URP &gt; Additional Shader Stripping Settings</strong> 下找到 <strong>Strip 2D Unused Variants</strong> 并将其禁用。启用这项设置时，构建只保留其场景中的光源所需的内容。有些 Unity 版本没有这项设置。</li>
+<li>如果原因都不是这些，打开<strong>编辑 &gt; 项目设置 &gt; 玩家</strong>（Edit &gt; Project Settings &gt; Player），启用<strong>其他设置</strong>（Other Settings）下的<strong>严格的着色器变体匹配</strong>（Strict shader variant matching），然后重新构建。这样，游戏的日志会列出构建缺少的每个着色器变体。</li>
+</ol>
+<h2 id="unity-manual">Unity 手册<wbr>中<wbr>的<wbr>相关<wbr>页面</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2d-light-properties-explained">在 URP 中创建 2D 光源</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2dlight-properties">URP 的 Light 2D 组件参考</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/prep-shader">在 URP 中让游戏对象兼容 2D 光源</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-game-development/urp-2d-convert-assets">将 2D 资产从内置渲染管线转换到 URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/render-pipelines/choose-a-render-pipeline/srp-setting-render-pipeline-asset">更改或检测当前的渲染管线</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/zh-hans/guide/unity/2d-sprite-normal-maps/"><span class="label">光照</span><b>精灵法线贴图</b><span>为精灵添加法线贴图，让 2D 光源照出形体的明暗，以及精灵仍无立体感时要检查的地方。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="页脚">
+<a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans">指南</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/zh-hans/credits/">致谢</a><span class="languages" role="group" aria-label="语言"><a href="/guide/unity/2d-lights-not-working/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-lights-not-working/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-lights-not-working/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-lights-not-working/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/zh-hans/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

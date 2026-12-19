@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ベイクが書き出すもの | Sun Forge ガイド</title>
+<script>(() => { const pages = {"files": "bake-output", "a-body-that-leaves-the-ground": "bake-output", "addressables": "bake-output", "load-baked-prefabs-through-addressables": "bake-output", "version-control": "bake-output", "rebaking": "rebaking", "bake-a-prefab-again": "rebaking", "bake-many-presets-at-once": "rebaking", "change-a-baked-prefab-s-size": "rebaking", "bake-a-copy-under-another-name": "rebaking", "give-a-value-back-to-the-bake": "rebaking", "what-keeps-a-reference-working": "rebaking", "what-a-rebake-keeps": "rebaking", "what-a-rebake-writes-over": "rebaking", "moving-or-deleting-the-output-folder": "rebaking", "turning-leaves-the-ground-on-or-off": "rebaking", "animations": "animations", "bake-animations-from-other-files": "animations", "add-an-animation": "animations", "hold-a-pose-over-another-animation": "animations", "play-many-actors-without-an-animator": "animations", "adjusting-a-prefab": "adjust-a-prefab", "resize-the-hitbox-or-the-collider": "adjust-a-prefab", "move-the-health-bar-the-vfx-box-or-the-overhead-anchor": "adjust-a-prefab", "move-a-glowing-prop-s-light": "adjust-a-prefab", "turn-the-way-a-prefab-faces": "adjust-a-prefab", "type-a-value-or-put-one-back": "adjust-a-prefab", "see-every-prefab-s-hitbox-or-health-bar": "adjust-a-prefab", "moving-a-marker": "adjust-a-prefab", "make-a-marker-glow-or-leave-a-trail": "adjust-a-prefab", "your-source-s-materials": "model-materials", "give-a-color-its-own-metal-and-gloss": "model-materials", "make-a-color-of-the-model-glow": "model-materials", "sprites-and-2d-rigs": "model-materials", "models-with-your-own-shader": "model-materials", "extra-textures": "baked-textures", "see-each-texture-in-the-preview": "baked-textures", "leave-a-texture-out": "baked-textures", "urp-s-shader-graph-templates": "baked-textures", "unity-s-2d-lights": "baked-textures", "texture-settings": "baked-textures", "pack-the-sheets-into-atlases": "baked-textures", "see-how-much-texture-memory-a-bake-takes": "baked-textures", "change-how-the-textures-import": "baked-textures", "a-format-or-a-max-size-of-your-own": "baked-textures", "a-web-build-for-phones": "baked-textures", "crunching-one-platform": "baked-textures", "characters-in-props": "characters-in-props", "find-why-a-prop-stays-whole": "characters-in-props", "choose-which-prefabs-are-characters": "characters-in-props", "change-where-props-split": "characters-in-props", "keep-a-prop-whole": "characters-in-props", "split-props-around-a-character-you-made": "characters-in-props", "let-a-character-stand-in-grass": "characters-in-props", "splitting-with-your-own-shader": "characters-in-props", "correcting-one-prefab": "characters-in-props", "props-that-stay-whole": "characters-in-props", "baked-particles-in-a-scene": "baked-sprites", "pixel-art": "pixel-art", "bake-a-model-as-pixel-art": "pixel-art", "give-the-ground-shadow-hard-pixels": "pixel-art", "lower-the-animation-frame-rate": "pixel-art", "outline-a-bake-s-sprites": "pixel-art", "outline-every-sprite-of-a-style": "pixel-art", "turn-off-bloom": "pixel-art", "isometric-scenes": "isometric", "bake-more-directions-where-a-turn-jumps": "isometric", "ground-tiles-on-a-tilemap": "isometric", "bake-a-ground-tile": "isometric", "paint-an-isometric-tilemap": "isometric", "stepped-ground-from-blocks": "isometric", "bake-a-block": "isometric", "lay-the-blocks-on-a-grid": "isometric", "stand-a-prefab-on-a-block": "isometric", "put-a-light-on-a-block": "isometric", "let-shadows-fall-on-the-blocks": "isometric", "paint-the-lowest-level": "isometric", "see-which-sprite-draws-in-front": "isometric", "side-view-bakes": "side-view", "animation-events": "behaviors"}; let key = location.hash.slice(1); try { key = decodeURIComponent(key); } catch { /* A hash that is no encoding names no section. */ }
+location.replace(Object.prototype.hasOwnProperty.call(pages, key) ? "/guide/sunforge/1.0/ja/" + pages[key] + "/" + location.search + location.hash
+  : "/guide/sunforge/1.0/ja/bake-output/" + location.search + (false && location.hash || "")); })();</script>
+<noscript><meta http-equiv="refresh" content="0; url=/guide/sunforge/1.0/ja/bake-output/"></noscript>
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/bake-output/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+</nav>
+</header>
+
+<main class="lost">
+  <section class="next">
+    <p class="eyebrow">Sun Forge ガイド</p>
+    <p class="lead">ベイクが書き出すもの</p>
+    <ul class="ways"><li><a href="/guide/sunforge/1.0/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li></ul>
+  </section>
+  <footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a>
+</nav>
+</footer>
+</main>
+
+</body>
+</html>

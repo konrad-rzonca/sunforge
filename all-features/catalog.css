@@ -1,0 +1,145 @@
+/* The feature catalog, /all-features/: every thing Sun Forge does as an entry, a picture beside its name and its
+   line, under its group. One document on the site's night under the nav, in the type and colors of the site's pages.
+   This sheet reads the tokens of landing.css, and tools/catalog_page.py writes the page. In one column, under the
+   query of the site's one-column layout, an entry stands its picture over its words. tools/web_sizes.py reads the
+   rules that size an entry's picture by their selectors, so each of those rules keeps its selector to itself. */
+:root { --switch: 46px; }
+.catalog { --line: rgba(246, 234, 216, 0.14);
+  /* Where a group or an entry that a link names stops: under the nav and the groups' switch. */
+  --stop: calc(var(--nav-height) + var(--switch) + 6px);
+  display: flex; flex-direction: column; min-height: 100svh; padding: calc(var(--nav-height) + var(--switch) + clamp(20px, 4svh, 48px)) var(--margin) 28px;
+  font-family: var(--text-face); font-size: round(down, clamp(15px, 1.12vw, 16.5px), 1px / 16); line-height: 1.5; letter-spacing: -0.004em; color: var(--ink-soft); }
+.catalog > :not(.foot) { width: 100%; max-width: 1640px; margin-inline: auto; }
+.catalog .group:last-of-type { flex: 1; padding-bottom: clamp(56px, 10svh, 112px); }
+
+.catalog h1, .catalog h2, .catalog h3 { margin: 0; font-family: "League Spartan", var(--script), sans-serif; color: var(--ink); text-wrap: balance; }
+.catalog h1 { font-size: round(down, clamp(34px, 4.4vw, 58px), 1px / 16); font-weight: 800; line-height: 1.05; letter-spacing: -0.005em; }
+/* The heading's second half, in FORGE's gold, as on the site's pages, on a line of its own and as wide as its words, so
+   the gold picture fits them. landing.css's --forge-fill names its picture
+   from the root's folder, and a url() in a custom property reads from the sheet that uses it, so this one names its
+   picture from this sheet's folder. */
+.catalog h1 em { display: block; width: fit-content; font-style: normal; color: var(--wordmark); background: url(../assets/face-gold.png) 0 0 / 100% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.catalog .lead { margin: clamp(12px, 2svh, 20px) 0 0; max-width: 40em; font-size: round(down, clamp(16px, 1.25vw, 19px), 1px / 16); line-height: 1.55; }
+/* The opening: the heading and the lead, and beside them the page's first picture. */
+.catalog .opening { display: grid; grid-template-columns: minmax(0, 1fr) 46%; column-gap: clamp(32px, 4.4vw, 76px); align-items: center; }
+
+/* The groups: a switch that stays on the screen, one row of the nav's capitals under its links, inside the nav's
+   shade, which on this page is that row taller. The switch has no ground and no edge of its own (docs/website.md,
+   No bar over the pages). The group on the screen is gold over its diamond (catalog.js). Names the row has no room
+   for scroll sideways and fade out at its end. The row is wider than its names by the room a focused name's outline
+   takes, and each name is shorter than the row by the same. */
+.catalog .groups { position: fixed; top: calc(var(--nav-height) - 10px); inset-inline: calc(var(--edge) + var(--margin)); z-index: 11; width: auto; max-width: none; height: var(--switch); margin: 0; scroll-margin-top: var(--stop); }
+.catalog .groups > div { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 40px); height: 100%; margin-inline: -5px; padding-inline: 5px; overflow: auto hidden; scrollbar-width: none;
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+.catalog .groups > div::-webkit-scrollbar { display: none; }
+.catalog .groups a { position: relative; flex: none; padding: 9px 0 15px; font-family: var(--label-face); font-size: round(down, 13 * var(--ui), 1px / 16); font-weight: 600; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; text-decoration: none; color: var(--link); transition: color 0.25s; }
+.catalog .groups div > :last-child { margin-right: 44px; }
+/* How many entries the group has. */
+.catalog .groups data { margin-left: 0.7em; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-quiet); }
+.catalog .groups a:is(:hover, :focus-visible) { color: var(--ink); }
+.catalog .groups a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.catalog .groups a::before { content: ""; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2.5px; background: var(--accent); transform: rotate(45deg) scale(0); transition: transform 0.3s var(--ease-out); }
+.catalog .groups a[aria-current="true"] { color: var(--accent); }
+.catalog .groups a[aria-current="true"]::before { transform: rotate(45deg) scale(1); }
+/* The nav's shade, a row taller: night behind both rows, faded out under the switch. The selector weighs as much as
+   the one that gives a page with no hero its shade (landing.css), and this sheet comes after that one. */
+body:has(.catalog) .nav::before { bottom: calc(-1 * var(--switch) - 26px); background: linear-gradient(var(--night) calc(100% - 44px), transparent); }
+
+.catalog .group { scroll-margin-top: var(--stop); padding-top: clamp(30px, 5svh, 52px); }
+.catalog .group > header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.catalog h2 { font-size: round(down, clamp(24px, 2.2vw, 32px), 1px / 16); font-weight: 700; line-height: 1.15; }
+/* Back to the list of groups, behind an arrow that points up, where one column lists them at the page's top. */
+.catalog .back { display: none; flex: none; font-family: var(--label-face); font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--ink-quiet); }
+.catalog .back::before { content: "\2191\00a0"; color: var(--accent); }
+.catalog .back:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+/* An entry: its picture, where in the window it sits, its name, its line and the settings it holds, one entry a row
+   under a hairline, the picture beside the words. */
+.catalog .entries { margin-top: clamp(18px, 3svh, 28px); }
+.catalog .entry { display: grid; grid-template-columns: min(50%, 640px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4.4vw, 76px); padding: clamp(22px, 3.6svh, 36px) 0; border-top: 1px solid var(--line); scroll-margin-top: var(--stop); }
+.catalog .entry:first-child { border-top: 0; padding-top: 0; }
+.catalog .shot { position: relative; margin: 0; overflow: hidden; border-radius: 8px; background: #0c0e14; box-shadow: 0 0 0 1px var(--line), 0 22px 44px -26px #000; transition: box-shadow 0.3s; }
+.catalog .shot img { display: block; width: 100%; height: auto; }
+/* Under the first picture, which the build marks elementtiming and loads at once, every picture of the entries waits
+   until catalog.js sets is-released, in a box of its picture's shape, so nothing moves when it shows. */
+.catalog .shot.wide { aspect-ratio: 640 / 400; }
+.catalog .shot.tile { aspect-ratio: 400 / 300; }
+@media (scripting: enabled) { body:has(.catalog img[elementtiming]):not(.is-released) .catalog .entry img { display: none; } }
+.catalog .shot.tile, .catalog .held.tile { display: none; }
+/* Where an entry's picture is not there yet: a low plate in the picture's column with the entry's name on it, and the
+   rest of its words beside it. The words are laid out on the entry's own grid, so the name on the plate is still the entry's link. */
+.catalog .entry.unpictured { grid-template-rows: auto auto auto; align-items: center; row-gap: 0; }
+.catalog .unpictured .says { display: contents; }
+.catalog .unpictured :is(.place, .line, .held) { grid-column: 2; }
+.catalog .unpictured .place { grid-row: 1; align-self: end; }
+.catalog .unpictured .line { grid-row: 2; }
+.catalog .unpictured .held { grid-row: 3; align-self: start; }
+.catalog .placeholder { grid-column: 1; grid-row: 1 / -1; align-self: stretch; min-height: clamp(112px, 15svh, 156px); border-radius: 8px;
+  background: radial-gradient(130% 150% at 0% 100%, rgba(232, 160, 80, 0.11), transparent 62%), linear-gradient(160deg, rgba(246, 234, 216, 0.045), rgba(246, 234, 216, 0.01)), #0c0e14;
+  box-shadow: inset 0 0 0 1px var(--line); }
+.catalog .unpictured h3 { grid-column: 1; grid-row: 1 / -1; z-index: 1; padding: 18px clamp(22px, 2.6vw, 38px); }
+.catalog .place { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; font-family: var(--label-face); font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-quiet); }
+/* The first entry of a part of the window names it in gold, behind the site's diamond. */
+.catalog .place.first { color: var(--accent); }
+.catalog .place.first::before { content: ""; flex: none; width: 5px; height: 5px; background: var(--accent); transform: rotate(45deg); }
+.catalog h3 { font-size: round(down, clamp(25px, 2.2vw, 32px), 1px / 16); font-weight: 700; line-height: 1.12; }
+/* An entry's name leads to the entry, so its address can be copied. */
+.catalog h3 a { color: inherit; text-decoration: none; transition: color 0.25s; }
+.catalog h3 a:is(:hover, :focus-visible) { color: var(--accent); }
+.catalog h3 a:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+.catalog .line { margin: 12px 0 0; max-width: 30em; font-size: round(down, clamp(16.5px, 1.3vw, 19px), 1px / 16); line-height: 1.55; }
+/* The settings an entry holds, each a link to its place in the guide. */
+.catalog .held { display: flex; flex-wrap: wrap; align-items: baseline; margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-quiet); }
+.catalog .held > p { margin: 0 12px 0 0; font-family: var(--label-face); font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.catalog .held a { color: var(--link); text-decoration: none; white-space: nowrap; transition: color 0.25s; }
+/* The dot between two names ends a line, so none starts with it. */
+.catalog .held a:not(:last-child)::after { content: "\00b7"; margin: 0 0.55em; color: var(--ink-quiet); }
+.catalog .held a:is(:hover, :focus-visible) { color: var(--accent); }
+.catalog .held a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+/* The entry the address names. */
+.catalog .entry:target .shot { box-shadow: 0 0 0 2px var(--accent), 0 22px 44px -26px #000; }
+.catalog .entry:target h3 { color: var(--accent); }
+
+/* On a picture: the pointer where the picture's record has it, and the name of each state the picture sets side by
+   side at its pane's top left. The pointer is an arrow over a ring, which marks it among the figures. On settings it
+   has no ring, which would cross the label it points at. */
+.catalog .pointer { position: absolute; width: 0; height: 0; pointer-events: none; }
+.catalog .pointer::before { content: ""; position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 0 1px rgba(7, 7, 11, 0.5), inset 0 0 0 1px rgba(7, 7, 11, 0.5); }
+.catalog .pointer::after { content: ""; position: absolute; left: -3.75px; top: -2.25px; width: 18px; height: 21px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M5 3v19.2l4.7-4.4 3.3 7.7 3.1-1.3-3.3-7.6h6.7z' fill='%23f6ead8' stroke='%2307070b' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; }
+.catalog .pointer.on-settings::before { content: none; }
+.catalog .state { position: absolute; margin: 9px; padding: 6px 8px 5px; border-radius: 4px; background: rgba(7, 7, 11, 0.74); font-family: var(--label-face); font-size: 10.5px; font-weight: 700; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
+
+/* One column: the groups are a list under the lead, and each group's heading leads back to it. An entry stands its
+   picture, composed for that size, over its words. */
+@media (max-width: 899px), (max-aspect-ratio: 11/10) {
+  .catalog { --stop: calc(var(--nav-height) + 6px); padding-top: calc(var(--nav-height) + clamp(24px, 5svh, 60px)); }
+  .catalog .opening { grid-template-columns: minmax(0, 1fr); row-gap: clamp(20px, 3.4svh, 32px); }
+  body:has(.catalog) .nav::before { bottom: 0; background: var(--nav-shade); }
+  .catalog .groups { position: static; height: auto; margin-top: clamp(22px, 4svh, 36px); }
+  .catalog .groups > div { flex-direction: column; align-items: start; gap: 0; height: auto; margin-inline: 0; padding-inline: 0; overflow: visible; -webkit-mask: none; mask: none; }
+  .catalog .groups a { padding: 9px 0; }
+  .catalog .groups div > :last-child { margin-right: 0; }
+  .catalog .groups a::before { content: none; }
+  .catalog .groups a[aria-current="true"] { color: var(--link); }
+  .catalog .back { display: block; }
+  .catalog .entry { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; padding: 0 0 clamp(34px, 5.4svh, 52px); border-top: 0; }
+  .catalog .shot { max-width: 640px; }
+  .catalog .shot.wide, .catalog .held.wide { display: none; }
+  .catalog .shot.tile { display: block; }
+  .catalog .held.tile { display: flex; }
+  .catalog .entry.unpictured { grid-template-rows: none; }
+  .catalog .unpictured :is(.place, .line, .held) { grid-column: 1; grid-row: auto; align-self: auto; }
+  .catalog .placeholder, .catalog .unpictured h3 { grid-row: 1; max-width: 640px; }
+  .catalog .placeholder { min-height: clamp(84px, 12svh, 108px); }
+  .catalog .unpictured h3 { align-self: center; padding: 14px 20px; }
+  .catalog .unpictured .place { margin-top: 12px; }
+  .catalog .place { margin-bottom: 9px; font-size: 11px; }
+  .catalog h3 { font-size: round(down, clamp(19px, 1.5vw, 22px), 1px / 16); line-height: 1.18; }
+  .catalog .line { margin-top: 7px; max-width: 34em; font-size: inherit; line-height: inherit; }
+  .catalog .held { margin-top: 11px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The diamond is there or not, as the nav's is (landing.css). */
+  .catalog .groups a::before { transition-duration: 0.01s; }
+}

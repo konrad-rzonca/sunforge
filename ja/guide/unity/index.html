@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 2D ガイド: スプライト、ライティング、影、2.5D | Sun Forge</title>
+<meta name="description" content="Unity でスプライトシートをスライスし、2D スプライトを照らし、法線マップと影を付け、3D モデルをスプライトにする方法を、1 ページ 1 問ずつ手順付きで解説します。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ja/guide/unity/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ja/guide/unity/">
+<meta property="og:title" content="Unity 2D ガイド: スプライト、ライティング、影、2.5D | Sun Forge">
+<meta property="og:description" content="Unity でスプライトシートをスライスし、2D スプライトを照らし、法線マップと影を付け、3D モデルをスプライトにする方法を、1 ページ 1 問ずつ手順付きで解説します。">
+<meta property="og:image" content="https://sunforgetools.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="大聖堂の中、金床の上に浮かぶ金色の星">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/unity/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><ul><li><a href="/ja/guide/unity/" aria-current=page>概要</a></li></ul><p class="label">スプライト</p><ul><li><a href="/ja/guide/unity/slice-sprite-sheet/">スプライトシートのスライス</a></li></ul><p class="label">ライティング</p><ul><li><a href="/ja/guide/unity/2d-lights-not-working/">2D ライトが反映されない</a></li><li><a href="/ja/guide/unity/2d-sprite-normal-maps/">スプライトの法線マップ</a></li><li><a href="/ja/guide/unity/2d-day-night-cycle/">昼と夜</a></li><li><a href="/ja/guide/unity/2d-fog-and-mist/">フォグと霧</a></li></ul><p class="label">影</p><ul><li><a href="/ja/guide/unity/2d-shadows-top-down/">2D スプライトの影</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ja/guide/unity/3d-models-to-2d-sprites/">3D モデルから 2D スプライトへ</a></li><li><a href="/ja/guide/unity/8-directional-sprites/">8 方向スプライト</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-home"><section class="top of-part"><h1>Unity 2D ガイド: スプライト、<wbr>ライティング、<wbr>影、<wbr>2.5D</h1><p class="lead">Unity の 2D や 2.5D のゲームでやりたいことを選んでください。各ページは最初に答えを示し、続けて手順と、うまくいかないときに確認することを説明します。</p><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#sprites">スプライト</a></li><li><a href="#lighting">ライティング</a></li><li><a href="#shadows">影</a></li><li><a href="#2-5d">2.5D</a></li></ul></details></nav></section><section class="block group" id="sprites"><h2>スプライト</h2><p class="also">スプライトシートをスプライトに切り分け、うまく切り分けられないシートを直します。</p><ul class="entries pair"><li><h3><a href="/ja/guide/unity/slice-sprite-sheet/">Unity で<wbr>スプライトシートを<wbr>スライス (分割) する<wbr>方法</a></h3><p>1 枚の画像を個別のスプライトに分割する方法、スライスのタイプの選び方、グレーアウトしたスライスボタンの直し方。</p></li></ul></section><section class="block group" id="lighting"><h2>ライティング</h2><p class="also">最初の法線マップから、昼と夜が巡る 1 日まで、Unity の 2D ライトでスプライトを照らします。</p><ul class="entries pair"><li><h3><a href="/ja/guide/unity/2d-lights-not-working/">Unity の 2D ライトが<wbr>反映されない<wbr>ときの<wbr>チェック項目</a></h3><p>グレーアウトする、スプライトを照らさない、法線マップが反映されない、ビルドで表示されない Light 2D。</p></li><li><h3><a href="/ja/guide/unity/2d-sprite-normal-maps/">Unity で 2D スプライトに<wbr>ノーマルマップを<wbr>追加する<wbr>方法</a></h3><p>2D ライトで立体的なシェーディングが付くようにスプライトに法線マップを追加する方法と、平らなままのときの確認項目。</p></li><li><h3><a href="/ja/guide/unity/2d-day-night-cycle/">Unity 2D の<wbr>昼夜サイクルの<wbr>作り方 (スクリプト付き)</a></h3><p>Global Light 2D を動かす 1 つのスクリプト、夕暮れに徐々に灯るランプ、地面に落ちる雲の影。</p></li><li><h3><a href="/ja/guide/unity/2d-fog-and-mist/">Unity の 2D フォグ: 霧の<wbr>エフェクトを<wbr>作る 4 つの<wbr>方法</a></h3><p>スクロールするスプライト、パーティクル、フルスクリーンパス、色味を付けたレイヤーと、覆いすぎるフォグの直し方。</p></li></ul></section><section class="block group" id="shadows"><h2>影</h2><p class="also">壁、小道具、キャラクターに、ゲームの視点に合った影を付けます。</p><ul class="entries pair"><li><h3><a href="/ja/guide/unity/2d-shadows-top-down/">Unity 2D の<wbr>見下ろしと<wbr>サイドビューの<wbr>ゲームで<wbr>影を<wbr>落とす方法</a></h3><p>壁やタイルマップ向けの Shadow Caster 2D と、見下ろしのキャラクター向けの丸影、傾けたコピー、3D からのレンダリング。</p></li></ul></section><section class="block group" id="2-5d"><h2>2.5D</h2><p class="also">3D モデルからスプライトを作り、キャラクターをあらゆる方向から見せます。</p><ul class="entries pair"><li><h3><a href="/ja/guide/unity/3d-models-to-2d-sprites/">3D モデルを 2D スプライトに<wbr>変換する<wbr>方法 (Unity、<wbr>Blender)</a></h3><p>3D モデルのすべてのフレームと方向を PNG で保存するスクリプト、Blender の設定、スプライトをアニメーションさせる方法。</p></li><li><h3><a href="/ja/guide/unity/8-directional-sprites/">Unity の 8 方向スプライト: 向きに<wbr>合った 1 枚を<wbr>表示</a></h3><p>方向に合ったスプライトを選ぶスクリプト、Animator の設定、4 方向、8 方向、16 方向それぞれの負荷。</p></li></ul></section><p>このガイドの作者は、Unity で 3D モデルを 2D スプライトにベイクし、2D シーンを照らす有料の Asset Store パッケージ <a href="/ja/">Sun Forge</a> を開発しています。</p></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/unity/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity で 2D スプライトにノーマルマップを追加する方法 | Sun Forge</title>
+<meta name="description" content="Unity のスプライトに法線マップを追加し、2D ライトで立体的なシェーディングを付ける画像付きの手順と、初期値でオフのライト設定、平らなときの対処法を解説します。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ja/guide/unity/2d-sprite-normal-maps/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ja/guide/unity/2d-sprite-normal-maps/">
+<meta property="og:title" content="Unity で 2D スプライトにノーマルマップを追加する方法 | Sun Forge">
+<meta property="og:description" content="Unity のスプライトに法線マップを追加し、2D ライトで立体的なシェーディングを付ける画像付きの手順と、初期値でオフのライト設定、平らなときの対処法を解説します。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="法線マップなしで火鉢の 2D ライトに照らされた騎士、青、紫、ピンクの法線マップ、法線マップありで照らされて鎧に形どおりのシェーディングが付いた騎士の 3 通りで見た、石の床の上の騎士スプライト">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity で 2D スプライトにノーマルマップを追加する方法", "description": "Unity のスプライトに法線マップを追加し、2D ライトで立体的なシェーディングを付ける画像付きの手順と、初期値でオフのライト設定、平らなときの対処法を解説します。", "image": ["https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/ja/guide/unity/2d-sprite-normal-maps/", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/ja/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "ライティング", "item": "https://sunforgetools.com/ja/guide/unity/#lighting"}, {"@type": "ListItem", "position": 3, "name": "スプライトの法線マップ", "item": "https://sunforgetools.com/ja/guide/unity/2d-sprite-normal-maps/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/unity/2d-sprite-normal-maps/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-sprite-normal-maps/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/2d-sprite-normal-maps/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-sprite-normal-maps/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-sprite-normal-maps/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/2d-sprite-normal-maps/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><ul><li><a href="/ja/guide/unity/">概要</a></li></ul><p class="label">スプライト</p><ul><li><a href="/ja/guide/unity/slice-sprite-sheet/">スプライトシートのスライス</a></li></ul><p class="label">ライティング</p><ul><li><a href="/ja/guide/unity/2d-lights-not-working/">2D ライトが反映されない</a></li><li><a href="/ja/guide/unity/2d-sprite-normal-maps/" aria-current=page>スプライトの法線マップ</a></li><li><a href="/ja/guide/unity/2d-day-night-cycle/">昼と夜</a></li><li><a href="/ja/guide/unity/2d-fog-and-mist/">フォグと霧</a></li></ul><p class="label">影</p><ul><li><a href="/ja/guide/unity/2d-shadows-top-down/">2D スプライトの影</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ja/guide/unity/3d-models-to-2d-sprites/">3D モデルから 2D スプライトへ</a></li><li><a href="/ja/guide/unity/8-directional-sprites/">8 方向スプライト</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-sprite-normal-maps"><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/ja/guide/unity/">Unity 2D</a></li><li><a href="/ja/guide/unity/#lighting">ライティング</a></li><li aria-current="page">スプライトの法線マップ</li></ol></nav><h1>Unity で 2D スプライトに<wbr>ノーマルマップを<wbr>追加する<wbr>方法</h1><p class="lead">Unity でスプライトに法線マップを追加するには、法線マップの<strong>テクスチャタイプ</strong> (Texture Type) を<strong>法線マップ</strong> (Normal map) に設定し、スプライトのテクスチャをスプライトエディターで開いて、<strong>補助的テクスチャ</strong> (Secondary Textures) に <code>_NormalMap</code> という名前で法線マップを追加します。次に、2D ライトで<strong>法線マップ &gt; 品質</strong> (Normal Maps &gt; Quality) を<strong>高速</strong> (Fast) に設定します。新しいライトではどれもこの設定が<strong>無効</strong> (Disabled) になっているため、この最後の手順を飛ばすとスプライトは平らなままです。</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/2d-sprite-normal-maps/first-sprite-map-lit-61c6cfd2.scene.798w.webp" srcset="/guide/unity/2d-sprite-normal-maps/first-sprite-map-lit-61c6cfd2.scene.798w.webp 798w, /guide/unity/2d-sprite-normal-maps/first-sprite-map-lit-61c6cfd2.scene.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="法線マップなしで平らに照らされた騎士、青、紫、ピンクの法線マップ、法線マップありで照らされて鎧に形どおりのシェーディングが付いた騎士の 3 通りで見た、左に火鉢のライトがある石の床の上の騎士スプライト" fetchpriority="high" elementtiming="first"></div></div><figcaption>左: 2D ライトの下のスプライト。中央: その法線マップ。右: 同じライトの下の、法線マップを付けたスプライト。</figcaption></figure></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#what-you-need">必要なもの</a></li><li><a href="#add-a-normal-map-to-a-sprite-in-unity">スプライトに法線マップ (ノーマルマップ) を追加する手順</a></li><li><a href="#where-to-put-the-light">ライトを置く位置</a></li><li><a href="#fast-or-accurate">高速 (Fast) か Accurate か</a></li><li><a href="#texture-type-for-a-sprite-normal-map">法線マップのテクスチャタイプ: 法線マップ、スプライト、デフォルトのどれ?</a></li><li><a href="#where-normal-maps-come-from">スプライトの法線マップの入手方法</a></li><li><a href="#flip-or-rotate-a-sprite-with-a-normal-map">法線マップ付きスプライトの反転と回転</a></li><li><a href="#sprite-sheets-animations-and-atlases">スプライトシート、アニメーション、アトラス、Tilemap</a></li><li><a href="#the-mask-texture-masktex">マスクマップ _MaskTex</a></li><li><a href="#add-normal-maps-to-many-sprites-with-a-script">スクリプトで多数のスプライトに法線マップを追加する</a></li><li><a href="#what-a-normal-map-cannot-do-alone">制限と負荷</a></li><li><a href="#why-a-unity-sprite-normal-map-does-not-work">スプライトの法線マップが反映されない原因</a></li><li><a href="#unity-manual">Unity のマニュアル</a></li></ul></details></nav><article class="doc"><h2 id="what-you-need">必要な<wbr>もの</h2>
+<ul>
+<li id="sprite-lit-and-light-2d-how-unity-lights-a-sprite"><strong>ユニバーサルレンダーパイプライン (URP) の 2D レンダラーを使うプロジェクト</strong>。<strong>Universal 2D</strong> テンプレートから作成したプロジェクトが該当します。確認するには、ヒエラルキーで右クリックし、<strong>ライト</strong> (Light) にマウスポインターを合わせてください。<strong>2D スポットライト</strong> (Spot Light 2D) がグレー表示されているか見当たらない場合、プロジェクトは別のレンダラーを使っています。</li>
+<li><strong>スプライトとその法線マップ (同じサイズの 2 枚の画像)。</strong> スプライトシートの場合、法線マップもすべてのフレームが同じ位置にあるシートにします。法線マップがまだない場合は、<a href="#where-normal-maps-come-from">入手方法</a>を参照してください。</li>
+</ul>
+<p>騎士で手順を試すには、<a href="/guide/unity/2d-sprite-normal-maps/example.zip">作例のファイルをダウンロード</a>し、解凍してファイルをプロジェクトウィンドウにドラッグしてください。騎士に使うライトの数値は<a href="#where-to-put-the-light">ライトを置く位置</a>にあります。</p>
+<h2 id="add-a-normal-map-to-a-sprite-in-unity">スプライトに<wbr>法線マップ (ノーマルマップ) を<wbr>追加する<wbr>手順</h2>
+<ol>
+<li>
+<p>プロジェクトウィンドウで法線マップを選択してください。インスペクターで<strong>テクスチャタイプ</strong> (Texture Type) を<strong>法線マップ</strong> (Normal map) に設定し、<strong>適用する</strong> (Apply) をクリックしてください。<strong>グレースケールから作成</strong> (Create from Grayscale) は白黒で高さを表す画像用なので、オフのままにしてください。</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/376"><img src="/guide/unity/2d-sprite-normal-maps/normal-map-import-eb99ef22.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/normal-map-import-eb99ef22.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/normal-map-import-eb99ef22.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="188" alt="テクスチャタイプが法線マップで、グレースケールから作成と緑のチャンネルを反転がオフになった、法線マップを選択したインスペクター" loading="lazy"><i class="ring" style="left:3.3333%;top:48.9362%;width:96.6667%;height:13.8298%"></i></div></div><figcaption>設定の下に <a href="#only-pot-texture-can-be-compressed">POT テクスチャについての警告</a>が表示されても、法線マップは問題なく機能します。</figcaption></figure>
+</li>
+<li>
+<p>スプライト自体のテクスチャを選択し、インスペクターで<strong>スプライトエディターを開く</strong> (Open Sprite Editor) をクリックしてください。</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/578"><img src="/guide/unity/2d-sprite-normal-maps/open-sprite-editor-823fbe13.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/open-sprite-editor-823fbe13.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/open-sprite-editor-823fbe13.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="289" alt="テクスチャタイプがスプライト (2D と UI) で、スプライトの設定の中にスプライトエディターを開くボタンがある、スプライトのテクスチャを選択したインスペクター" loading="lazy"><i class="ring" style="left:3.3333%;top:89.9654%;width:96.6667%;height:9.3426%"></i></div></div><figcaption>このボタンは、テクスチャタイプがスプライト (2D と UI) のときに表示されます。</figcaption></figure>
+<p>スプライトエディターの左上にあるドロップダウンで、<strong>補助的テクスチャ</strong> (Secondary Textures) を選択してください。</p>
+<figure class="captures"><div class="shot" style="--own:380px"><div class="canvas" style="aspect-ratio:760/560"><img src="/guide/unity/2d-sprite-normal-maps/sprite-editor-dropdown-8c401030.380w.webp" srcset="/guide/unity/2d-sprite-normal-maps/sprite-editor-dropdown-8c401030.380w.webp 380w, /guide/unity/2d-sprite-normal-maps/sprite-editor-dropdown-8c401030.760w.webp 760w" sizes="(max-width: 860px) min(380px, 100vw - 2px), (max-width: 1347px) min(380px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(380px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="380" height="280" alt="リストに補助的テクスチャがある、左上のドロップダウンを開いたスプライトエディターウィンドウ" loading="lazy"><i class="ring" style="left:0.5263%;top:47.1429%;width:59.4737%;height:10.7143%"></i></div></div><figcaption>ドロップダウンには、スプライトエディター、または最後に選択した項目が表示されます。</figcaption></figure>
+</li>
+<li>
+<p><strong>補助的テクスチャ</strong> (Secondary Textures) パネルで <strong>+</strong> をクリックし、<strong>名前</strong> (Name) に、先頭のアンダースコアと 2 つの大文字も含めて <code>_NormalMap</code> と入力してください。法線マップを<strong>テクスチャ</strong> (Texture) にドラッグするか、その横の円をクリックして法線マップをダブルクリックしてください。最後に、右上の<strong>適用する</strong> (Apply) をクリックしてください。</p>
+<figure class="captures"><div class="shot" style="--own:760px"><div class="canvas" style="aspect-ratio:1520/1172"><img src="/guide/unity/2d-sprite-normal-maps/secondary-textures-3008fc27.760w.webp" srcset="/guide/unity/2d-sprite-normal-maps/secondary-textures-3008fc27.760w.webp 760w, /guide/unity/2d-sprite-normal-maps/secondary-textures-3008fc27.1520w.webp 1520w" sizes="(max-width: 860px) min(760px, 100vw - 2px), (max-width: 1347px) min(760px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(760px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="760" height="586" alt="名前が _NormalMap で、テクスチャに騎士の法線マップが入ったエントリーが 1 つある、スプライトエディターの補助的テクスチャパネル" loading="lazy"><i class="ring" style="left:59.6053%;top:51.3652%;width:36.1842%;height:4.4369%"></i></div></div><figcaption>スプライトのシェーダーは、この名前と完全に一致する法線マップを探します。</figcaption></figure>
+<p>法線マップを読み取るライトがまだないため、スプライトの見た目は前と変わりません。</p>
+</li>
+<li>
+<p>スプライトがシーンにない場合は、シーンビューにドラッグしてください。ヒエラルキーで右クリックして<strong>ライト &gt; 2D スポットライト</strong> (Light &gt; Spot Light 2D) を選択し、ライトをスプライトの片側に移動してください。インスペクターで、<strong>半径</strong> (Radius) の<strong>外側</strong> (Outer) をスプライトの高さより大きくし、次にスプライト全体にライトが均等に当たるまで<strong>内側</strong> (Inner) を大きくしてください。半径が見当たらない場合は、<strong>スポット</strong> (Spot) という名前のセクションを開いてください。</p>
+<figure class="captures"><div class="shot" style="--own:857px"><div class="canvas" style="aspect-ratio:1714/1458"><img src="/guide/unity/2d-sprite-normal-maps/light-menu-c494192e.776w.webp" srcset="/guide/unity/2d-sprite-normal-maps/light-menu-c494192e.776w.webp 776w, /guide/unity/2d-sprite-normal-maps/light-menu-c494192e.1552w.webp 1552w" sizes="(max-width: 860px) min(857px, 100vw - 2px), (max-width: 1347px) min(857px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(857px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="857" height="729" alt="リストに 2D スポットライトがある、ライトを開いたヒエラルキーウィンドウの右クリックメニュー" loading="lazy"><i class="ring" style="left:72.2287%;top:79.6982%;width:27.7713%;height:4.1152%"></i></div></div><figcaption>2D ライトは、ライトメニューの下半分にあります。</figcaption></figure>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/678"><img src="/guide/unity/2d-sprite-normal-maps/light-place-db89fc9a.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/light-place-db89fc9a.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/light-place-db89fc9a.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="339" alt="Position が X -5.6、Y -0.5 で、半径が内側 8、外側 14 の、新しい 2D スポットライトを選択したインスペクター" loading="lazy"><i class="ring" style="left:3.3333%;top:93.5103%;width:96.6667%;height:6.4897%"></i></div></div><figcaption>騎士のライト。騎士の高さは 11 ユニットで、<a href="#where-to-put-the-light">自分のスプライトに合わせた数値</a>は、そのスプライトの高さから決まります。</figcaption></figure>
+</li>
+<li>
+<p>ライトの <strong>Light 2D</strong> コンポーネントで、最後のセクションの<strong>法線マップ</strong> (Normal Maps) を開き、<strong>品質</strong> (Quality) を<strong>高速</strong> (Fast) に設定してください。これで、スプライトのうちライトと反対側を向いた部分に届く光が減るため、<strong>強さ</strong> (Intensity) を上げて補ってください。</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/648"><img src="/guide/unity/2d-sprite-normal-maps/light-2d-e68dd1ce.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/light-2d-e68dd1ce.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/light-2d-e68dd1ce.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="324" alt="色がオレンジ、強さが 3 で、法線マップセクションが開き、品質が高速、距離が 3 になった、インスペクターの Light 2D コンポーネント" loading="lazy"><i class="ring" style="left:3.3333%;top:85.1852%;width:96.6667%;height:8.0247%"></i></div></div><figcaption>画像のライトは、強さが 3、距離が 3 です。</figcaption></figure>
+</li>
+<li>
+<p>ヒエラルキーで <strong>Global Light 2D</strong> を選択し、その<strong>強さ</strong> (Intensity) を 1 から 0.5 に下げてください。このライトはすべてのスプライトに均等に届き、1 のままだとシェーディングが薄れて見えなくなります。シーンにない場合は、<strong>ライト &gt; グローバルライト 2D</strong> (Light &gt; Global Light 2D) で追加してください。追加しないと、陰になる部分が真っ黒になります。</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/270"><img src="/guide/unity/2d-sprite-normal-maps/global-light-intensity-b0b97380.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/global-light-intensity-b0b97380.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/global-light-intensity-b0b97380.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="135" alt="ライトタイプが Global、色が灰色がかった青、強さが 0.5 になった、インスペクターの Global Light 2D の Light 2D コンポーネント" loading="lazy"><i class="ring" style="left:3.3333%;top:48.1481%;width:96.6667%;height:19.2593%"></i></div></div><figcaption>色を灰色がかった青にすると、陰が夜のように見えます。</figcaption></figure>
+</li>
+<li>
+<p>2D スポットライトをスプライトの反対側に移動してください。シェーディングがライトに合わせて動きます。</p>
+<figure class="captures"><div class="row row-2" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.380w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.380w.webp 380w, /guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.760w.webp 760w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 379.95px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 36.1px) / 2 - 2px), min(400px, 379.95px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 36.1px) / 2 - 2px)" width="400" height="400" alt="火鉢とそのライトが左にあり、鎧のライト側が明るく、反対側が陰になっている騎士" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-light-right-cf69139d.scene.380w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-light-right-cf69139d.scene.380w.webp 380w, /guide/unity/2d-sprite-normal-maps/lit-light-right-cf69139d.scene.760w.webp 760w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 379.95px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 36.1px) / 2 - 2px), min(400px, 379.95px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 36.1px) / 2 - 2px)" width="400" height="400" alt="火鉢とそのライトを右に移したため、今度は鎧の右側が明るく、反対側が陰になっている同じ騎士" loading="lazy"></div></div></div><figcaption>ライトを左に置いた場合と右に置いた場合の同じスプライト。火鉢はライトの位置に置いてあります。</figcaption></figure>
+</li>
+</ol>
+<p>シェーディングがぼやけて見える場合は、<a href="#the-shading-is-soft">レンダースケール</a>を上げてください。</p>
+<p>騎士は dark_igorek による <a target="_blank" href="https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd">The Forgotten Knight</a> で、<a target="_blank" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ライセンスで提供されています。<code>credits.txt</code> にある行で作者をクレジットすれば、販売するゲームを含め、プロジェクトで騎士を使えます。ダウンロードのほかのファイルにクレジットは不要です。</p>
+<h2 id="where-to-put-the-light">ライトを<wbr>置く<wbr>位置</h2>
+<p>ライトはスプライトの横、スプライトの高さの約半分離れた位置に置いてください。数値はスプライトのサイズによって決まり、騎士の場合は 11 ユニットです。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="where-to-put-the-light"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">設定</th><th role="columnheader" scope="col">任意のスプライト</th><th role="columnheader" scope="col">騎士 (0, 0 に配置)</th><th role="columnheader" scope="col">高さ 2 ユニットのキャラクター</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>Position</strong> の X</td><td role="cell" data-label="任意のスプライト">スプライトの高さの半分だけ横</td><td role="cell" data-label="騎士 (0, 0 に配置)">-5.6</td><td role="cell" data-label="高さ 2 ユニットのキャラクター">-1</td></tr>
+<tr role="row"><td role="cell"><strong>Position</strong> の Y</td><td role="cell" data-label="任意のスプライト">中央より少し下</td><td role="cell" data-label="騎士 (0, 0 に配置)">-0.5</td><td role="cell" data-label="高さ 2 ユニットのキャラクター">-0.1</td></tr>
+<tr role="row"><td role="cell"><strong>内側</strong></td><td role="cell" data-label="任意のスプライト">スプライトの高さの 4 分の 3</td><td role="cell" data-label="騎士 (0, 0 に配置)">8</td><td role="cell" data-label="高さ 2 ユニットのキャラクター">1.5</td></tr>
+<tr role="row"><td role="cell"><strong>外側</strong></td><td role="cell" data-label="任意のスプライト">スプライトの高さの 1 と 3 分の 1 倍</td><td role="cell" data-label="騎士 (0, 0 に配置)">14</td><td role="cell" data-label="高さ 2 ユニットのキャラクター">2.7</td></tr>
+<tr role="row"><td role="cell"><strong>距離</strong></td><td role="cell" data-label="任意のスプライト">ライトからスプライトまでの距離の半分</td><td role="cell" data-label="騎士 (0, 0 に配置)">3</td><td role="cell" data-label="高さ 2 ユニットのキャラクター">0.5</td></tr>
+</tbody>
+</table></div>
+<p>画像では、ライトの色は <code>FFA050</code>、Global Light 2D の色は <code>8E9BC4</code> です。騎士の全体が見えるように、メインカメラの<strong>サイズ</strong> (Size) を 7.2 にしてください。</p>
+<h3 id="normal-map-distance">距離: シェーディングの<wbr>強さ</h3>
+<p><strong>品質</strong> (Quality) の下にある<strong>距離</strong> (Distance) は、法線マップの計算でライトがスプライトの手前どれだけの位置にあるかを表します。ライト自体は動かず、Z 軸上の位置を変えても何も変わりません。</p>
+<figure class="captures"><div class="row row-3" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/distance-near-6081774a.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/distance-near-6081774a.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/distance-near-6081774a.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="距離が 0.5 の同じライトの下で、鎧のライトを向いた部分が照らされ、より多くの部分が濃い陰になった騎士" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="距離が 3 で、鎧のライト側が明るく、反対側が陰になった騎士" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/distance-far-2d47824b.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/distance-far-2d47824b.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/distance-far-2d47824b.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="距離が 10 で、騎士の大部分が照らされ、シェーディングがゆるやかになった騎士" loading="lazy"></div></div></div><figcaption>距離を 0.5、3、10 にした同じライト。距離が小さいと光が形の表面をかすめるように当たり、大きいと形が平らになります。</figcaption></figure>
+<p>距離はシーンの単位で表され、新しいライトでは 3 です。高さ 2 ユニットのキャラクターにとってはかなり手前なので、値を下げるまでシェーディングは弱いままです。</p>
+<h2 id="fast-or-accurate">高速 (Fast) か Accurate か</h2>
+<p><strong>高速</strong> (Fast) を使ってください。デスクトップの GPU では <strong>Accurate</strong> と同じ画像を描画し、処理も少なくて済みます。上のシーンでは、どのピクセルも差は 255 段階中 1 段階以内でした。スマートフォンでは 2 つの結果が異なる場合があるため、スマートフォンで比較してください。ゲームで両方を混ぜるとそれぞれのシェーダーバリアントが読み込まれるため、形にシェーディングを付けるライトにはすべて同じ品質 (Quality) を使ってください。</p>
+<p>Global Light 2D には<strong>法線マップ</strong> (Normal Maps) セクションがありません。その光には方向がないため、シェーディングにはスポット、フリーフォーム、スプライトのいずれかのライトが必要です。</p>
+<h2 id="texture-type-for-a-sprite-normal-map">法線マップの<wbr>テクスチャタイプ: 法線マップ、<wbr>スプライト、<wbr>デフォルトの<wbr>どれ?</h2>
+<p><strong>法線マップ</strong> (Normal map) を使ってください。スプライトにする必要があるのは、スプライト自体のテクスチャだけです。<strong>スプライト (2D と UI)</strong> (Sprite (2D and UI)) や<strong>デフォルト</strong> (Default) にすると、Unity は法線マップをカラー画像として読み取って値を変換するため、すべての表面が間違った方向に傾き、スプライトが暗くなります。</p>
+<p>一部のガイドでは、この変換をオフにするチェックボックス <strong>sRGB (カラーテクスチャ)</strong> (sRGB (Color Texture)) をオフにするよう説明しています。法線マップタイプでは値が変換されないため、このチェックボックス自体がありません。</p>
+<h3 id="only-pot-texture-can-be-compressed">"Only POT texture can be compressed if mip-maps are enabled" と<wbr>表示される</h3>
+<p>この警告は、法線マップの幅または高さが 512 や 1024 などの 2 のべき乗ではないことを示しています。法線マップは機能しますが、Unity が非圧縮で保存するため、メモリを多く使います。これを直すには、法線マップのインポート設定で<strong>上級者向け</strong> (Advanced) を開き、<strong>Generate Mipmap</strong> をオフにして<strong>適用する</strong> (Apply) をクリックしてください。両辺が 4 の倍数なら、Unity は法線マップを圧縮します。騎士の法線マップは 2.3 MB から 437 KB になり、見た目は変わりません。</p>
+<h2 id="where-normal-maps-come-from">スプライトの<wbr>法線マップの<wbr>入手方<wbr>法</h2>
+<p id="what-a-sprite-normal-map-stores">法線マップは、ピクセルごとに表面が向いている方向を保持します。赤は右への傾き、緑は上への傾き、青は正面を向いている度合いを表すため、平らな面は明るい青の #8080FF になります。法線マップの作り方は次の 3 通りです:</p>
+<ul>
+<li><strong>高さを表す画像から作る。</strong> スプライトの形をグレーで描き、高い部分ほど明るくします。<strong>テクスチャタイプ</strong> (Texture Type) を<strong>法線マップ</strong> (Normal map) にしてインポートし、<strong>グレースケールから作成</strong> (Create from Grayscale) をオンにしてください。Laigter などの無料ツールは、代わりに絵から形を推測します。</li>
+<li><strong>手描きする。</strong> 方向そのものを色で描きます。Krita にはそのための Tangent Normal ブラシがあります。アニメーションするキャラクターには、フレームごとに法線マップが必要です。</li>
+<li><strong>3D モデルから作る。</strong> スプライトがモデルをレンダリングしたものなら、同じカメラからモデルの法線をレンダリングすれば、各フレームの法線マップがスプライトと一致します。Blender の Normal パスの方向はワールド空間で、-1 から 1 の範囲です。カメラから見た向きに変換してから、半分にして 0.5 を足すと色になります。有料の Asset Store パッケージ <a href="/guide/sunforge/ja/baked-textures/" hreflang="ja">Sun Forge</a> は、3D モデルをスプライトシートにベイクし、シートごとに法線マップを書き出します。このページの騎士の法線マップは、この方法でベイクしたものです。</li>
+</ul>
+<h2 id="flip-or-rotate-a-sprite-with-a-normal-map">法線マップ付きスプライトの<wbr>反転と<wbr>回転</h2>
+<p>キャラクターの向きを変えるには、Sprite Renderer の<strong>反転</strong> (Flip) の X を使ってください。X の反転、Y の反転、Z 軸まわりの回転では、どれもシェーディングが正しく保たれます。次の 2 つの方法ではシェーディングが崩れます:</p>
+<ul>
+<li><strong>スケール</strong> (Scale) の X を負の値にすると、シェーディングの上下が入れ替わり、スプライトの上にあるライトが下側の面を照らします。</li>
+<li><strong>Y 軸まわりに 180 度回転</strong>させると、スプライトの裏がライトに向き、受ける光は約 6 分の 1 になります。</li>
+</ul>
+<h2 id="sprite-sheets-animations-and-atlases">スプライトシート、<wbr>アニメーション、<wbr>アトラス、<wbr>Tilemap</h2>
+<ul>
+<li><strong>スプライトシート。</strong> 法線マップはシートのテクスチャに 1 回追加するだけです。シートからスライスしたすべてのスプライトで使われます。</li>
+<li><strong>アニメーション。</strong> 何もする必要はありません。アニメーションでスプライトが切り替わると、法線マップも一緒に切り替わります。</li>
+<li><strong>スプライトアトラス。</strong> Unity は法線マップを専用のアトラスにパックします。一緒にパックするスプライトにはすべて同じ補助的テクスチャを設定してください。そうしないと、パックされた法線マップに空き領域ができます。</li>
+<li><strong>Tilemap。</strong> タイルのスプライトにも同じ方法で法線マップを付けられます。</li>
+</ul>
+<h2 id="the-mask-texture-masktex">マスクマップ _MaskTex</h2>
+<p>2D ライトが読み取るもう 1 つのテクスチャはマスクで、光が当たってよい場所を示します。リムライトや、鎧だけに当たるきらめきに使います。<strong>テクスチャタイプ</strong> (Texture Type) を<strong>デフォルト</strong> (Default) にし、<strong>sRGB (カラーテクスチャ)</strong> (sRGB (Color Texture)) をオフにしてインポートし、<strong>補助的テクスチャ</strong> (Secondary Textures) に <code>_MaskTex</code> として追加してください。すると、<strong>ブレンドスタイル</strong> (Blend Style) が <strong>Multiply with Mask (R)</strong> または <strong>Additive with Mask (R)</strong> のライトは、マスクに赤がある場所だけを照らします。</p>
+<h2 id="add-normal-maps-to-many-sprites-with-a-script">スクリプトで<wbr>多数の<wbr>スプライトに<wbr>法線マップを<wbr>追加する</h2>
+<p>このスクリプトを <code>Editor</code> という名前のフォルダーに保存し、スプライトのテクスチャを選択して<strong>アセット &gt; Add Normal Maps</strong> (Assets &gt; Add Normal Maps) を選択してください。各テクスチャには、同じフォルダーにある、名前が <code>_Normal</code> で終わるテクスチャが追加されます。</p>
+<pre tabindex="0" translate="no"><code>using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+static class NormalMapMenu
+{
+    [MenuItem("Assets/Add Normal Maps")]
+    static void AddNormalMaps()
+    {
+        foreach (Texture2D texture in Selection.GetFiltered&lt;Texture2D&gt;(SelectionMode.Assets))
+        {
+            // Knight.png gets Knight_Normal.png.
+            string path = AssetDatabase.GetAssetPath(texture);
+            string mapPath = Path.ChangeExtension(path, null) + "_Normal" + Path.GetExtension(path);
+
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            var mapImporter = AssetImporter.GetAtPath(mapPath) as TextureImporter;
+            if (importer == null || mapImporter == null)
+                continue;
+
+            mapImporter.textureType = TextureImporterType.NormalMap;
+            mapImporter.SaveAndReimport();
+
+            // This replaces any secondary textures the sprite's texture already has.
+            importer.secondarySpriteTextures = new[]
+            {
+                new SecondarySpriteTexture { name = "_NormalMap", texture = AssetDatabase.LoadAssetAtPath&lt;Texture2D&gt;(mapPath) }
+            };
+            importer.SaveAndReimport();
+        }
+    }
+}</code></pre>
+<p>スクリプトからは、ライトの品質と距離を <code>Light2D.normalMapQuality</code> と <code>Light2D.normalMapDistance</code> として読み取れますが、設定はできません。ゲーム中に作成するライトは、そのプレハブで設定してください。</p>
+<p>自作のスプライト Lit シェーダーグラフでは、<strong>Reference</strong> が <code>_NormalMap</code> の Texture2D プロパティを追加し、法線マップとしてサンプリングして、<strong>Normal (Tangent Space)</strong> に接続してください。</p>
+<h2 id="what-a-normal-map-cannot-do-alone">制限と<wbr>負荷</h2>
+<ul>
+<li><strong>シェーディングのみ。</strong> Unity の 2D ライトは光沢のあるハイライトを加えないため、鋼も布も同じように光を受けます。法線マップは影も落としません。影については <a href="/ja/guide/unity/2d-shadows-top-down/">Unity 2D の見下ろしとサイドビューのゲームで影を落とす方法</a>を参照してください。<a href="/guide/sunforge/ja/your-sprites/" hreflang="ja">Sun Forge</a> のライティングは、描いたスプライトにその両方を加えます。選んだ色は金属のように光り、見下ろしやアイソメトリックのシーンでは立っているスプライトが影を落とします。</li>
+<li><strong>スプライトと同じサイズのテクスチャが 1 枚増え</strong>、こうしたライトが届くソートレイヤー上のすべてのスプライトの描画が 1 回増えます。補助光としてだけ使うライトでは、品質 (Quality) を<strong>無効</strong> (Disabled) のままにしてください。</li>
+</ul>
+<h2 id="why-a-unity-sprite-normal-map-does-not-work">スプライトの<wbr>法線マップが<wbr>反映されない<wbr>原因</h2>
+<h3 id="spot-light-2d-is-grayed-out">2D スポットライトが<wbr>グレーアウトする、<wbr>または<wbr>ライトに<wbr>警告が<wbr>表示される</h3>
+<p>"2Dレンダラーデータは、ユニバーサルレンダーパイプラインアセットまたはカメラに割り当てる必要があります。" ("2D renderer data must be assigned to your universal render pipeline asset or camera.") という警告は、プロジェクトが 2D レンダラーを使っていないことを示しています。2D レンダラーがないと、2D ライトはどれも機能しません。</p>
+<h3 id="the-light-does-not-light-the-sprite">ライトが<wbr>スプライトを<wbr>まったく<wbr>照らさない</h3>
+<p>原因は法線マップではありません。<a href="/ja/guide/unity/2d-lights-not-working/">Unity の 2D ライトが反映されないときのチェック項目</a>を参照してください。</p>
+<h3 id="the-sprite-is-lit-but-flat">スプライトは<wbr>照らされるのに<wbr>立体感が<wbr>出ない</h3>
+<ol>
+<li><strong>このライトの品質 (Quality) が無効 (Disabled)</strong> になっているか、ライトがグローバルライトです。品質はライトごとに設定します。</li>
+<li><strong>名前が正確に <code>_NormalMap</code> になっていない。</strong> <code>_Normal</code>、<code>NormalMap</code>、<code>_normalmap</code> では機能しません。</li>
+<li><strong>法線マップがこのテクスチャに付いていない。</strong> Sprite Renderer の<strong>スプライト</strong> (Sprite) フィールドをクリックしてスプライトの元のテクスチャを見つけ、その<strong>補助的テクスチャ</strong> (Secondary Textures) を確認してください。<strong>適用する</strong> (Apply) をクリックするまで、そこには何も保存されません。</li>
+<li><strong>マテリアルが法線マップを無視している。</strong> Sprite Renderer の<strong>マテリアル</strong> (Material) を Sprite-Lit-Default に設定してください。</li>
+<li><strong>Global Light 2D が明るすぎる</strong>か、<strong>距離</strong> (Distance) がスプライトに対して大きすぎます。どちらも下げてください。</li>
+</ol>
+<h3 id="the-shading-is-on-the-wrong-side">シェーディングの<wbr>向きが<wbr>逆に<wbr>なる、<wbr>または<wbr>スプライトが<wbr>暗くなる</h3>
+<ul>
+<li><strong>ライトが上にあると暗く、左下にあるときに最も明るい。</strong> 法線マップの<strong>テクスチャタイプ</strong> (Texture Type) が<strong>法線マップ</strong> (Normal map) になっていません。</li>
+<li><strong>上下が逆で、左右は正しい。</strong> 法線マップは DirectX (Y-) の規約で作られていますが、Unity は OpenGL (Y+) を前提としています。法線マップのインポート設定で<strong>緑のチャンネルを反転</strong> (Flip Green Channel) をオンにし、<strong>適用する</strong>をクリックしてください。</li>
+<li><strong>キャラクターが振り向くとおかしくなる。</strong> 負のスケール (Scale) や回転ではなく、<a href="#flip-or-rotate-a-sprite-with-a-normal-map">反転 (Flip) の X</a> を使ってください。</li>
+<li><strong>アウトラインに沿って浮き彫りのように見える。</strong> <strong>グレースケールから作成</strong> (Create from Grayscale) をオフにしてください。</li>
+<li><strong>品質をオンにしたら暗くなった。</strong> これは正常です。ライトの<strong>強さ</strong> (Intensity) を上げてください。ライト側に傾いた縁だけが照らされる場合は、<strong>距離</strong>を上げてください。</li>
+</ul>
+<figure class="captures"><div class="row row-3" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-light-above-eeff6398.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-light-above-eeff6398.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/lit-light-above-eeff6398.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="真上にライトがあり、法線マップが正しいため、兜の上部と肩が明るく、下を向いた部分が陰になった騎士" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/wrong-texture-type-9417573f.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/wrong-texture-type-9417573f.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/wrong-texture-type-9417573f.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="同じライトの下で、法線マップのテクスチャタイプがスプライト (2D と UI) のままのため、兜の上部も含めて全体が暗くなった騎士" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/wrong-green-channel-8e73bc48.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/wrong-green-channel-8e73bc48.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/wrong-green-channel-8e73bc48.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="同じライトの下で、法線マップの緑のチャンネルが上下逆のため、下を向いた部分が明るく、兜の上部が暗くなった騎士" loading="lazy"></div></div></div><figcaption>騎士の真上にあるライト。左: 正しい法線マップ。中央: テクスチャタイプがスプライト (2D と UI)。右: 緑のチャンネルが上下逆。</figcaption></figure>
+<h3 id="the-shading-is-soft">シェーディングが<wbr>ぼやける</h3>
+<p>新しいプロジェクトでは、2D ライトが画面の半分の解像度で描画されます。2D レンダラーアセット (新しいプロジェクトでは <code>Assets/Settings/Renderer2D</code>) を選択し、<strong>レンダースケール</strong> (Render Scale) を 0.5 から 1 に上げてください。このレンダラーを使うすべてのシーンで、ライトのテクスチャのピクセル数が 4 倍になります。</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/640"><img src="/guide/unity/2d-sprite-normal-maps/render-scale-c829ee5a.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/render-scale-c829ee5a.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/render-scale-c829ee5a.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(420px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="420" height="320" alt="ライトレンダーテクスチャの下でレンダースケールが 1 になった、インスペクターの 2D レンダラーアセット" loading="lazy"><i class="ring" style="left:3.3333%;top:85.0000%;width:96.6667%;height:8.1250%"></i></div></div><figcaption>レンダースケールはライトレンダーテクスチャの下にあります。</figcaption></figure>
+<h3 id="works-in-the-editor-not-in-a-build">エディターでは<wbr>機能するのに<wbr>ビルドで<wbr>機能しない</h3>
+<p>ビルドで、プレハブ内のライトなど、ゲームが実行中に作成するライトの下にあるスプライトが、平らになったりマゼンタになったりします。<strong>編集 &gt; プロジェクト設定 &gt; グラフィックス</strong> (Edit &gt; Project Settings &gt; Graphics) を開き、<strong>Pipeline Specific Settings &gt; URP &gt; Additional Shader Stripping Settings</strong> で <strong>Strip 2D Unused Variants</strong> を確認してください。これがオンだと、ビルドにはシーン内のライトが使うライトシェーダーだけが含まれます。オフにするか、同じ設定の非アクティブなライトをいずれかのシーンに置いてください。プロジェクトにこのチェックボックスがない場合、これは原因ではありません。</p>
+<h3 id="the-shading-does-not-line-up">シェーディングが<wbr>スプライトと<wbr>ずれる</h3>
+<p>Unity は法線マップを、スプライトのテクスチャと同じ位置で読み取ります。テクスチャとまったく同じサイズで、すべてのフレームを同じ位置に置いて、法線マップを書き出し直してください。</p>
+<h2 id="unity-manual">Unity の<wbr>マニュアル</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/secondary-textures">URP でスプライトに法線マップまたはマスクマップを追加する</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sprite-editor-window-reference/secondary-textures-editor-reference">スプライトエディターウィンドウの補助的テクスチャタブリファレンス</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/textures/textures-reference/texture-type-normal-map">法線マップテクスチャのインポート設定ウィンドウリファレンス</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2dlight-properties">URP の Light 2D コンポーネントリファレンス</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2drenderer-data-overview">URP の 2D レンダラーアセットリファレンス</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2d-light-batching-debugger">URP で 2D ライトを最適化する</a></li>
+<li>リムライトまで扱う Unity Learn のレッスン <a target="_blank" href="https://learn.unity.com/course/2d-lighting-for-pixel-art/tutorial/make-normal-maps-affect-the-scene">Make Normal Maps affect the scene</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/ja/guide/unity/2d-day-night-cycle/"><span class="label">ライティング</span><b>昼と夜</b><span>Global Light 2D を動かす 1 つのスクリプト、夕暮れに徐々に灯るランプ、地面に落ちる雲の影。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/unity/2d-sprite-normal-maps/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-sprite-normal-maps/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/2d-sprite-normal-maps/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

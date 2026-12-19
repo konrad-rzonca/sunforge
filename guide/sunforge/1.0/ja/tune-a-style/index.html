@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D ライティングスタイルの調整: アウトライン、色、ポストプロセス | Sun Forge ガイド</title>
+<meta name="description" content="スタイルを自作のスタイルとして保存し、その見た目を設定し、ポストプロセスを変更します。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/tune-a-style/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/tune-a-style/">
+<meta property="og:title" content="2D ライティングスタイルの調整: アウトライン、色、ポストプロセス | Sun Forge ガイド">
+<meta property="og:description" content="スタイルを自作のスタイルとして保存し、その見た目を設定し、ポストプロセスを変更します。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-67ac8462-01a4e552.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2D ライティングスタイルの調整: アウトライン、色、ポストプロセス">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ライティング", "item": "https://sunforgetools.com/guide/sunforge/ja/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "スタイルの調整", "item": "https://sunforgetools.com/guide/sunforge/ja/tune-a-style/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "2D ライティングスタイルの調整: アウトライン、色、ポストプロセス | Sun Forge ガイド", "description": "スタイルを自作のスタイルとして保存し、その見た目を設定し、ポストプロセスを変更します。", "image": ["https://sunforgetools.com/assets/share/guide-67ac8462-01a4e552.16x9.jpg", "https://sunforgetools.com/assets/share/guide-67ac8462-01a4e552.4x3.jpg", "https://sunforgetools.com/assets/share/guide-67ac8462-01a4e552.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/tune-a-style/", "inLanguage": "ja"}
+</script>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/1.0/en/tune-a-style/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/tune-a-style/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/tune-a-style/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/tune-a-style/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/1.0/en/tune-a-style/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/tune-a-style/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/tune-a-style/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/tune-a-style/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/1.0/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/1.0/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/1.0/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/1.0/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/1.0/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/1.0/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/1.0/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/1.0/ja/rebaking/" hreflang="ja">再ベイク</a></li><li><a href="/guide/sunforge/1.0/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/1.0/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/1.0/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/1.0/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/1.0/ja/baked-textures/" hreflang="ja">ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/1.0/ja/characters-in-props/" hreflang="ja">小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/1.0/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/1.0/ja/lights/" hreflang="ja">ライト</a></li><li><a href="/guide/sunforge/1.0/ja/styles/" hreflang="ja">スタイル</a></li><li><a href="/guide/sunforge/1.0/ja/tune-a-style/" hreflang="ja" aria-current=page>スタイルの調整</a></li><li><a href="/guide/sunforge/1.0/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/1.0/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/1.0/ja/mist/" hreflang="ja">霧</a></li><li><a href="/guide/sunforge/1.0/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/1.0/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/1.0/ja/performance/" hreflang="ja">パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/1.0/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/1.0/ja/isometric/" hreflang="ja">アイソメトリック</a></li><li><a href="/guide/sunforge/1.0/ja/side-view/" hreflang="ja">サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/1.0/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/1.0/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/1.0/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/1.0/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/1.0/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/1.0/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/1.0/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/1.0/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/1.0/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/1.0/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/1.0/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/1.0/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-tune-a-style"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/1.0/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/1.0/ja/set-up-lighting/" hreflang="ja">ライティング</a></li><li aria-current="page">スタイルの調整</li></ol></nav><h1 id="tuning-a-style">2D ライティングスタイルの<wbr>調整: アウトライン、<wbr>色、<wbr>ポストプロセス</h1><p class="lead">スタイルを自作のスタイルとして保存し、その見た目を設定し、ポストプロセスを変更します。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#make-a-style-of-your-own">自作のスタイルの作成</a></li><li><a href="#tune-its-look">見た目の調整</a></li><li><a href="#start-a-style-from-the-project-window">プロジェクトウィンドウからのスタイルの作成</a></li><li><a href="#look-rows">見た目の行</a></li><li><a href="#post-processing">ポストプロセス</a></li></ul></details></nav><article class="doc"><p>調整するのは自作のスタイルです。自作のスタイルは、Sun Forge のスタイルのいずれかから作成します。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-tune-a-style-first-67ac8462.scene.webp" srcset="/guide/pictures/guide-tune-a-style-first-67ac8462.scene.768w.webp 768w, /guide/pictures/guide-tune-a-style-first-67ac8462.scene.960w.webp 960w, /guide/pictures/guide-tune-a-style-first-67ac8462.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="make-a-style-of-your-own">自作の<wbr>スタイルの<wbr>作成</h2>
+<ol>
+<li>Lighting Setup を選択します。<strong>値</strong> (Values) の下にある、スタイルの名前が付いたセクションのヘッダーで、<strong>コピーして編集</strong> (Edit A Copy) をクリックします。Sun Forge が、専用のマテリアルとポストプロセスを持つスタイルのコピーを Sun Forge フォルダーの <code>Styles</code> に保存し、シーンはそのコピーを使うようになります。コピーを変更するまで、シーンは元と同じように見えます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.4122"><div class="canvas" style="aspect-ratio:507/209"><img src="/guide/pictures/guide-inspector-style-textured-1974dad1.webp" width="507" height="209" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:81.8540%;top:0.9569%;width:17.3570%;height:12.4402%"></i></div></figure></li>
+<li><strong>名前</strong> (Name) にコピーの名前を入力し、Enter キーを押します。コピーのマテリアルとポストプロセスにも同じ名前が付きます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.4122"><div class="canvas" style="aspect-ratio:507/209"><img src="/guide/pictures/guide-inspector-copy-textured-fb540712.webp" width="507" height="209" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:5.7199%;top:19.1388%;width:94.2801%;height:12.4402%"></i></div></figure></li>
+<li><strong>スタイル</strong> (Style) の下には、Sun Forge のスタイルのタイルの下に自作のスタイルのタイルがあります。タイルをクリックすると、スタイルを切り替えられます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.3195"><div class="canvas" style="aspect-ratio:507/162"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-styles-tiles-lit-099cd1cd.phone.webp" type="image/webp"><img src="/guide/pictures/guide-styles-tiles-lit-099cd1cd.webp" width="507" height="162" alt="" loading="lazy" aria-hidden="true"></picture><i class="ring" style="left:5.1282%;top:0.0000%;width:94.4773%;height:16.6667%"></i></div></figure></li>
+<li>自作のスタイルから別のスタイルを作るには、同じヘッダーにある<strong>新しいスタイルとして保存</strong> (Save As New Style) をクリックし、保存先を選びます。</li>
+</ol>
+<h2 id="tune-its-look">見た<wbr>目の<wbr>調整</h2>
+<ol>
+<li>自作のスタイルの名前が付いたセクションで、<strong>見た目</strong> (Look) を開きます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.5700"><div class="canvas" style="aspect-ratio:507/289"><img src="/guide/pictures/guide-styles-look-lit-2a08e021.webp" width="507" height="289" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:5.1282%;top:0.6920%;width:94.8718%;height:8.9965%"></i></div></figure></li>
+<li>行を変更すると、それに合わせてシーンが変わります。たとえば <strong>Pixel Outline</strong> は人物や小道具の周りに細いアウトラインを描画し、<strong>Night Vision Strength</strong> は夜に月明かりの当たる表面を青くします。</li>
+<li>画面全体にカラーグレーディングをかけるには、同じセクションで<strong>ポストプロセス</strong> (Post Processing) を開き、<strong>ポストプロセスプロファイル</strong> (Post Processing Profile) の下にある、<strong>Saturation</strong> などのオーバーライドを編集します。</li>
+</ol>
+<h2 id="start-a-style-from-the-project-window">プロジェクトウィンドウからの<wbr>スタイルの<wbr>作成</h2>
+<ol>
+<li><strong>アセット &gt; 作成 &gt; Sun Forge &gt; Lighting Style</strong> (Assets &gt; Create &gt; Sun Forge &gt; Lighting Style) を選択し、名前を入力して Enter キーを押します。新しい Sun Forge Lighting Style は Regular のコピーで、専用のマテリアルとポストプロセスを持っています。</li>
+<li>Lighting Setup を選択し、<strong>スタイル</strong> (Style) の下にあるそのスタイルのタイルをクリックします。</li>
+</ol>
+<h2 id="look-rows">見た<wbr>目の<wbr>行</h2>
+<p>各行の機能は、その行のツールチップに表示されます。次の行には補足があります。Regular 用として挙げた行は Realistic にも当てはまります。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="look-rows"><table class="stacks" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">プロパティ</th>
+<th role="columnheader">スタイル</th>
+<th role="columnheader">補足</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><strong>Night Vision Strength</strong></td>
+<td role="cell" data-label="スタイル">すべて</td>
+<td role="cell" data-label="補足">Flat では 0.5 から始めてください</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Highlight Ceiling</strong></td>
+<td role="cell" data-label="スタイル">Regular、Cinematic</td>
+<td role="cell" data-label="補足">赤、緑、青がそれぞれ個別に頭打ちになるため、火に照らされた明るいきらめきは、オレンジから金色、黄色へと変わります。Regular のようにトーンマッピングがないと、1 を超えるきらめきは一様な色になります</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Pixel Outline</strong>、<strong>Pixel Outline Color</strong></td>
+<td role="cell" data-label="スタイル">Regular、Cinematic</td>
+<td role="cell" data-label="補足">アウトラインはスプライトの矩形の内側にしか描画されないため、アートの周囲に透明なピクセルを 1 ピクセル分残してください。<strong>メッシュタイプ</strong> (Mesh Type) がタイト (きつい) (Tight) のスプライトでは、<strong>押し出しエッジ</strong> (Extrude Edges) を 1 以上にしてください。一部のスプライトだけにアウトラインを付けるには、そのスプライトの Lighting Style Renderer の<strong>マテリアル</strong> (Material) を、<strong>Pixel Outline</strong> をオンにした同梱のスプライト (Sprite) マテリアル <code>SunForge_Regular_SpriteLit_PixelOutline</code> または <code>SunForge_Cinematic_SpriteLit_PixelOutline</code> に設定してください</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Outline Width (World Units)</strong></td>
+<td role="cell" data-label="スタイル">Flat</td>
+<td role="cell" data-label="補足">デフォルトでは、単位毎のピクセル数 (Pixels Per Unit) が 64 のときにスプライトの 1 ピクセル分、96 のときに 1.5 ピクセル分の幅で描画されます。縮小したスプライトでも幅は変わらないため、小さく表示したものほどアウトラインが太く見えます。くぼみの線は、スプライトの 1 ピクセル分の幅のままです</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Light And Shade Color</strong></td>
+<td role="cell" data-label="スタイル">Flat</td>
+<td role="cell" data-label="補足">0.5 から始めてください</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Receives Cast Shadows</strong>、<strong>Bake Camera Elevation (Degrees)</strong>、<strong>Height Range (World Units)</strong>、<strong>Shadow Sun Elevation (Degrees)</strong>、<strong>Shadow Sun Direction (Degrees)</strong></td>
+<td role="cell" data-label="スタイル">すべて</td>
+<td role="cell" data-label="補足"><strong>見た目</strong> (Look) にはありません。スタイルを選択し、マテリアルの横にある<strong>開く</strong> (Open) をクリックして、そのマテリアルで設定してください。ベイクしたスプライトは、カメラの俯角と高さの範囲をそのベイクから受け取ります</td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>Emission Scale</strong></td>
+<td role="cell" data-label="スタイル">すべて</td>
+<td role="cell" data-label="補足"><strong>見た目</strong>にはありません。上の行と同じように、各マテリアルで設定してください。スプライトの発光ライトも、この値に合わせて明るくなります (<a href="/guide/sunforge/1.0/ja/lights/#a-sprite-s-own-glow-light" hreflang="ja">ライト › スプライト自身の発光ライト</a>を参照)</td>
+</tr>
+</tbody>
+</table></div>
+<p>各スプライトの周囲には、幅 2 ピクセルの透明な余白を残してください。そうすると、1 枚のテクスチャ内の 2 つのスプライトの間は 4 ピクセル空きます。透明な余白が 2 ピクセル未満の縁では、その縁に沿って Flat のアウトラインと、Regular と Cinematic のリムライトが欠けます。</p>
+<h2 id="post-processing">ポストプロセス</h2>
+<p>スタイルのポストプロセスは、そのボリュームプロファイル <code>SunForge_&lt;Style&gt;_PostProcessing</code> です。Lighting Setup は、これを優先度 0.5 で適用します。</p>
+<ul>
+<li>優先度が 0.5 未満の自作の Volume では、Flat のビネットのように、プロファイルが設定していない項目を設定できます。優先度が 1 以上の Volume は、スタイルをオーバーライドします。</li>
+<li>Regular と Flat はトーンマッピングをオフにするため、プロジェクト全体に設定したトーンマッパーは、この 2 つのスタイルでは反映されません。代わりに、優先度が 1 以上の Volume で設定してください。</li>
+<li>各スタイルは、URP アセットの<strong>グレーディングモード</strong> (Grading Mode) がデフォルトの <strong>Low Dynamic Range</strong> のときに合わせて調整されています。HDR ディスプレイ出力をオンにしたときにも設定される <strong>High Dynamic Range</strong> では、夜が暗くなり、Cinematic では火の明るい中心部が一様な黄色になります。</li>
+</ul>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/1.0/ja/time-of-day/" hreflang="ja"><span class="label">ライティング</span><b>時刻</b><span>シーンをライティングする時刻を設定し、各時刻の見た目を変え、短いスクリプトで一日全体の時間を進めます。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/1.0/en/tune-a-style/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/tune-a-style/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/tune-a-style/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/tune-a-style/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/1.0/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

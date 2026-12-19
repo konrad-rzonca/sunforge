@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니티 2D 안개 효과: 안개를 만드는 네 가지 방법 | Sun Forge</title>
+<meta name="description" content="유니티 2D 씬에서 스크롤되는 스프라이트, 파티클, 전체 화면 패스, 색을 입힌 레이어로 안개나 지면 안개를 만들고, 너무 많이 덮거나 밴딩이 생기는 안개를 고칩니다.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ko/guide/unity/2d-fog-and-mist/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ko/guide/unity/2d-fog-and-mist/">
+<meta property="og:title" content="유니티 2D 안개 효과: 안개를 만드는 네 가지 방법 | Sun Forge">
+<meta property="og:description" content="유니티 2D 씬에서 스크롤되는 스프라이트, 파티클, 전체 화면 패스, 색을 입힌 레이어로 안개나 지면 안개를 만들고, 너무 많이 덮거나 밴딩이 생기는 안개를 고칩니다.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-fog-and-mist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="낮의 석조 홀에 있는 기사, 화로, 방패, 스켈레톤. 발치는 짙고 머리 쪽은 옅은 안개에 싸여 있습니다.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "유니티 2D 안개 효과: 안개를 만드는 네 가지 방법", "description": "유니티 2D 씬에서 스크롤되는 스프라이트, 파티클, 전체 화면 패스, 색을 입힌 레이어로 안개나 지면 안개를 만들고, 너무 많이 덮거나 밴딩이 생기는 안개를 고칩니다.", "image": "https://sunforgetools.com/assets/share/guide-unity-2d-fog-and-mist.jpg", "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/ko/guide/unity/2d-fog-and-mist/", "inLanguage": "ko"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/ko/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "조명", "item": "https://sunforgetools.com/ko/guide/unity/#lighting"}, {"@type": "ListItem", "position": 3, "name": "안개", "item": "https://sunforgetools.com/ko/guide/unity/2d-fog-and-mist/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-fog-and-mist/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-fog-and-mist/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-fog-and-mist/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-fog-and-mist/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-fog-and-mist/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="사이트 메뉴">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">기능</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ko/#features">모든 기능</a>
+<a href="/ko/sprite-baker/">스프라이트 베이커</a>
+<a href="/ko/2d-lighting/">2D 조명</a>
+</div>
+</div>
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<button type="button" class="support" popovertarget="support-address">지원</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a><div class="languages" role="group" aria-label="언어"><a href="/guide/unity/2d-fog-and-mist/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-fog-and-mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-fog-and-mist/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/2d-fog-and-mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="언어"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-fog-and-mist/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-fog-and-mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-fog-and-mist/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/2d-fog-and-mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="가이드의 각 부분"><a href="/guide/sunforge/ko/" hreflang="ko"><span translate="no">Sun Forge</span></a><a href="/ko/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>검색</span><input type="search" placeholder="검색" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="일치하는 항목이 없습니다." hidden></div></div><details open><summary>목차</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="목차"><ul><li><a href="/ko/guide/unity/">개요</a></li></ul><p class="label">스프라이트</p><ul><li><a href="/ko/guide/unity/slice-sprite-sheet/">스프라이트 시트 자르기</a></li></ul><p class="label">조명</p><ul><li><a href="/ko/guide/unity/2d-lights-not-working/">작동하지 않는 2D 광원</a></li><li><a href="/ko/guide/unity/2d-sprite-normal-maps/">스프라이트 노멀 맵</a></li><li><a href="/ko/guide/unity/2d-day-night-cycle/">낮과 밤</a></li><li><a href="/ko/guide/unity/2d-fog-and-mist/" aria-current=page>안개</a></li></ul><p class="label">그림자</p><ul><li><a href="/ko/guide/unity/2d-shadows-top-down/">2D 스프라이트 그림자</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ko/guide/unity/3d-models-to-2d-sprites/">3D 모델을 2D 스프라이트로</a></li><li><a href="/ko/guide/unity/8-directional-sprites/">8방향 스프라이트</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-fog-and-mist"><div class="reading"><div class="head"><nav class="crumbs" aria-label="이동 경로"><ol><li><a href="/ko/guide/unity/">Unity 2D</a></li><li><a href="/ko/guide/unity/#lighting">조명</a></li><li aria-current="page">안개</li></ol></nav><h1>유니티 2D 안개 효과: 안개를 만드는 네 가지 방법</h1><p class="lead">Unity 자체의 안개 설정은 스프라이트에 아무 효과가 없으므로, 2D 씬에서는 안개를 직접 그립니다. 레벨 전체에 깔리는 안개에는 텍스처가 스크롤되는 큰 스프라이트를 쓰세요. 한곳에만 낀 안개에는 파티클을 쓰세요.</p></div><nav class="onpage" aria-label="이 페이지의 내용"><details open><summary>이 페이지의 내용</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#a-scrolling-noise-sprite">넓은 영역의 안개: 스크롤되는 스프라이트</a></li><li><a href="#a-particle-system-of-soft-sprites">한곳에 낀 안개: 파티클</a></li><li><a href="#a-full-screen-pass">모든 것을 덮는 연무: 전체 화면 패스</a></li><li><a href="#tinting-far-layers-toward-the-fog-color">뿌옇게 흐려지는 먼 곳: 색을 입힌 레이어</a></li><li><a href="#why-unity-s-fog-does-nothing-in-a-2d-scene">2D 씬에서 Unity의 안개와 볼류메트릭 안개가 작동하지 않는 이유</a></li><li><a href="#traps">안개가 이상하게 보일 때</a></li><li><a href="#mist-from-a-package">패키지로 만드는 안개</a></li><li><a href="#unity-manual">Unity 매뉴얼</a></li></ul></details></nav><article class="doc"><div class="table" tabindex="0" role="group" aria-label="유니티 2D 안개 효과: 안개를 만드는 네 가지 방법"><table id="four-ways-to-make-a-2d-fog-effect">
+<thead><tr><th scope="col">원하는 효과</th><th scope="col">사용할 방법</th></tr></thead>
+<tbody>
+<tr><td>넓은 영역을 떠다니는 안개</td><td><a href="#a-scrolling-noise-sprite">스크롤되는 스프라이트</a></td></tr>
+<tr><td>연못 위나 출입구에 낀 안개</td><td><a href="#a-particle-system-of-soft-sprites">파티클</a></td></tr>
+<tr><td>화면 전체에 낀 연무</td><td><a href="#a-full-screen-pass">전체 화면 패스</a></td></tr>
+<tr><td>멀어질수록 흐려지는 배경</td><td><a href="#tinting-far-layers-toward-the-fog-color">색을 입힌 레이어</a></td></tr>
+</tbody>
+</table></div>
+<p>아래 단계는 2D 렌더러를 쓰는 유니버설 렌더 파이프라인(URP)을 기준으로 하며, Unity의 2D 템플릿이 이를 설정합니다. 플레이어가 아직 탐험하지 않은 맵 영역을 가리는 전장의 안개는 다른 기법이며, 이 페이지에서 다루지 않습니다.</p>
+<h2 id="a-scrolling-noise-sprite">넓은 영역의 안개: 스크롤되는 스프라이트</h2>
+<ol>
+<li>타일링되는 부드러운 구름 모양 노이즈 텍스처를 임포트하고, <strong>랩 모드</strong>(Wrap Mode) 필드를 <strong>반복</strong>(Repeat) 옵션으로, <strong>메시 타입</strong>(Mesh Type) 필드를 <strong>전체 사각형</strong>(Full Rect) 옵션으로 설정합니다.</li>
+<li><strong>에셋 &gt; 생성 &gt; 셰이더 그래프 &gt; URP &gt; 스프라이트 언릿 셰이더 그래프</strong>(Assets &gt; Create &gt; Shader Graph &gt; URP &gt; Sprite Unlit Shader Graph) 메뉴를 선택하고 그래프를 엽니다.</li>
+<li>스프라이트의 텍스처를 받는 <code>_MainTex</code> 이름의 <strong>Texture 2D</strong> 프로퍼티를 추가하고, <strong>Sample Texture 2D</strong> 노드에 연결합니다.</li>
+<li><strong>Time</strong> 노드에 0.02 같은 작은 수를 곱하고, 그 결과를 <strong>Tiling And Offset</strong> 노드의 <strong>Offset</strong> 포트에 연결합니다. 이 노드를 Sample Texture 2D 노드의 <strong>UV</strong> 포트에 연결합니다.</li>
+<li>안개 색을 <strong>Base Color</strong> 블록에 연결합니다. 노이즈에 원하는 안개 밀도를 곱해 <strong>Alpha</strong> 블록에 연결합니다. 위쪽 가장자리를 흐리게 하려면 <strong>UV</strong> 노드를 <strong>Split</strong> 노드에 연결하고, 그 <strong>G</strong> 포트를 <strong>One Minus</strong> 노드에 연결한 다음, 그 결과도 곱합니다.</li>
+<li>그래프를 마우스 오른쪽 버튼으로 클릭하고 <strong>생성 &gt; 머티리얼</strong>(Create &gt; Material) 메뉴를 선택합니다. 이 머티리얼을 노이즈 스프라이트가 있고 그 영역을 덮는 Sprite Renderer 컴포넌트에 지정합니다.</li>
+<li>Sprite Renderer의 <strong>정렬 레이어</strong>(Sorting Layer) 필드를 안개가 덮을 스프라이트보다 위, 선명하게 남을 스프라이트보다 아래의 레이어로 설정합니다.</li>
+</ol>
+<p>안개가 다른 속도로 스크롤되는 두 번째 스프라이트를 추가하세요. 하나만 있으면 그림 한 장이 미끄러져 지나가는 것처럼 보입니다.</p>
+<h2 id="a-particle-system-of-soft-sprites">한곳에 낀 안개: 파티클</h2>
+<ol>
+<li><strong>게임 오브젝트 &gt; 효과 &gt; 파티클 시스템</strong>(GameObject &gt; Effects &gt; Particle System) 메뉴를 선택합니다.</li>
+<li>몇 초 동안 사는 크고 느린 파티클을 몇 개만 방출하게 하고, <strong>전체 수명에 걸친 컬러</strong>(Color over Lifetime) 모듈에서 파티클이 서서히 나타났다가 사라지게 합니다.</li>
+<li><strong>Universal Render Pipeline &gt; Particles &gt; Unlit</strong> 셰이더로 머티리얼을 만듭니다. <strong>표면 타입</strong>(Surface Type) 필드를 <strong>Transparent</strong> 옵션으로 설정하고, 부드러운 구름 텍스처를 지정합니다.</li>
+<li><strong>렌더러</strong>(Renderer) 모듈에서 머티리얼을 지정하고, <strong>Sorting Layer ID</strong> 필드와 <strong>레이어 순서</strong>(Order in Layer) 필드로 스프라이트 사이에서 안개의 순서를 정합니다.</li>
+</ol>
+<h2 id="a-full-screen-pass">모든 것을 덮는 연무: 전체 화면 패스</h2>
+<ol>
+<li><strong>에셋 &gt; 생성 &gt; 셰이더 그래프 &gt; URP &gt; 전체 화면 셰이더 그래프</strong>(Assets &gt; Create &gt; Shader Graph &gt; URP &gt; Fullscreen Shader Graph) 메뉴를 선택하고, 그래프에 연무를 그린 다음, 그 그래프로 머티리얼을 만듭니다.</li>
+<li>프로젝트의 2D 렌더러 에셋을 선택하고 <strong>Add Renderer Feature</strong> 버튼을 클릭한 다음 <strong>Full Screen Pass Renderer Feature</strong> 옵션을 고릅니다.</li>
+<li><strong>Pass Material</strong> 필드를 만든 머티리얼로 설정합니다.</li>
+</ol>
+<p>이 패스는 먼저 그려진 모든 것을 덮으므로 두 정렬 레이어 사이에 둘 수 없습니다. 레이어 사이의 연무에는 <a href="#a-scrolling-noise-sprite">스크롤되는 스프라이트</a>를 쓰세요.</p>
+<h2 id="tinting-far-layers-toward-the-fog-color">뿌옇게 흐려지는 먼 곳: 색을 입힌 레이어</h2>
+<p>각 배경 레이어의 Sprite Renderer에서 <strong>컬러</strong>(Color) 필드를 안개 색에 가깝게 바꾸되, 뒤쪽 레이어일수록 조금씩 더 가깝게 하세요. 그리는 비용은 들지 않습니다. 이 색은 아트에 곱해지므로 아트를 어둡게만 할 수 있습니다. 어두운 아트 위에 옅은 안개를 얹으려면 먼 레이어를 더 옅게 칠하세요.</p>
+<h2 id="why-unity-s-fog-does-nothing-in-a-2d-scene">2D 씬에서 Unity의 안개와 볼류메트릭 안개가 작동하지 않는 이유</h2>
+<p><strong>창 &gt; 렌더링 &gt; 조명</strong>(Window &gt; Rendering &gt; Lighting) 메뉴로 여는 조명 창의 <strong>환경</strong>(Environment) 탭에 있는 안개는 3D 머티리얼용입니다. URP의 스프라이트 머티리얼은 이 안개를 무시합니다. 또한 이 안개는 카메라에서 멀어질수록 짙어지는데, 2D 씬에서는 모든 것이 카메라에서 거의 같은 거리에 있습니다.</p>
+<p id="unity-2d-volumetric-fog">Unity의 볼류메트릭 안개도 2D 렌더러에서는 작동하지 않습니다. 2D 게임에서는 깊이와 속도가 서로 다른 안개 레이어 두세 개로 같은 느낌을 낼 수 있습니다.</p>
+<h2 id="traps">안개가 이상하게 보일 때</h2>
+<h3 id="the-fog-covers-a-character-from-head-to-foot">머리부터 발끝까지 캐릭터를 덮는 안개</h3>
+<p>안개 스프라이트는 캐릭터의 앞이나 뒤, 어느 한쪽에만 통째로 놓입니다. 사이드 뷰에서 발치에 깔린 안개를 만들려면, 위로 갈수록 옅어지는 낮은 안개 띠를 캐릭터 앞에 두세요. 탑다운 게임에서는 안개를 여러 띠로 잘라 캐릭터의 y 위치에 따라 캐릭터 사이에 정렬하세요.</p>
+<h3 id="the-fog-jumps-in-front-of-or-behind-sprites">스프라이트 앞뒤를 오가는 안개</h3>
+<p>안개의 <strong>정렬 레이어</strong>(Sorting Layer) 필드와 <strong>레이어 순서</strong>(Order in Layer) 필드가 다른 스프라이트와 같아서, Unity가 카메라와의 거리로 순서를 정합니다. 안개에 전용 정렬 레이어를 지정하세요.</p>
+<h3 id="the-fog-ignores-the-2d-lights">2D 광원을 무시하는 안개</h3>
+<p>언릿 안개는 불 옆에서도 회색이고 밤에도 옅은 색으로 남습니다. 언릿 셰이더 그래프 대신 <strong>스프라이트 릿 셰이더 그래프</strong>(Sprite Lit Shader Graph) 메뉴를 선택하고, 각 광원의 <strong>타겟 정렬 레이어</strong>(Target Sorting Layers) 필드에 안개의 정렬 레이어를 추가하세요. 이 설정이 보이지 않으면 광원의 <strong>필터링</strong>(Filtering) 섹션을 여세요.</p>
+<h3 id="the-fog-shows-bands">밴딩이 생기는 안개</h3>
+<p>안개 텍스처의 <strong>압축</strong>(Compression) 필드를 <strong>없음</strong>(None) 옵션으로 설정하세요. 그래도 밴딩이 남으면 카메라를 선택하고 <strong>렌더링</strong>(Rendering) 섹션의 <strong>디더링</strong>(Dithering) 체크박스를 켜세요.</p>
+<h3 id="the-game-slows-down">느려지는 게임</h3>
+<p>화면을 채우는 안개 레이어는 레이어마다 화면의 모든 픽셀을 한 번 더 그리며, 휴대폰이 가장 먼저 그 부담을 느낍니다. 레이어는 다섯 개 대신 두 개만, 파티클은 작은 것 여러 개 대신 큰 것 몇 개만 쓰세요.</p>
+<h2 id="mist-from-a-package">패키지로 만드는 안개</h2>
+<figure class="pictured"><a href="/guide/sunforge/ko/mist/" hreflang="ko"><img sizes="(max-width: 860px) min(100vw - 2 * clamp(20px, 3.4vw, 56px)), (max-width: 1347px) min(800px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px)), min(800px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px)" src="/features/ruins-mistlooks-night-regular.webp" srcset="/features/ruins-mistlooks-night-regular.768w.webp 768w, /features/ruins-mistlooks-night-regular.960w.webp 960w, /features/ruins-mistlooks-night-regular.1024w.webp 1024w, /features/ruins-mistlooks-night-regular.1440w.webp 1440w, /features/ruins-mistlooks-night-regular.webp 1920w" loading="lazy" width="1920" height="1280" style="--w: 1920; --h: 1280" alt="밤, 지면 안개 속에 선 기사. 화로와 수정 주위로 안개가 빛납니다."></a><figcaption>밤에 본 Sun Forge의 지면 안개.</figcaption></figure>
+<p>유료 에셋 스토어 패키지인 <a href="/guide/sunforge/ko/mist/" hreflang="ko">Sun Forge</a>에는 탑다운 씬과 아이소메트릭 씬용 지면 안개가 있습니다. 이 안개는 지면에 안개층을 이루어 흐르고, 각 스프라이트를 발부터 위로 덮습니다. 광원의 빛이 비치는 곳에서는 안개가 빛납니다.</p>
+<h2 id="unity-manual">Unity 매뉴얼</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/built-in/shaders-in-universalrp/prebuilt-shader-graphs-urp/sprite-unlit">URP의 스프라이트 언릿 셰이더 그래프 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/visual-effects/particle-systems/particle-system-modules/part-sys-renderer-module">렌더러 모듈 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass">URP의 전체 화면 패스 렌더러 기능 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2drenderer-data-overview">URP의 2D 렌더러 에셋 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sort-sprites/2d-renderer-sorting">2D 게임 오브젝트의 정렬 순서 변경</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/ko/guide/unity/2d-shadows-top-down/"><span class="label">그림자</span><b>2D 스프라이트 그림자</b><span>벽과 Tilemap에는 Shadow Caster 2D, 탑다운 캐릭터에는 블롭, 기울인 사본, 3D 렌더 중 하나를 쓰는 방법을 다룹니다.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="바닥글">
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ko/credits/">크레딧</a><span class="languages" role="group" aria-label="언어"><a href="/guide/unity/2d-fog-and-mist/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-fog-and-mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-fog-and-mist/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/2d-fog-and-mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ko/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

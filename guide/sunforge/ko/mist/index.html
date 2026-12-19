@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니티 2D 안개 효과: 높이, 흐름, 발광 | Sun Forge 가이드</title>
+<meta name="description" content="지면 안개를 켜고, 안개의 짙은 정도와 높이, 군데군데 끊기는 정도를 설정하고, 광원 주위의 안개가 발광하게 하고, 일부 시각에만 안개를 표시합니다.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ko/mist/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ko/mist/">
+<meta property="og:title" content="유니티 2D 안개 효과: 높이, 흐름, 발광 | Sun Forge 가이드">
+<meta property="og:description" content="지면 안개를 켜고, 안개의 짙은 정도와 높이, 군데군데 끊기는 정도를 설정하고, 광원 주위의 안개가 발광하게 하고, 일부 시각에만 안개를 표시합니다.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="유니티 2D 안개 효과: 높이, 흐름, 발광">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ko/"}, {"@type": "ListItem", "position": 2, "name": "조명", "item": "https://sunforgetools.com/guide/sunforge/ko/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "안개", "item": "https://sunforgetools.com/guide/sunforge/ko/mist/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "유니티 2D 안개 효과: 높이, 흐름, 발광 | Sun Forge 가이드", "description": "지면 안개를 켜고, 안개의 짙은 정도와 높이, 군데군데 끊기는 정도를 설정하고, 광원 주위의 안개가 발광하게 하고, 일부 시각에만 안개를 표시합니다.", "image": ["https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.16x9.jpg", "https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.4x3.jpg", "https://sunforgetools.com/assets/share/guide-e7571de5-4d6980b5.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ko/mist/", "inLanguage": "ko"}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/sunforge/en/mist/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/guide/sunforge/ja/mist/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/guide/sunforge/ko/mist/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/guide/sunforge/zh-hans/mist/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/sunforge/en/mist/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="사이트 메뉴">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">기능</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ko/#features">모든 기능</a>
+<a href="/ko/sprite-baker/">스프라이트 베이커</a>
+<a href="/ko/2d-lighting/">2D 조명</a>
+</div>
+</div>
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<button type="button" class="support" popovertarget="support-address">지원</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a><div class="languages" role="group" aria-label="언어"><a href="/guide/sunforge/en/mist/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/ko/mist/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/guide/sunforge/zh-hans/mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="언어"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/en/mist/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/ko/mist/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/guide/sunforge/zh-hans/mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="가이드의 각 부분"><a href="/guide/sunforge/ko/" hreflang="ko" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ko/guide/unity/">Unity 2D</a></nav><label class="search"><span>검색</span><input type="search" placeholder="검색" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="일치하는 항목이 없습니다." hidden></div></div><details open><summary>목차</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="목차"><p class="label">시작</p><ul><li><a href="/guide/sunforge/ko/" hreflang="ko">개요</a></li><li><a href="/guide/sunforge/ko/requirements/" hreflang="ko">요구 사항</a></li><li><a href="/guide/sunforge/ko/troubleshooting/" hreflang="ko">문제 해결</a></li></ul><p class="label">베이크</p><ul><li><a href="/guide/sunforge/ko/first-bake/" hreflang="ko">첫 베이크</a></li><li><a href="/guide/sunforge/ko/bake-window/" hreflang="ko">Bake Window</a></li><li><a href="/guide/sunforge/ko/bake-output/" hreflang="ko">베이크가 만드는 파일</a></li><li><a href="/guide/sunforge/ko/rebaking/" hreflang="ko">다시 베이크</a></li><li><a href="/guide/sunforge/ko/animations/" hreflang="ko">애니메이션</a></li><li><a href="/guide/sunforge/ko/adjust-a-prefab/" hreflang="ko">프리팹 조정</a></li><li><a href="/guide/sunforge/ko/gameplay/" hreflang="ko">게임플레이</a></li><li><a href="/guide/sunforge/ko/model-materials/" hreflang="ko">모델의 머티리얼</a></li><li><a href="/guide/sunforge/ko/baked-textures/" hreflang="ko">베이크된 텍스처</a></li><li><a href="/guide/sunforge/ko/characters-in-props/" hreflang="ko">프롭 속의 캐릭터</a></li></ul><p class="label">조명</p><ul><li><a href="/guide/sunforge/ko/set-up-lighting/" hreflang="ko">씬 설정</a></li><li><a href="/guide/sunforge/ko/lights/" hreflang="ko">광원</a></li><li><a href="/guide/sunforge/ko/styles/" hreflang="ko">스타일</a></li><li><a href="/guide/sunforge/ko/tune-a-style/" hreflang="ko">스타일 조정</a></li><li><a href="/guide/sunforge/ko/time-of-day/" hreflang="ko">하루 중 시각</a></li><li><a href="/guide/sunforge/ko/shadows/" hreflang="ko">그림자</a></li><li><a href="/guide/sunforge/ko/mist/" hreflang="ko" aria-current=page>안개</a></li><li><a href="/guide/sunforge/ko/your-sprites/" hreflang="ko">직접 그린 스프라이트</a></li><li><a href="/guide/sunforge/ko/baked-sprites/" hreflang="ko">씬의 베이크된 스프라이트</a></li><li><a href="/guide/sunforge/ko/performance/" hreflang="ko">성능</a></li></ul><p class="label">게임 유형별</p><ul><li><a href="/guide/sunforge/ko/pixel-art/" hreflang="ko">픽셀 아트</a></li><li><a href="/guide/sunforge/ko/isometric/" hreflang="ko">아이소메트릭</a></li><li><a href="/guide/sunforge/ko/side-view/" hreflang="ko">사이드 뷰</a></li></ul><p class="label">레퍼런스</p><ul><li><a href="/guide/sunforge/ko/menus/" hreflang="ko">메뉴</a></li><li><a href="/guide/sunforge/ko/scene-view/" hreflang="ko">씬 뷰</a></li><li><a href="/guide/sunforge/ko/components/" hreflang="ko">컴포넌트</a></li><li><a href="/guide/sunforge/ko/changelog/" hreflang="ko">변경 로그</a></li></ul><p class="label">스크립팅과 셰이더</p><ul><li><a href="/guide/sunforge/ko/scripting/" hreflang="ko">스크립팅</a></li><li><a href="/guide/sunforge/ko/behaviors/" hreflang="ko">비헤이비어</a></li><li><a href="/guide/sunforge/ko/platformers-and-physics/" hreflang="ko">플랫포머와 물리</a></li><li><a href="/guide/sunforge/ko/extending-a-bake/" hreflang="ko">베이크 확장</a></li><li><a href="/guide/sunforge/ko/baking-from-code/" hreflang="ko">코드로 베이크</a></li><li><a href="/guide/sunforge/ko/lighting-from-code/" hreflang="ko">코드로 조명 설정</a></li><li><a href="/guide/sunforge/ko/custom-shaders/" hreflang="ko">직접 만든 셰이더</a></li><li><a href="/guide/sunforge/ko/geometry-texture-format/" hreflang="ko">지오메트리 텍스처 포맷</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-mist"><p class="notice" hidden data-other="이 가이드는 1.0 버전용입니다. {asked} 버전에는 가이드가 없습니다." data-missing="이 버전에는 이 주소에 해당하는 항목이 없습니다."></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="이동 경로"><ol><li><a href="/guide/sunforge/ko/" hreflang="ko"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/ko/set-up-lighting/" hreflang="ko">조명</a></li><li aria-current="page">안개</li></ol></nav><h1 id="mist">유니티 2D 안개 효과: 높이, 흐름, 발광</h1><p class="lead">지면 안개를 켜고, 안개의 짙은 정도와 높이, 군데군데 끊기는 정도를 설정하고, 광원 주위의 안개가 발광하게 하고, 일부 시각에만 안개를 표시합니다.</p></div><nav class="onpage" aria-label="이 페이지의 내용"><details open><summary>이 페이지의 내용</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#turn-on-the-mist">안개 켜기</a></li><li><a href="#shape-the-mist">안개 모양 잡기</a></li><li><a href="#light-the-mist">안개 비추기</a></li><li><a href="#show-mist-at-some-hours-only">일부 시각에만 안개 표시하기</a></li></ul></details></nav><article class="doc"><p>탑다운 씬이나 아이소메트릭 씬에서 안개는 지면에 층을 이루어 깔린 채 흘러가며, 각 스프라이트를 발부터 위로 덮습니다. 광원의 빛이 비치는 곳에서는 안개가 발광합니다. 사이드 뷰에는 안개가 나타나지 않습니다.</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-mist-first-lit-e7571de5.scene.webp" srcset="/guide/pictures/guide-mist-first-lit-e7571de5.scene.768w.webp 768w, /guide/pictures/guide-mist-first-lit-e7571de5.scene.960w.webp 960w, /guide/pictures/guide-mist-first-lit-e7571de5.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<h2 id="turn-on-the-mist">안개 켜기</h2>
+<ol>
+<li>씬의 Lighting Setup 컴포넌트를 선택하고(<a href="/guide/sunforge/ko/styles/#pick-a-style" hreflang="ko">스타일 › 스타일 선택</a> 참조) <strong>값</strong>(Values) 섹션을 엽니다.</li>
+<li><strong>안개 활성화</strong>(Mist Enabled) 체크박스를 켭니다. 지면과 그 위의 스프라이트에 안개가 깔리고, 안개의 모양을 정하는 행이 그 아래에 나타납니다.<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.3600"><div class="canvas" style="aspect-ratio:1728/622"><img src="/guide/pictures/guide-mist-on-lit-c367bd36.scene.webp" srcset="/guide/pictures/guide-mist-on-lit-c367bd36.scene.768w.webp 768w, /guide/pictures/guide-mist-on-lit-c367bd36.scene.960w.webp 960w, /guide/pictures/guide-mist-on-lit-c367bd36.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="622" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li><strong>안개 강도</strong>(Mist Strength) 필드를 설정합니다. 값이 높을수록 안개가 더 많이 가립니다.</li>
+</ol>
+<p>안개는 파티클, <strong>Sun Forge/Hand-Drawn Shadow</strong> 셰이더를 쓰지 않는 그림자 스프라이트, 안개를 그리지 않는 직접 만든 셰이더를 덮지 않습니다(<a href="/guide/sunforge/ko/custom-shaders/#shader-graph" hreflang="ko">직접 만든 셰이더 › 셰이더 그래프</a> 참조).</p>
+<h2 id="shape-the-mist">안개 모양 잡기</h2>
+<p>각 행은 Lighting Setup 컴포넌트의 <strong>값</strong>(Values) 섹션에 있으며, 표에 다른 섹션이 적혀 있지 않으면 <strong>안개</strong>(Mist) 섹션에 있습니다.</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="shape-the-mist"><table>
+<thead>
+<tr>
+<th>하려는 일</th>
+<th>설정할 항목</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>안개층을 높이거나 낮추기</td>
+<td>월드 단위로 나타낸 <strong>안개 높이</strong>(Mist Height) 필드</td>
+</tr>
+<tr>
+<td>안개를 군데군데 끊기게 하기</td>
+<td>더 낮은 <strong>안개 커버리지</strong>(Mist Coverage) 값</td>
+</tr>
+<tr>
+<td>안개가 흘러가는 속력 바꾸기</td>
+<td><strong>안개 속력</strong>(Mist Speed) 필드</td>
+</tr>
+<tr>
+<td>안개가 흘러가는 방향 돌리기</td>
+<td><strong>날씨</strong>(Weather) 섹션의 <strong>날씨 스크롤 방향</strong>(Weather Scroll Direction) 필드(구름 그림자의 방향도 함께 바뀜)</td>
+</tr>
+<tr>
+<td>안개에 색 입히기</td>
+<td><strong>안개 컬러</strong>(Mist Color) 필드</td>
+</tr>
+</tbody>
+</table></div><figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.3600"><div class="canvas" style="aspect-ratio:1728/622"><img src="/guide/pictures/guide-mist-height-lit-8231e779.scene.webp" srcset="/guide/pictures/guide-mist-height-lit-8231e779.scene.768w.webp 768w, /guide/pictures/guide-mist-height-lit-8231e779.scene.960w.webp 960w, /guide/pictures/guide-mist-height-lit-8231e779.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1728px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1728" height="622" alt="" loading="lazy" aria-hidden="true"></div></figure>
+<h2 id="light-the-mist">안개 비추기</h2>
+<ol>
+<li>안개가 깔린 곳에 Light Source 광원을 추가합니다(<a href="/guide/sunforge/ko/lights/#add-a-light" hreflang="ko">광원 › 광원 추가</a> 참조). 그 광원 주위의 안개가 광원의 색으로 발광합니다.<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.3600"><div class="canvas" style="aspect-ratio:1728/622"><img src="/guide/pictures/guide-mist-glow-lit-fe3952c2.scene.webp" srcset="/guide/pictures/guide-mist-glow-lit-fe3952c2.scene.768w.webp 768w, /guide/pictures/guide-mist-glow-lit-fe3952c2.scene.960w.webp 960w, /guide/pictures/guide-mist-glow-lit-fe3952c2.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="622" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>낮에도 발광이 더 많이 남게 하려면 <strong>낮 조명 속 안개 발광</strong>(Mist Glow In Daylight) 필드 값을 높입니다.</li>
+</ol>
+<h2 id="show-mist-at-some-hours-only">일부 시각에만 안개 표시하기</h2>
+<ol>
+<li>직접 만든 스타일을 쓰는 Lighting Setup 컴포넌트를 선택합니다(<a href="/guide/sunforge/ko/tune-a-style/#make-a-style-of-your-own" hreflang="ko">스타일 조정 › 스타일 직접 만들기</a> 참조). <strong>값</strong>(Values) 섹션에서 <strong>안개</strong>(Mist) 섹션의 행 가운데 원형 화살표가 있는 행마다 그 화살표를 클릭해, 스타일이 안개를 설정하게 합니다.</li>
+<li>직접 만든 스타일의 이름이 붙은 섹션에서 <strong>시간대</strong>(Hours) 섹션을 연 다음, <strong>'Dawn': 06:00</strong>('Dawn' at 06:00) 섹션처럼 안개를 넣을 시각의 섹션을 엽니다.</li>
+<li><strong>안개</strong> 섹션에서 <strong>안개 활성화</strong>(Mist Enabled) 옆의 체크박스를 선택한 다음, <strong>안개 활성화</strong>를 켭니다.</li>
+<li>하루 중 그 시각의 앞뒤에 있는 시각의 섹션을 엽니다. 예를 들어 새벽의 Dawn 시각이라면 <strong>'Night': 20:00~04:00</strong>('Night' from 20:00 to 04:00) 섹션과 <strong>'Morning': 09:00</strong>('Morning' at 09:00) 섹션을 엽니다. 각 섹션에서 <strong>안개 활성화</strong> 옆의 체크박스를 선택하고, <strong>안개 활성화</strong>는 꺼진 채로 둡니다.</li>
+</ol>
+<p>안개는 앞 시각에서 이 시각으로 갈수록 짙어지고, 뒤 시각에 이르면 사라집니다.</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/ko/lights/" hreflang="ko"><span class="label">조명</span><b>광원</b><span>Light Source 컴포넌트를 추가해 빛의 모양을 잡고, 기존 Light 2D 광원도 계속 사용합니다.</span></a><a class="door" href="/guide/sunforge/ko/performance/" hreflang="ko"><span class="label">조명</span><b>성능</b><span>조명이 설정된 씬을 그리는 비용을 줄이고, 각 조명 설정에 드는 비용을 확인합니다.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="바닥글">
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ko/credits/">크레딧</a><span class="languages" role="group" aria-label="언어"><a href="/guide/sunforge/en/mist/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/guide/sunforge/ko/mist/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/guide/sunforge/zh-hans/mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ko/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

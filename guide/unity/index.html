@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 2D guide: sprites, lighting, shadows and 2.5D | Sun Forge</title>
+<meta name="description" content="How to slice sprite sheets, light 2D sprites, add normal maps and shadows, and turn 3D models into sprites in Unity. One question a page, with the steps.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/unity/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/unity/">
+<meta property="og:title" content="Unity 2D guide: sprites, lighting, shadows and 2.5D | Sun Forge">
+<meta property="og:description" content="How to slice sprite sheets, light 2D sprites, add normal maps and shadows, and turn 3D models into sprites in Unity. One question a page, with the steps.">
+<meta property="og:image" content="https://sunforgetools.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gold star hovering over an anvil in a cathedral">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="Site">
+<a class="brand" href="/#top" aria-label="Sun Forge home">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">Features</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/#features">All features</a>
+<a href="/sprite-baker/">Sprite baker</a>
+<a href="/2d-lighting/">2D lighting</a>
+</div>
+</div>
+<a href="/guide/sunforge/en/">Guide</a>
+<button type="button" class="support" popovertarget="support-address">Support</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a><div class="languages" role="group" aria-label="Language"><a href="/guide/unity/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="Language"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="Parts of the guide"><a href="/guide/sunforge/en/"><span translate="no">Sun Forge</span></a><a href="/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>Search</span><input type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="Nothing matches." hidden></div></div><details open><summary>Contents</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="Contents"><ul><li><a href="/guide/unity/" aria-current=page>Overview</a></li></ul><p class="label">Sprites</p><ul><li><a href="/guide/unity/slice-sprite-sheet/">Slice a sprite sheet</a></li></ul><p class="label">Lighting</p><ul><li><a href="/guide/unity/2d-lights-not-working/">2D lights not working</a></li><li><a href="/guide/unity/2d-sprite-normal-maps/">Sprite normal maps</a></li><li><a href="/guide/unity/2d-day-night-cycle/">Day and night</a></li><li><a href="/guide/unity/2d-fog-and-mist/">Fog and mist</a></li></ul><p class="label">Shadows</p><ul><li><a href="/guide/unity/2d-shadows-top-down/">Shadows for 2D sprites</a></li></ul><p class="label">2.5D</p><ul><li><a href="/guide/unity/3d-models-to-2d-sprites/">3D models to 2D sprites</a></li><li><a href="/guide/unity/8-directional-sprites/">8-directional sprites</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-home"><section class="top of-part"><h1>Unity 2D guide: sprites, lighting, shadows and 2.5D</h1><p class="lead">Pick what you want to do in your Unity 2D or 2.5D game. Each page answers first, then gives the steps and what to check when they do not work.</p><nav class="onpage" aria-label="On this page"><details open><summary>On this page</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#sprites">Sprites</a></li><li><a href="#lighting">Lighting</a></li><li><a href="#shadows">Shadows</a></li><li><a href="#2-5d">2.5D</a></li></ul></details></nav></section><section class="block group" id="sprites"><h2>Sprites</h2><p class="also">Cut a sprite sheet into sprites, and fix a sheet that cuts wrong.</p><ul class="entries pair"><li><h3><a href="/guide/unity/slice-sprite-sheet/">How to slice a sprite sheet in Unity</a></h3><p>Cut one image into separate sprites, pick the right slice type, and fix a grayed-out Slice button.</p></li></ul></section><section class="block group" id="lighting"><h2>Lighting</h2><p class="also">Light your sprites with Unity's 2D lights, from a first normal map to a whole day and night.</p><ul class="entries pair"><li><h3><a href="/guide/unity/2d-lights-not-working/">Unity 2D lights not working: what to check</a></h3><p>A Light 2D that is grayed out, lights no sprite, ignores a normal map or is missing from a build.</p></li><li><h3><a href="/guide/unity/2d-sprite-normal-maps/">Add a normal map to a 2D sprite in Unity</a></h3><p>Add a normal map to a sprite so 2D lights shade its form, and what to check when it stays flat.</p></li><li><h3><a href="/guide/unity/2d-day-night-cycle/">Unity 2D day and night cycle, with the script</a></h3><p>One script that drives a Global Light 2D, lamps that fade in at dusk, and cloud shadows on the ground.</p></li><li><h3><a href="/guide/unity/2d-fog-and-mist/">2D fog in Unity: four ways to make fog and mist</a></h3><p>A scrolling sprite, particles, a full-screen pass or tinted layers, and how to fix fog that covers too much.</p></li></ul></section><section class="block group" id="shadows"><h2>Shadows</h2><p class="also">Give walls, props and characters a shadow that fits your game's view.</p><ul class="entries pair"><li><h3><a href="/guide/unity/2d-shadows-top-down/">Unity 2D shadows for top-down and side-view games</a></h3><p>Shadow Caster 2D for walls and tilemaps, and a blob, a skewed copy or a 3D render for top-down characters.</p></li></ul></section><section class="block group" id="2-5d"><h2>2.5D</h2><p class="also">Make sprites from 3D models, and show a character from every side.</p><ul class="entries pair"><li><h3><a href="/guide/unity/3d-models-to-2d-sprites/">Turn a 3D model into 2D sprites, in Unity or Blender</a></h3><p>A script that saves every frame and direction of a 3D model as PNG, the Blender settings, and how to animate the sprites.</p></li><li><h3><a href="/guide/unity/8-directional-sprites/">8-directional sprites in Unity: show the right one</a></h3><p>The script that picks the sprite for a direction, the Animator setup, and what 4, 8 or 16 directions cost.</p></li></ul></section><p>The author of this guide makes <a href="/">Sun Forge</a>, a paid Asset Store package that bakes 3D models into 2D sprites and lights 2D scenes in Unity.</p></div></div>
+<footer class="foot">
+<a class="brand" href="/#top" aria-label="Sun Forge home"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="Footer">
+<a href="/guide/sunforge/en/">Guide</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/credits/">Credits</a><span class="languages" role="group" aria-label="Language"><a href="/guide/unity/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/en/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

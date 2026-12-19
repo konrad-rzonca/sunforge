@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D ライティングスタイル: Regular、Cinematic、Flat、Realistic | Sun Forge ガイド</title>
+<meta name="description" content="シーンのスタイルを切り替え、部屋をライティングし、1 つのスプライトに専用のマテリアルを与え、各品質レベルで何を描画するかを選びます。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/styles/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/styles/">
+<meta property="og:title" content="2D ライティングスタイル: Regular、Cinematic、Flat、Realistic | Sun Forge ガイド">
+<meta property="og:description" content="シーンのスタイルを切り替え、部屋をライティングし、1 つのスプライトに専用のマテリアルを与え、各品質レベルで何を描画するかを選びます。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-1418d308-65a05b6c.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2D ライティングスタイル: Regular、Cinematic、Flat、Realistic">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ライティング", "item": "https://sunforgetools.com/guide/sunforge/ja/set-up-lighting/"}, {"@type": "ListItem", "position": 3, "name": "スタイル", "item": "https://sunforgetools.com/guide/sunforge/ja/styles/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "2D ライティングスタイル: Regular、Cinematic、Flat、Realistic | Sun Forge ガイド", "description": "シーンのスタイルを切り替え、部屋をライティングし、1 つのスプライトに専用のマテリアルを与え、各品質レベルで何を描画するかを選びます。", "image": ["https://sunforgetools.com/assets/share/guide-1418d308-65a05b6c.16x9.jpg", "https://sunforgetools.com/assets/share/guide-1418d308-65a05b6c.4x3.jpg", "https://sunforgetools.com/assets/share/guide-1418d308-65a05b6c.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/styles/", "inLanguage": "ja"}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/sunforge/en/styles/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/guide/sunforge/ja/styles/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/guide/sunforge/ko/styles/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/guide/sunforge/zh-hans/styles/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/sunforge/en/styles/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/styles/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/styles/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/styles/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/styles/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/en/styles/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/styles/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/styles/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/styles/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/ja/rebaking/" hreflang="ja">再ベイク</a></li><li><a href="/guide/sunforge/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/ja/baked-textures/" hreflang="ja">ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/ja/characters-in-props/" hreflang="ja">小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/ja/lights/" hreflang="ja">ライト</a></li><li><a href="/guide/sunforge/ja/styles/" hreflang="ja" aria-current=page>スタイル</a></li><li><a href="/guide/sunforge/ja/tune-a-style/" hreflang="ja">スタイルの調整</a></li><li><a href="/guide/sunforge/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/ja/mist/" hreflang="ja">霧</a></li><li><a href="/guide/sunforge/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/ja/performance/" hreflang="ja">パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/ja/isometric/" hreflang="ja">アイソメトリック</a></li><li><a href="/guide/sunforge/ja/side-view/" hreflang="ja">サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-styles"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/ja/set-up-lighting/" hreflang="ja">ライティング</a></li><li aria-current="page">スタイル</li></ol></nav><h1 id="materials">2D ライティングスタイル: Regular、<wbr>Cinematic、<wbr>Flat、<wbr>Realistic</h1><p class="lead">シーンのスタイルを切り替え、部屋をライティングし、1 つのスプライトに専用のマテリアルを与え、各品質レベルで何を描画するかを選びます。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#pick-a-style">スタイルの選択</a></li><li><a href="#light-a-room">部屋のライティング</a></li><li><a href="#roles">役割</a></li><li><a href="#give-one-sprite-its-own-material">スプライト専用のマテリアル</a></li><li><a href="#take-a-sprite-out-of-the-lighting">スプライトのライティングからの除外</a></li><li><a href="#the-unity-lights-material">Unity Lights マテリアル</a></li><li><a href="#style-quality">スタイルの品質</a></li></ul></details></nav><article class="doc"><p>スタイルは、ライティング済みのシーンがどう見えるかを決めます。スプライトの描画に使うマテリアル、ポストプロセス、一日の各時刻の光をスタイルが設定します。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-styles-first-1418d308.scene.webp" srcset="/guide/pictures/guide-styles-first-1418d308.scene.768w.webp 768w, /guide/pictures/guide-styles-first-1418d308.scene.960w.webp 960w, /guide/pictures/guide-styles-first-1418d308.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure><ul class="styles"><li><img src="/guide/pictures/regular-2db18e54.webp" width="272" height="154" alt="" aria-hidden="true" loading="lazy"><span>Regular</span></li><li><img src="/guide/pictures/cinematic-11e656a5.webp" width="272" height="154" alt="" aria-hidden="true" loading="lazy"><span>Cinematic</span></li><li><img src="/guide/pictures/flat-e8bcb00a.webp" width="272" height="154" alt="" aria-hidden="true" loading="lazy"><span>Flat</span></li><li><img src="/guide/pictures/realistic-3a1df1e4.webp" width="272" height="154" alt="" aria-hidden="true" loading="lazy"><span>Realistic</span></li><li><img src="/guide/pictures/regular-indoor-70fe047a.webp" width="272" height="154" alt="" aria-hidden="true" loading="lazy"><span>Regular Indoor</span></li><li><img src="/guide/pictures/cinematic-indoor-792bbce7.webp" width="272" height="154" alt="" aria-hidden="true" loading="lazy"><span>Cinematic Indoor</span></li><li><img src="/guide/pictures/flat-indoor-3f2337fb.webp" width="272" height="154" alt="" aria-hidden="true" loading="lazy"><span>Flat Indoor</span></li><li><img src="/guide/pictures/realistic-indoor-848edbda.webp" width="272" height="154" alt="" aria-hidden="true" loading="lazy"><span>Realistic Indoor</span></li></ul>
+<h2 id="pick-a-style">スタイルの<wbr>選択</h2>
+<ol>
+<li>シーンの Lighting Setup を選択します。ヒエラルキーウィンドウで Lighting Setup を見つけるには、<strong>Sun Forge ギズモ</strong> (Sun Forge Gizmos) パネルの<strong>ライティング</strong> (Lighting) 見出しの右端にある小さなボタンをクリックします。</li>
+<li><strong>スタイル</strong> (Style) の下で、<strong>Regular</strong>、<strong>Cinematic</strong>、<strong>Flat</strong>、<strong>Realistic</strong> のいずれかをクリックします。ライティング用にセットアップされたすべてのスプライトがそのスタイルで描画され、シーンにそのスタイルのポストプロセスが適用されます。<figure class="shot" aria-hidden="true" style="--own:520px;--ratio:0.2635"><div class="canvas" style="aspect-ratio:520/137"><picture><source media="(max-width: 860px)" srcset="/guide/pictures/guide-styles-picker-lit-68700b29.phone.webp" type="image/webp"><img src="/guide/pictures/guide-styles-picker-lit-68700b29.webp" width="520" height="137" alt="" loading="lazy" aria-hidden="true"></picture><i class="ring" style="left:5.5769%;top:13.1387%;width:93.4615%;height:86.8613%"></i></div></figure></li>
+</ol>
+<p>Lighting Setup で変更した値は、新しいスタイルでも変更した値のままです (<a href="/guide/sunforge/ja/time-of-day/#values-you-changed" hreflang="ja">時刻 › 変更した値</a>を参照)。</p>
+<h2 id="light-a-room">部屋の<wbr>ライティング</h2>
+<p>各スタイルには、部屋用の屋内 (Indoor) バリアントがあります。</p>
+<ol>
+<li>Lighting Setup を選択します。<strong>スタイル</strong> (Style) の下で、使いたいスタイルをクリックしてから、<strong>屋内</strong>をクリックします。昼間は屋根の下のように日陰が暗くなり、太陽の光はそのまま差し込みます。<strong>屋外</strong> (Outdoor) をクリックすると、屋外の空に戻ります。<figure class="shot" aria-hidden="true" style="--own:2568px;--ratio:0.2702"><div class="canvas" style="aspect-ratio:2568/694"><img src="/guide/pictures/guide-styles-indoor-lit-2734c787.scene.webp" srcset="/guide/pictures/guide-styles-indoor-lit-2734c787.scene.768w.webp 768w, /guide/pictures/guide-styles-indoor-lit-2734c787.scene.960w.webp 960w, /guide/pictures/guide-styles-indoor-lit-2734c787.scene.webp 2568w" sizes="(max-width: 860px) min(2568px, 100vw - 2px), (max-width: 1347px) min(2568px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(2568px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="2568" height="694" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>ランプ、火、窓ごとに、<strong>ゲームオブジェクト &gt; Sun Forge &gt; Light Source</strong> (GameObject &gt; Sun Forge &gt; Light Source) から、<strong>Lamps &gt; Lantern</strong>、<strong>Fire &gt; Fireplace</strong>、<strong>Windows and Doors &gt; Window</strong> など、見た目があらかじめ設定されたライトを選択します。</li>
+<li>差し込む太陽や月の光の量は、<strong>グローバルライト</strong> (Global Light) の下にある<strong>太陽と月の明るさ</strong> (Sun And Moon Brightness) で設定します。窓が小さい部屋では下げます。その場合も、部屋は<strong>時刻</strong> (Time Of Day) に応じて変化します。<figure class="shot" aria-hidden="true" style="--own:2568px;--ratio:0.2702"><div class="canvas" style="aspect-ratio:2568/694"><img src="/guide/pictures/guide-styles-brightness-lit-391b494b.scene.webp" srcset="/guide/pictures/guide-styles-brightness-lit-391b494b.scene.768w.webp 768w, /guide/pictures/guide-styles-brightness-lit-391b494b.scene.960w.webp 960w, /guide/pictures/guide-styles-brightness-lit-391b494b.scene.webp 2568w" sizes="(max-width: 860px) min(2568px, 100vw - 2px), (max-width: 1347px) min(2568px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(2568px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="2568" height="694" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+<li>金属に部屋を映り込ませるには、部屋のパノラマ画像を、<strong>テクスチャ形状</strong> (Texture Shape) を<strong>キューブ</strong> (Cube) に設定してインポートし、Lighting Setup の<strong>値</strong> (Values) にある<strong>空</strong> (Sky) の下の<strong>環境</strong> (Environment) に割り当てます。Flat では、金属に画像は映り込みません。</li>
+</ol>
+<h2 id="roles">役割</h2>
+<p>各スタイルには、役割ごとに 1 つのマテリアルがあります。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="roles"><table class="stacks" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">役割</th>
+<th role="columnheader">用途</th>
+<th role="columnheader">マテリアル</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell"><strong>スプライト</strong> (Sprite)</td>
+<td role="cell" data-label="用途">立っているアクター、小道具、エフェクト</td>
+<td role="cell" data-label="マテリアル"><code>SunForge_&lt;Style&gt;_SpriteLit</code></td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>地面</strong> (Ground)</td>
+<td role="cell" data-label="用途">地形、道、デカールなど、見下ろし視点で描かれた平らなアートと、サイドビューの床と壁</td>
+<td role="cell" data-label="マテリアル"><code>SunForge_&lt;Style&gt;_Ground</code></td>
+</tr>
+<tr role="row">
+<td role="cell"><strong>地面の小物</strong> (Ground Clutter)</td>
+<td role="cell" data-label="用途">石、草の房、草など、地面に置かれ、立っているスプライトと同じ角度から描かれた小さな立体物</td>
+<td role="cell" data-label="マテリアル"><code>SunForge_&lt;Style&gt;_GroundClutter</code></td>
+</tr>
+</tbody>
+</table></div><figure class="shot" aria-hidden="true" style="--own:520px;--ratio:1.1250"><div class="canvas" style="aspect-ratio:520/585"><img src="/guide/pictures/guide-step-roles-textured-7056755f.webp" width="520" height="585" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:69.2308%;top:30.7692%;width:26.9231%;height:4.6154%"></i></div></figure>
+<p>スプライトは、Lighting Setup のスタイルが持つ、そのスプライトの<strong>役割</strong> (Role) 用のマテリアルで描画されるため、スタイルを変えるとマテリアルも変わります。<strong>ライティング用にセットアップ</strong> (Set Up for Lighting) では、<strong>直立</strong> (Standing) と<strong>パーツ</strong> (Part) のどちらを選んでもスプライトの役割になります。</p>
+<h2 id="give-one-sprite-its-own-material">スプライト専用の<wbr>マテリアル</h2>
+<ol>
+<li>スプライトを選択し、その Lighting Style Renderer で<strong>このレンダラー用にコピーを作成</strong> (Make a Copy for This Renderer) をクリックします。Sun Forge が、スタイルのマテリアルのコピーにスプライトの名前を付けて保存し、<strong>マテリアル</strong> (Material) に設定します。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.1657"><div class="canvas" style="aspect-ratio:507/84"><img src="/guide/pictures/guide-styles-renderer-lit-767146f6.webp" width="507" height="84" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:2.7613%;top:69.0476%;width:96.2525%;height:30.9524%"></i></div></figure></li>
+<li><strong>マテリアル</strong>フィールドをクリックします。プロジェクトウィンドウにコピーが表示されます。</li>
+<li>コピーを選択し、そのインスペクターで <strong>Pixel Outline</strong> などの行を変更します。変わるのはこのスプライトだけです。<figure class="shot" aria-hidden="true" style="--own:1160px;--ratio:0.5569"><div class="canvas" style="aspect-ratio:1160/646"><img src="/guide/pictures/guide-styles-outline-lit-b6c8cc63.scene.webp" srcset="/guide/pictures/guide-styles-outline-lit-b6c8cc63.scene.768w.webp 768w, /guide/pictures/guide-styles-outline-lit-b6c8cc63.scene.960w.webp 960w, /guide/pictures/guide-styles-outline-lit-b6c8cc63.scene.webp 1160w" sizes="(max-width: 860px) min(1160px, 100vw - 2px), (max-width: 1347px) min(1160px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1160px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1160" height="646" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<p>スプライトは、どのスタイルでもこのマテリアルで描画され、シーンの光、影、天候もそのまま受けます。再びスタイルに従わせるには、<strong>マテリアル</strong>を空にしてください。</p>
+<h2 id="take-a-sprite-out-of-the-lighting">スプライトの<wbr>ライティングからの<wbr>除外</h2>
+<ol>
+<li>スプライトを選択します。その Lighting Style Renderer の下端にある <strong>'Sprite-Lit-Default' を復元して削除</strong> (Restore 'Sprite-Lit-Default' and Remove) をクリックします。引用符内の名前は、スプライトが以前使っていたマテリアルで、スプライトは再びそのマテリアルで描画されます。ライティング用にセットアップ (Set Up for Lighting) では、そのスプライトが<strong>セットアップなし</strong> (Not Set Up) として表示され、変更されなくなります。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.1243"><div class="canvas" style="aspect-ratio:507/63"><img src="/guide/pictures/guide-styles-restore-lit-66bb768d.webp" width="507" height="63" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:2.7613%;top:57.1429%;width:96.2525%;height:42.8571%"></i></div></figure></li>
+</ol>
+<h2 id="the-unity-lights-material">Unity Lights マテリアル</h2>
+<p>Unity Lights マテリアル <code>SunForge_UnityLights_SpriteLit</code> は、どのスタイルにも属しません。2D レンダラーでは Unity の 2D ライトで照らされ、ユニバーサルレンダラーでは、サイドビューや 3D シーンのように上方向が +Y のシーンにある直立したスプライトとして、URP のライトで照らされます。スプライトの法線、マスク、エミッションテクスチャを読み込み、Lighting Setup の霧、キャストシャドウ、グラウンドカバーは受けません。</p>
+<h2 id="style-quality">スタイルの<wbr>品質</h2>
+<p>スタイルの<strong>品質</strong> (Quality) セクションでは、負荷の高い 2 つのオプションをどの品質レベルで描画するかを設定します。<strong>照らされた地面からの光</strong> (Light From Lit Ground) は Flat にはありません。<strong>スプライト上の正確な影</strong> (Exact Shadows On Sprites) には、スプライトにも影を落とす Cast Shadow Field が必要です。Sun Forge のスタイルは、<strong>照らされた地面からの光</strong>をすべてのレベルで描画し、<strong>スプライト上の正確な影</strong>はどのレベルでも描画しません。オプションを変更するには、次のようにしてください。</p>
+<ol>
+<li>自作のスタイルを使う Lighting Setup を選択します (<a href="/guide/sunforge/ja/tune-a-style/#tuning-a-style" hreflang="ja">スタイルの調整</a>を参照)。<strong>値</strong> (Values) の下にある、スタイルの名前が付いたセクションで<strong>品質</strong>を開きます。<figure class="shot" aria-hidden="true" style="--own:507px;--ratio:0.2446"><div class="canvas" style="aspect-ratio:507/124"><img src="/guide/pictures/guide-styles-quality-lit-67b48563.webp" width="507" height="124" alt="" loading="lazy" aria-hidden="true"><i class="ring" style="left:5.1282%;top:0.0000%;width:94.8718%;height:20.1613%"></i></div></figure></li>
+<li>オプションのメニューで、<strong>すべてのレベル</strong> (Every Level)、<strong>なし</strong> (Never)、または開始するレベルを選びます。メニューにはプロジェクトの品質レベルが並びます。たとえば <strong>High から</strong> (From High) では、High と、<strong>プロジェクト設定 &gt; 品質</strong> (Project Settings &gt; Quality) で High より後に並ぶ各レベルでそのオプションが描画されます。</li>
+</ol>
+<p>Addressables またはアセットバンドルをビルドしている場合は、スタイルの<strong>品質</strong>を変更した後に、そのビルドキャッシュをクリアしてください。</p>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/ja/tune-a-style/" hreflang="ja"><span class="label">ライティング</span><b>スタイルの調整</b><span>スタイルを自作のスタイルとして保存し、その見た目を設定し、ポストプロセスを変更します。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/en/styles/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/ja/styles/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/ko/styles/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/zh-hans/styles/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

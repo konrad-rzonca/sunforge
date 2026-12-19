@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity で 3D モデルから作るアイソメトリックタイルマップ | Sun Forge ガイド</title>
+<meta name="description" content="ベイクした地面タイルでアイソメトリックの Tilemap を塗り、ブロックから段差のある地面を組み立て、その上にプレハブとライトを置きます。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/sunforge/ja/isometric/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/sunforge/ja/isometric/">
+<meta property="og:title" content="Unity で 3D モデルから作るアイソメトリックタイルマップ | Sun Forge ガイド">
+<meta property="og:description" content="ベイクした地面タイルでアイソメトリックの Tilemap を塗り、ブロックから段差のある地面を組み立て、その上にプレハブとライトを置きます。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-3275ebc3-bdd15e89.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unity で 3D モデルから作るアイソメトリックタイルマップ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sun Forge", "item": "https://sunforgetools.com/guide/sunforge/ja/"}, {"@type": "ListItem", "position": 2, "name": "ゲームの種類別", "item": "https://sunforgetools.com/guide/sunforge/ja/pixel-art/"}, {"@type": "ListItem", "position": 3, "name": "アイソメトリック", "item": "https://sunforgetools.com/guide/sunforge/ja/isometric/"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity で 3D モデルから作るアイソメトリックタイルマップ | Sun Forge ガイド", "description": "ベイクした地面タイルでアイソメトリックの Tilemap を塗り、ブロックから段差のある地面を組み立て、その上にプレハブとライトを置きます。", "image": ["https://sunforgetools.com/assets/share/guide-3275ebc3-bdd15e89.16x9.jpg", "https://sunforgetools.com/assets/share/guide-3275ebc3-bdd15e89.4x3.jpg", "https://sunforgetools.com/assets/share/guide-3275ebc3-bdd15e89.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/sunforge/ja/isometric/", "inLanguage": "ja"}
+</script>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/1.0/en/isometric/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/isometric/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/isometric/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/isometric/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/sunforge/1.0/en/isometric/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/isometric/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/isometric/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/isometric/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/1.0/ja/" hreflang="ja" aria-current=true><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/">Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><p class="label">はじめに</p><ul><li><a href="/guide/sunforge/1.0/ja/" hreflang="ja">概要</a></li><li><a href="/guide/sunforge/1.0/ja/requirements/" hreflang="ja">動作環境</a></li><li><a href="/guide/sunforge/1.0/ja/troubleshooting/" hreflang="ja">トラブルシューティング</a></li></ul><p class="label">ベイク</p><ul><li><a href="/guide/sunforge/1.0/ja/first-bake/" hreflang="ja">最初のベイク</a></li><li><a href="/guide/sunforge/1.0/ja/bake-window/" hreflang="ja">Bake Window</a></li><li><a href="/guide/sunforge/1.0/ja/bake-output/" hreflang="ja">ベイクが書き出すもの</a></li><li><a href="/guide/sunforge/1.0/ja/rebaking/" hreflang="ja">再ベイク</a></li><li><a href="/guide/sunforge/1.0/ja/animations/" hreflang="ja">アニメーション</a></li><li><a href="/guide/sunforge/1.0/ja/adjust-a-prefab/" hreflang="ja">プレハブの調整</a></li><li><a href="/guide/sunforge/1.0/ja/gameplay/" hreflang="ja">ゲームプレイ</a></li><li><a href="/guide/sunforge/1.0/ja/model-materials/" hreflang="ja">モデルのマテリアル</a></li><li><a href="/guide/sunforge/1.0/ja/baked-textures/" hreflang="ja">ベイクしたテクスチャ</a></li><li><a href="/guide/sunforge/1.0/ja/characters-in-props/" hreflang="ja">小道具の中のキャラクター</a></li></ul><p class="label">ライティング</p><ul><li><a href="/guide/sunforge/1.0/ja/set-up-lighting/" hreflang="ja">シーンのセットアップ</a></li><li><a href="/guide/sunforge/1.0/ja/lights/" hreflang="ja">ライト</a></li><li><a href="/guide/sunforge/1.0/ja/styles/" hreflang="ja">スタイル</a></li><li><a href="/guide/sunforge/1.0/ja/tune-a-style/" hreflang="ja">スタイルの調整</a></li><li><a href="/guide/sunforge/1.0/ja/time-of-day/" hreflang="ja">時刻</a></li><li><a href="/guide/sunforge/1.0/ja/shadows/" hreflang="ja">影</a></li><li><a href="/guide/sunforge/1.0/ja/mist/" hreflang="ja">霧</a></li><li><a href="/guide/sunforge/1.0/ja/your-sprites/" hreflang="ja">自分で描いたスプライト</a></li><li><a href="/guide/sunforge/1.0/ja/baked-sprites/" hreflang="ja">シーン内のベイクしたスプライト</a></li><li><a href="/guide/sunforge/1.0/ja/performance/" hreflang="ja">パフォーマンス</a></li></ul><p class="label">ゲームの種類別</p><ul><li><a href="/guide/sunforge/1.0/ja/pixel-art/" hreflang="ja">ドット絵</a></li><li><a href="/guide/sunforge/1.0/ja/isometric/" hreflang="ja" aria-current=page>アイソメトリック</a></li><li><a href="/guide/sunforge/1.0/ja/side-view/" hreflang="ja">サイドビュー</a></li></ul><p class="label">リファレンス</p><ul><li><a href="/guide/sunforge/1.0/ja/menus/" hreflang="ja">メニュー</a></li><li><a href="/guide/sunforge/1.0/ja/scene-view/" hreflang="ja">シーンビュー</a></li><li><a href="/guide/sunforge/1.0/ja/components/" hreflang="ja">コンポーネント</a></li><li><a href="/guide/sunforge/1.0/ja/changelog/" hreflang="ja">変更ログ</a></li></ul><p class="label">スクリプティングとシェーダー</p><ul><li><a href="/guide/sunforge/1.0/ja/scripting/" hreflang="ja">スクリプティング</a></li><li><a href="/guide/sunforge/1.0/ja/behaviors/" hreflang="ja">ビヘイビア</a></li><li><a href="/guide/sunforge/1.0/ja/platformers-and-physics/" hreflang="ja">プラットフォーマーと物理</a></li><li><a href="/guide/sunforge/1.0/ja/extending-a-bake/" hreflang="ja">ベイクの拡張</a></li><li><a href="/guide/sunforge/1.0/ja/baking-from-code/" hreflang="ja">コードからのベイク</a></li><li><a href="/guide/sunforge/1.0/ja/lighting-from-code/" hreflang="ja">コードからのライティング</a></li><li><a href="/guide/sunforge/1.0/ja/custom-shaders/" hreflang="ja">カスタムシェーダー</a></li><li><a href="/guide/sunforge/1.0/ja/geometry-texture-format/" hreflang="ja">ジオメトリテクスチャの形式</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-isometric"><p class="notice" hidden data-other="このガイドはバージョン 1.0 用です。バージョン {asked} のガイドはありません。" data-missing="このバージョンには、このアドレスのエントリーはありません。"></p><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/guide/sunforge/1.0/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a></li><li><a href="/guide/sunforge/1.0/ja/pixel-art/" hreflang="ja">ゲームの種類別</a></li><li aria-current="page">アイソメトリック</li></ol></nav><h1 id="isometric-scenes">Unity で 3D モデルから<wbr>作る<wbr>アイソメトリックタイルマップ</h1><p class="lead">ベイクした地面タイルでアイソメトリックの Tilemap を塗り、ブロックから段差のある地面を組み立て、その上にプレハブとライトを置きます。</p></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#bake-more-directions-where-a-turn-jumps">向きが飛ぶ箇所への方向の追加</a></li><li><a href="#ground-tiles-on-a-tilemap">Tilemap 上の地面タイル</a></li><li><a href="#stepped-ground-from-blocks">ブロックで組む段差のある地面</a></li></ul></details></nav><article class="doc"><p>ベイクの<strong>俯角</strong> (Elevation Angle、アーキタイプ (Archetypes) タブのカメラ (CAMERA)) は最初は 30 で、正方形の地面が 2:1 のひし形として描画されます。そのため、ベイクしたキャラクターや小道具は、そのままアイソメトリックシーンに合います。</p><figure class="shot" aria-hidden="true" style="--own:1920px;--ratio:0.6667"><div class="canvas" style="aspect-ratio:1920/1280"><img src="/guide/pictures/guide-isometric-first-isometric-3275ebc3.scene.webp" srcset="/guide/pictures/guide-isometric-first-isometric-3275ebc3.scene.768w.webp 768w, /guide/pictures/guide-isometric-first-isometric-3275ebc3.scene.960w.webp 960w, /guide/pictures/guide-isometric-first-isometric-3275ebc3.scene.webp 1920w" sizes="(max-width: 860px) min(1920px, 100vw - 2px), (max-width: 1347px) min(1920px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1920px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1920" height="1280" alt="" fetchpriority="high" elementtiming="first" aria-hidden="true"></div></figure>
+<ul>
+<li>平らな地面には、ベイクした地面タイルでアイソメトリックの Tilemap をペイントしてください (<a href="/guide/sunforge/1.0/ja/isometric/#ground-tiles-on-a-tilemap" hreflang="ja">アイソメトリック › Tilemap 上の地面タイル</a>を参照)。</li>
+<li>段差のある地面は、ブロックで組んでください (<a href="/guide/sunforge/1.0/ja/isometric/#stepped-ground-from-blocks" hreflang="ja">アイソメトリック › ブロックで組む段差のある地面</a>を参照)。</li>
+<li>自分で描いたアイソメトリックのアートには、<strong>ゲームオブジェクト &gt; Sun Forge &gt; Set Up for Lighting</strong> (GameObject &gt; Sun Forge &gt; Set Up for Lighting) を選択し、<strong>アートの視点</strong> (Art View) を<strong>見下ろし</strong> (From Above) に、<strong>見下ろし角度</strong> (Looking Down) をアートが描かれた角度 (2:1 のアートでは 30) に設定してから、<strong>適用する</strong> (Apply) をクリックしてください。</li>
+<li>ドット絵については、<a href="/guide/sunforge/1.0/ja/pixel-art/#pixel-art" hreflang="ja">ドット絵</a>を参照してください。</li>
+</ul>
+<h2 id="bake-more-directions-where-a-turn-jumps">向きが<wbr>飛ぶ箇所への<wbr>方向の<wbr>追加</h2>
+<p><strong>俯角</strong> (Elevation Angle) が 30 のとき、リングの方向は画面上で不均等な間隔で描画されるため、キャラクターが向きを変えると、一部の方向の間で向きが飛びます。</p>
+<ol>
+<li>ベイク (Bake) タブで、<strong>アーキタイプ</strong> (Archetype) の隣にある<strong>編集</strong> (Edit) をクリックします。カメラ (CAMERA) セクションで、<strong>方向</strong> (Directions) の横の ▸ をクリックします。</li>
+<li><strong>最も広い隙間を埋める</strong> (Fill Widest Gaps) をクリックします。<strong>方向</strong>が 2 倍になり、新しい方向のうち、隣り合う方向が最も離れて描画される箇所のものだけがオンになります。こうすると、向きの変化が均等になり、ベイクに加わる方向は新しい方向のすべてではなく、いくつかだけで済みます。</li>
+<li><strong>保存</strong> (Save) をクリックしてから、ベイクタブの<strong>ベイク</strong> (Bake) をクリックします。</li>
+</ol>
+<p>新しいライブラリの <strong>Hero</strong> は、最初から最も広い隙間が埋められています。</p>
+<h2 id="ground-tiles-on-a-tilemap">Tilemap 上の<wbr>地面タイル</h2>
+<p>地面の一区画をタイルとしてベイクし、そのタイルで Tilemap をペイントします。</p>
+<h3 id="bake-a-ground-tile">地面タイルの<wbr>ベイク</h3>
+<ol>
+<li>地面のモデルを Bake Window にドラッグします。モデルが地面タイルのように見えるという注記が表示された場合は、その注記の<strong>地面タイルを使用</strong> (Use Ground Tile) をクリックします。それ以外の場合は、<strong>アーキタイプ</strong> (Archetype) をクリックし、次に <strong>Ground Tile</strong> をクリックします。</li>
+<li>アイソメトリックの Tilemap に使う場合は、<strong>アーキタイプ</strong>の隣にある<strong>編集</strong> (Edit) をクリックします。出力 (OUTPUT) セクションで、<strong>タイルの視点</strong> (Tile View) を<strong>アイソメトリック</strong> (Isometric) に設定します。</li>
+<li><strong>保存</strong> (Save) をクリックしてから、ベイク (Bake) タブの<strong>ベイク</strong> (Bake) をクリックします。</li>
+</ol>
+<h3 id="paint-an-isometric-tilemap">アイソメトリックの Tilemap の<wbr>ペイント</h3>
+<ol>
+<li><strong>ゲームオブジェクト &gt; 2D オブジェクト &gt; タイルマップ &gt; アイソメトリック</strong> (GameObject &gt; 2D Object &gt; Tilemap &gt; Isometric) を選択します。Grid と、その下に Tilemap が追加されます。<strong>2D オブジェクト</strong>に<strong>タイルマップ</strong>がない場合は、パッケージマネージャーで Unity の 2D Tilemap Editor パッケージをインストールします。</li>
+<li>Grid の<strong>セルサイズ</strong> (Cell Size) の X と Y を、ベイク (Bake) タブの<strong>地面タイルのサイズ</strong> (Ground Tile Size) の下の行にある 2 つの値に設定します。</li>
+<li>ベイクの出力フォルダーからタイルのスプライトを Unity の<strong>タイルパレット</strong> (Tile Palette) にドラッグし、そのスプライトで Tilemap をペイントします。タイルを回転したり反転したりしないでください。</li>
+<li>ライティング用にセットアップしたシーン (<a href="/guide/sunforge/1.0/ja/first-bake/#first-bake" hreflang="ja">最初のベイク</a>を参照) で Lighting Setup を選択し、<strong>セットアップを確認</strong> (Check Setup) をクリックしてから、その Tilemap の名前を挙げた指摘の横にある<strong>修正</strong> (Fix) をクリックします。これで、Tilemap のタイルは、タイル自身のプレハブと同じように照らされます。<figure class="shot" aria-hidden="true" style="--own:1728px;--ratio:0.2488"><div class="canvas" style="aspect-ratio:1728/430"><img src="/guide/pictures/guide-isometric-tilemap-isometric-b0e14c9a.scene.webp" srcset="/guide/pictures/guide-isometric-tilemap-isometric-b0e14c9a.scene.768w.webp 768w, /guide/pictures/guide-isometric-tilemap-isometric-b0e14c9a.scene.960w.webp 960w, /guide/pictures/guide-isometric-tilemap-isometric-b0e14c9a.scene.webp 1728w" sizes="(max-width: 860px) min(1728px, 100vw - 2px), (max-width: 1347px) min(1728px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1728px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1728" height="430" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<p>Tilemap は、すべてのタイルを 1 つのベイクの値で照らします。値の異なるベイクのタイルが混在する Tilemap を<strong>セットアップを確認</strong>が報告した場合は、ベイクごとにタイルを別の Tilemap に置いてください。</p>
+<h2 id="stepped-ground-from-blocks">ブロックで<wbr>組む<wbr>段差の<wbr>ある<wbr>地面</h2>
+<p>段差のある地面は、ブロックで組みます。ブロックは地面の高さごとに 1 つずつベイクしたスプライトで、Grid の上に並べます。</p>
+<h3 id="bake-a-block">ブロックの<wbr>ベイク</h3>
+<ol>
+<li>ブロックを、高さ方向の軸を中心に 45 度回転させた正四角柱としてモデリングし、角がカメラを向くようにして、Bake Window にドラッグします。</li>
+<li><strong>アーキタイプ</strong> (Archetype) をクリックし、<strong>Prop</strong> にポインターを合わせて、そのタイルのコピーアイコンをクリックします。これでベイクはコピーを使うため、ほかの小道具の設定は変わりません。<strong>Prop</strong> が見つからない場合は、先に<strong>スターター</strong> (Starters) タブでクリックします。</li>
+<li><strong>アーキタイプ</strong>の隣にある<strong>編集</strong> (Edit) をクリックします。カメラ (CAMERA) セクションで、<strong>方向</strong> (Directions) を 1 に設定します。</li>
+<li>影 (SHADOW) セクションで、<strong>影をベイク</strong> (Bake Shadows) をオフにします。こうすると、ブロックは影を落としません。</li>
+<li><strong>保存</strong> (Save) をクリックしてから、ベイク (Bake) タブの<strong>ベイク</strong> (Bake) をクリックします。ほかのブロックも、同じアーキタイプでそれぞれベイクします。</li>
+</ol>
+<h3 id="lay-the-blocks-on-a-grid">Grid への<wbr>ブロックの<wbr>配置</h3>
+<ol>
+<li><strong>ゲームオブジェクト &gt; 2D オブジェクト &gt; タイルマップ &gt; アイソメトリック</strong> (GameObject &gt; 2D Object &gt; Tilemap &gt; Isometric) を選択します。</li>
+<li>Grid の<strong>セルサイズ</strong> (Cell Size) を、ひし形の幅、その幅の半分、1 に設定します。ひし形の幅は、ブロックの 1 辺の 1.414 倍です。</li>
+<li>各ブロックをそのセルの中央に置きます。セル (x, y) の中央は、<strong>Position</strong> X が<strong>セルサイズ</strong> X の半分の (x - y) 倍、<strong>Position</strong> Y が<strong>セルサイズ</strong> Y の半分の (x + y + 1) 倍の位置です。スクリプトでは、セルの中央を <code>Grid.GetCellCenterWorld</code> で取得できます。</li>
+<li>各ブロックの<strong>レイヤーの順序</strong> (Order in Layer) を、そのセルの (x + y) の -10 倍に設定します。こうすると、手前のセルが上に描画されます。セルの x は右上に、y は左上に向かって増えます。</li>
+</ol>
+<h3 id="stand-a-prefab-on-a-block">ブロックの<wbr>上に<wbr>立つプレハブ</h3>
+<ol>
+<li>プレハブをブロックのセルの中央に置きます。</li>
+<li>プレハブの本体を選択します。<strong>地面から離れる</strong> (Leaves The Ground) をオンにしてベイクしたプレハブでは <code>Body</code> 子オブジェクト、それ以外ではプレハブ自体です。その Sprite Renderer の<strong>レイヤーの順序</strong> (Order in Layer) を、ブロックの値より 2 から 9 大きい値に設定します。</li>
+<li>プレハブを<strong>地面から離れる</strong> (Leaves The Ground) をオンにしてベイクしていない場合は、その各 <strong>Baked Renderer Binding</strong> コンポーネントの<strong>地面からの高さ</strong> (Height Above Ground) をブロックの高さに設定します。</li>
+<li>スクリプトから、セルの地面の位置を渡して <code>SunForgeBakedShadowSync.PlaceAtHeight</code> を呼び出します。これで、プレハブとその影が上に移動します。パーティクルのベイクなど <strong>Baked Shadow Sync</strong> のないプレハブや、<strong>地面から離れる</strong>をオンにしてベイクしたプレハブは、代わりに手動で上に移動します。ブロックの高さに 0.866 (<strong>俯角</strong> (Elevation Angle) 30 のコサイン) を掛けた値を、その Y 座標に加えます。</li>
+</ol>
+<p>セルからセルへ歩くアクターには、移動に合わせて本体の<strong>レイヤーの順序</strong>を設定する自作のスクリプトが必要です。</p>
+<h3 id="put-a-light-on-a-block">ブロックへの<wbr>ライトの<wbr>配置</h3>
+<ol>
+<li>ライトを追加し (<a href="/guide/sunforge/1.0/ja/lights/#add-a-light" hreflang="ja">ライト › ライトの追加</a>を参照)、シーンビューでそのアウトラインがブロックのセルの中央に来るまで動かします。</li>
+<li>ライトの真上にある四角を、<strong>地面からの高さ</strong> (Height Above Ground) がブロックの高さの分だけ増えるまで上にドラッグします。これで、ライトはブロックの上面を照らし、そのアウトラインは地面の高さのままです。<figure class="shot" aria-hidden="true" style="--own:1300px;--ratio:0.4969"><div class="canvas" style="aspect-ratio:1300/646"><img src="/guide/pictures/guide-isometric-light-isometric-d3be4f1e.scene.webp" srcset="/guide/pictures/guide-isometric-light-isometric-d3be4f1e.scene.768w.webp 768w, /guide/pictures/guide-isometric-light-isometric-d3be4f1e.scene.960w.webp 960w, /guide/pictures/guide-isometric-light-isometric-d3be4f1e.scene.webp 1300w" sizes="(max-width: 860px) min(1300px, 100vw - 2px), (max-width: 1347px) min(1300px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1300px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1300" height="646" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h3 id="let-shadows-fall-on-the-blocks">ブロックに<wbr>落ちる<wbr>影</h3>
+<ol>
+<li>Cast Shadow Field を選択し、その<strong>モード</strong> (Mode) を<strong>地面マテリアルとスプライト</strong> (Ground Material And Sprites) に設定します (<a href="/guide/sunforge/1.0/ja/shadows/#choose-where-shadows-fall" hreflang="ja">影 › 影が落ちる場所の選択</a>を参照)。これで、影がブロックと、その上に立っているものに落ちます。<figure class="shot" aria-hidden="true" style="--own:1280px;--ratio:0.5625"><div class="canvas" style="aspect-ratio:1280/720"><img src="/guide/pictures/guide-isometric-shadows-isometric-3d26534a.scene.webp" srcset="/guide/pictures/guide-isometric-shadows-isometric-3d26534a.scene.768w.webp 768w, /guide/pictures/guide-isometric-shadows-isometric-3d26534a.scene.960w.webp 960w, /guide/pictures/guide-isometric-shadows-isometric-3d26534a.scene.webp 1280w" sizes="(max-width: 860px) min(1280px, 100vw - 2px), (max-width: 1347px) min(1280px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(1280px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="1280" height="720" alt="" loading="lazy" aria-hidden="true"></div></figure></li>
+</ol>
+<h3 id="paint-the-lowest-level">最下段の<wbr>ペイント</h3>
+<ol>
+<li>最下段をブロックで組む代わりにペイントするには、そのタイルのベイクで、<strong>単位毎のピクセル数</strong> (Pixels Per Unit、アーキタイプ (Archetypes) タブのカメラ (CAMERA)) をブロックと同じ値に、<strong>地面タイルのサイズ</strong> (Ground Tile Size、ベイク (Bake) タブのベイク元と出力 (SOURCE &amp; OUTPUT)) を Grid の<strong>セルサイズ</strong> (Cell Size) の X にします。<strong>保存</strong> (Save) をクリックしてから、ベイク (Bake) タブの<strong>ベイク</strong> (Bake) をクリックします。</li>
+<li>それらのタイルで Grid の Tilemap をペイントし (<a href="/guide/sunforge/1.0/ja/isometric/#ground-tiles-on-a-tilemap" hreflang="ja">アイソメトリック › Tilemap 上の地面タイル</a>を参照)、その Tilemap の<strong>レイヤーの順序</strong> (Order in Layer) をどのブロックの値よりも小さく設定します。</li>
+</ol>
+<h3 id="see-which-sprite-draws-in-front">手前に<wbr>描画される<wbr>スプライトの<wbr>確認</h3>
+<p><strong>レイヤーの順序</strong> (Order in Layer) が同じスプライトは、ソートポイントの順に描画され、画面上で最も低いものが手前になります。そのポイントを表示する手順は次のとおりです。</p>
+<ol>
+<li>シーンビューの <strong>Sun Forge ギズモ</strong> (Sun Forge Gizmos) パネルで、<strong>ソートポイント</strong> (Sort Point) をクリックします。ベイクした各プレハブがソートされる位置に点が表示されます。</li>
+</ol>
+</article><div class="doors read-next"><a class="door" href="/guide/sunforge/1.0/ja/shadows/" hreflang="ja"><span class="label">ライティング</span><b>影</b><span>影が落ちる場所を選び、影を濃く、長く、または別の向きにし、雲の影と木の下の日陰を加えます。</span></a><a class="door" href="/guide/sunforge/1.0/ja/characters-in-props/" hreflang="ja"><span class="label">ベイク</span><b>小道具の中のキャラクター</b><span>木の下や、茂みや草の中にキャラクターを立たせ、木や茂み、草のうち手前にある部分をキャラクターの上に描画します。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/1.0/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/sunforge/1.0/en/isometric/" lang="en" hreflang="en" translate="no">English</a><a href="/guide/sunforge/1.0/ja/isometric/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/guide/sunforge/1.0/ko/isometric/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/guide/sunforge/1.0/zh-hans/isometric/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/1.0/ja/search.js" data-part="sunforge"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

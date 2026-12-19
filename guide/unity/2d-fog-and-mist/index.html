@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D fog in Unity: four ways to make fog and mist | Sun Forge</title>
+<meta name="description" content="Make fog or ground mist in a Unity 2D scene with a scrolling sprite, particles, a full-screen pass or tinted layers, and fix fog that covers or bands.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/unity/2d-fog-and-mist/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/unity/2d-fog-and-mist/">
+<meta property="og:title" content="2D fog in Unity: four ways to make fog and mist | Sun Forge">
+<meta property="og:description" content="Make fog or ground mist in a Unity 2D scene with a scrolling sprite, particles, a full-screen pass or tinted layers, and fix fog that covers or bands.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-fog-and-mist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A knight, a brazier, a shield and a skeleton in a stone hall by day, in mist that is thick at their feet and thin at their heads">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "2D fog in Unity: four ways to make fog and mist", "description": "Make fog or ground mist in a Unity 2D scene with a scrolling sprite, particles, a full-screen pass or tinted layers, and fix fog that covers or bands.", "image": "https://sunforgetools.com/assets/share/guide-unity-2d-fog-and-mist.jpg", "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/unity/2d-fog-and-mist/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "Lighting", "item": "https://sunforgetools.com/guide/unity/#lighting"}, {"@type": "ListItem", "position": 3, "name": "Fog and mist", "item": "https://sunforgetools.com/guide/unity/2d-fog-and-mist/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-fog-and-mist/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-fog-and-mist/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-fog-and-mist/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-fog-and-mist/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-fog-and-mist/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="Site">
+<a class="brand" href="/#top" aria-label="Sun Forge home">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">Features</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/#features">All features</a>
+<a href="/sprite-baker/">Sprite baker</a>
+<a href="/2d-lighting/">2D lighting</a>
+</div>
+</div>
+<a href="/guide/sunforge/en/">Guide</a>
+<button type="button" class="support" popovertarget="support-address">Support</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a><div class="languages" role="group" aria-label="Language"><a href="/guide/unity/2d-fog-and-mist/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-fog-and-mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-fog-and-mist/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-fog-and-mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="Language"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-fog-and-mist/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-fog-and-mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-fog-and-mist/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-fog-and-mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="Parts of the guide"><a href="/guide/sunforge/en/"><span translate="no">Sun Forge</span></a><a href="/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>Search</span><input type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="Nothing matches." hidden></div></div><details open><summary>Contents</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="Contents"><ul><li><a href="/guide/unity/">Overview</a></li></ul><p class="label">Sprites</p><ul><li><a href="/guide/unity/slice-sprite-sheet/">Slice a sprite sheet</a></li></ul><p class="label">Lighting</p><ul><li><a href="/guide/unity/2d-lights-not-working/">2D lights not working</a></li><li><a href="/guide/unity/2d-sprite-normal-maps/">Sprite normal maps</a></li><li><a href="/guide/unity/2d-day-night-cycle/">Day and night</a></li><li><a href="/guide/unity/2d-fog-and-mist/" aria-current=page>Fog and mist</a></li></ul><p class="label">Shadows</p><ul><li><a href="/guide/unity/2d-shadows-top-down/">Shadows for 2D sprites</a></li></ul><p class="label">2.5D</p><ul><li><a href="/guide/unity/3d-models-to-2d-sprites/">3D models to 2D sprites</a></li><li><a href="/guide/unity/8-directional-sprites/">8-directional sprites</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-fog-and-mist"><div class="reading"><div class="head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/guide/unity/">Unity 2D</a></li><li><a href="/guide/unity/#lighting">Lighting</a></li><li aria-current="page">Fog and mist</li></ol></nav><h1>2D fog in Unity: four ways to make fog and mist</h1><p class="lead">Unity's own fog setting does nothing to sprites, so in a 2D scene you draw the fog yourself. For fog over a whole level, use a large sprite whose texture scrolls. For a patch of mist, use particles.</p></div><nav class="onpage" aria-label="On this page"><details open><summary>On this page</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#a-scrolling-noise-sprite">Fog over a wide area: a scrolling sprite</a></li><li><a href="#a-particle-system-of-soft-sprites">A patch of mist: particles</a></li><li><a href="#a-full-screen-pass">Haze over everything: a full-screen pass</a></li><li><a href="#tinting-far-layers-toward-the-fog-color">A hazy distance: tinted layers</a></li><li><a href="#why-unity-s-fog-does-nothing-in-a-2d-scene">Why Unity's fog does nothing in a 2D scene</a></li><li><a href="#traps">When the fog looks wrong</a></li><li><a href="#mist-from-a-package">Mist from a package</a></li><li><a href="#unity-manual">In Unity's manual</a></li></ul></details></nav><article class="doc"><div class="table" tabindex="0" role="group" aria-label="2D fog in Unity: four ways to make fog and mist"><table id="four-ways-to-make-a-2d-fog-effect">
+<thead><tr><th scope="col">What you want</th><th scope="col">What to use</th></tr></thead>
+<tbody>
+<tr><td>Fog that drifts over a wide area</td><td><a href="#a-scrolling-noise-sprite">A scrolling sprite</a></td></tr>
+<tr><td>Mist over a pond or in a doorway</td><td><a href="#a-particle-system-of-soft-sprites">Particles</a></td></tr>
+<tr><td>Haze over the whole picture</td><td><a href="#a-full-screen-pass">A full-screen pass</a></td></tr>
+<tr><td>A background that fades into the distance</td><td><a href="#tinting-far-layers-toward-the-fog-color">Tinted layers</a></td></tr>
+</tbody>
+</table></div>
+<p>The steps are for the Universal Render Pipeline (URP) with the 2D Renderer, which Unity's 2D templates set up. Fog of war, which hides the parts of a map that the player has not explored, is another technique and not on this page.</p>
+<h2 id="a-scrolling-noise-sprite">Fog over a wide area: a scrolling sprite</h2>
+<ol>
+<li>Import a soft, cloudy noise texture that tiles, and set its <strong>Wrap Mode</strong> to <strong>Repeat</strong> and its <strong>Mesh Type</strong> to <strong>Full Rect</strong>.</li>
+<li>Choose <strong>Assets &gt; Create &gt; Shader Graph &gt; URP &gt; Sprite Unlit Shader Graph</strong> and open the graph.</li>
+<li>Add a <strong>Texture 2D</strong> property named <code>_MainTex</code>, which receives the sprite's texture, and connect it to a <strong>Sample Texture 2D</strong> node.</li>
+<li>Multiply a <strong>Time</strong> node by a small number, such as 0.02, and connect the result to the <strong>Offset</strong> of a <strong>Tiling And Offset</strong> node. Connect that node to the <strong>UV</strong> of the Sample Texture 2D node.</li>
+<li>Connect your fog color to <strong>Base Color</strong>. Multiply the noise by how dense the fog should be and connect it to <strong>Alpha</strong>. To fade the top edge, connect a <strong>UV</strong> node to a <strong>Split</strong> node, put its <strong>G</strong> through a <strong>One Minus</strong> node, and multiply by that too.</li>
+<li>Right-click the graph and choose <strong>Create &gt; Material</strong>. Put the material on a Sprite Renderer that has the noise sprite and covers the area.</li>
+<li>Give the Sprite Renderer a <strong>Sorting Layer</strong> above the sprites the fog covers and below the ones that stay clear.</li>
+</ol>
+<p>Add a second sprite whose fog scrolls at another speed. With only one, the eye sees a single picture sliding past.</p>
+<h2 id="a-particle-system-of-soft-sprites">A patch of mist: particles</h2>
+<ol>
+<li>Choose <strong>GameObject &gt; Effects &gt; Particle System</strong>.</li>
+<li>Give it a few large, slow particles that live for several seconds, and fade them in and out under <strong>Color over Lifetime</strong>.</li>
+<li>Make a material with the shader <strong>Universal Render Pipeline &gt; Particles &gt; Unlit</strong>. Set its <strong>Surface Type</strong> to <strong>Transparent</strong> and give it a soft cloud texture.</li>
+<li>In the <strong>Renderer</strong> module, set the material, and sort the mist among your sprites with <strong>Sorting Layer ID</strong> and <strong>Order in Layer</strong>.</li>
+</ol>
+<h2 id="a-full-screen-pass">Haze over everything: a full-screen pass</h2>
+<ol>
+<li>Choose <strong>Assets &gt; Create &gt; Shader Graph &gt; URP &gt; Fullscreen Shader Graph</strong>, draw your haze in it, and make a material from it.</li>
+<li>Select the project's 2D Renderer asset, click <strong>Add Renderer Feature</strong> and pick <strong>Full Screen Pass Renderer Feature</strong>.</li>
+<li>Set <strong>Pass Material</strong> to your material.</li>
+</ol>
+<p>The pass covers everything that is drawn before it, so it cannot lie between two sorting layers. For haze between layers, use <a href="#a-scrolling-noise-sprite">a scrolling sprite</a>.</p>
+<h2 id="tinting-far-layers-toward-the-fog-color">A hazy distance: tinted layers</h2>
+<p>Shift the <strong>Color</strong> of each background layer's Sprite Renderer toward the fog color, a little more on each layer farther back. This costs nothing to draw. The color is multiplied with the art, so it can only darken it. For pale fog over dark art, paint the far layers paler.</p>
+<h2 id="why-unity-s-fog-does-nothing-in-a-2d-scene">Why Unity's fog does nothing in a 2D scene</h2>
+<p>The fog under <strong>Window &gt; Rendering &gt; Lighting</strong>, on the <strong>Environment</strong> tab, is for 3D materials. URP's sprite materials ignore it. It also grows with the distance from the camera, and in a 2D scene everything is about equally far away.</p>
+<p id="unity-2d-volumetric-fog">Unity's volumetric fog does not work with the 2D Renderer either. In a 2D game, two or three fog layers at different depths and speeds give the same impression.</p>
+<h2 id="traps">When the fog looks wrong</h2>
+<h3 id="the-fog-covers-a-character-from-head-to-foot">The fog covers a character from head to foot</h3>
+<p>A fog sprite lies completely in front of a character or completely behind. For mist around the feet in a side view, put a low band of fog that fades out upward in front of the characters. In a top-down game, cut the mist into strips and sort them among the characters by their y position.</p>
+<h3 id="the-fog-jumps-in-front-of-or-behind-sprites">The fog jumps in front of or behind sprites</h3>
+<p>The fog shares its <strong>Sorting Layer</strong> and <strong>Order in Layer</strong> with other sprites, so Unity sorts them by their distance from the camera. Give the fog a sorting layer of its own.</p>
+<h3 id="the-fog-ignores-the-2d-lights">The fog ignores the 2D lights</h3>
+<p>Unlit fog stays gray beside a fire and pale at night. Choose <strong>Sprite Lit Shader Graph</strong> in place of the unlit one, and add the fog's sorting layer to each light's <strong>Target Sorting Layers</strong>. If you see no such setting, open the light's <strong>Filtering</strong> section.</p>
+<h3 id="the-fog-shows-bands">The fog shows bands</h3>
+<p>Set the fog texture's <strong>Compression</strong> to <strong>None</strong>. If bands remain, select the camera and turn on <strong>Dithering</strong> under <strong>Rendering</strong>.</p>
+<h3 id="the-game-slows-down">The game slows down</h3>
+<p>Every fog layer that fills the screen draws every pixel of it once more, which phones feel first. Use two layers instead of five, and a few large particles instead of many small ones.</p>
+<h2 id="mist-from-a-package">Mist from a package</h2>
+<figure class="pictured"><a href="/guide/sunforge/en/mist/"><img sizes="(max-width: 860px) min(100vw - 2 * clamp(20px, 3.4vw, 56px)), (max-width: 1347px) min(800px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px)), min(800px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px)" src="/features/ruins-mistlooks-night-regular.webp" srcset="/features/ruins-mistlooks-night-regular.768w.webp 768w, /features/ruins-mistlooks-night-regular.960w.webp 960w, /features/ruins-mistlooks-night-regular.1024w.webp 1024w, /features/ruins-mistlooks-night-regular.1440w.webp 1440w, /features/ruins-mistlooks-night-regular.webp 1920w" loading="lazy" width="1920" height="1280" style="--w: 1920; --h: 1280" alt="A knight at night in ground mist that glows round a brazier and round crystals"></a><figcaption>Sun Forge's ground mist at night.</figcaption></figure>
+<p><a href="/guide/sunforge/en/mist/">Sun Forge</a>, a paid Asset Store package, has ground mist for top-down and isometric scenes. It lies in banks on the ground, drifts, covers each sprite from the feet up, and glows where a light shines into it.</p>
+<h2 id="unity-manual">In Unity's manual</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/built-in/shaders-in-universalrp/prebuilt-shader-graphs-urp/sprite-unlit">Sprite Unlit shader graph reference for URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/visual-effects/particle-systems/particle-system-modules/part-sys-renderer-module">Renderer module reference</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/renderer-feature-full-screen-pass">Full Screen Pass Renderer Feature reference for URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2drenderer-data-overview">Renderer 2D asset reference for URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sort-sprites/2d-renderer-sorting">Change the sorting order of 2D GameObjects</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/guide/unity/2d-shadows-top-down/"><span class="label">Shadows</span><b>Shadows for 2D sprites</b><span>Shadow Caster 2D for walls and tilemaps, and a blob, a skewed copy or a 3D render for top-down characters.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/#top" aria-label="Sun Forge home"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="Footer">
+<a href="/guide/sunforge/en/">Guide</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/credits/">Credits</a><span class="languages" role="group" aria-label="Language"><a href="/guide/unity/2d-fog-and-mist/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-fog-and-mist/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-fog-and-mist/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-fog-and-mist/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/en/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

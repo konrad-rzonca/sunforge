@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 2D の昼夜サイクルの作り方 (スクリプト付き) | Sun Forge</title>
+<meta name="description" content="Unity 2D シーンで昼夜サイクルを作る方法として、Global Light 2D を動かす 1 つのスクリプト、夕暮れに徐々に灯るランプ、地面に落ちる雲の影を解説します。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ja/guide/unity/2d-day-night-cycle/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ja/guide/unity/2d-day-night-cycle/">
+<meta property="og:title" content="Unity 2D の昼夜サイクルの作り方 (スクリプト付き) | Sun Forge">
+<meta property="og:description" content="Unity 2D シーンで昼夜サイクルを作る方法として、Global Light 2D を動かす 1 つのスクリプト、夕暮れに徐々に灯るランプ、地面に落ちる雲の影を解説します。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-day-night-cycle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="昼夜サイクルで、夜明けは薄暗いバラ色、正午は白、夕暮れは濃いオレンジ、真夜中は燃える火鉢のそばで濃い青に照らされた、石の床に立つ同じ騎士 4 体">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity 2D の昼夜サイクルの作り方 (スクリプト付き)", "description": "Unity 2D シーンで昼夜サイクルを作る方法として、Global Light 2D を動かす 1 つのスクリプト、夕暮れに徐々に灯るランプ、地面に落ちる雲の影を解説します。", "image": ["https://sunforgetools.com/assets/share/guide-unity-2d-day-night-cycle.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-day-night-cycle.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-day-night-cycle.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/ja/guide/unity/2d-day-night-cycle/", "inLanguage": "ja"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/ja/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "ライティング", "item": "https://sunforgetools.com/ja/guide/unity/#lighting"}, {"@type": "ListItem", "position": 3, "name": "昼と夜", "item": "https://sunforgetools.com/ja/guide/unity/2d-day-night-cycle/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-day-night-cycle/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-day-night-cycle/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-day-night-cycle/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-day-night-cycle/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-day-night-cycle/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="サイト">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">機能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ja/#features">すべての機能</a>
+<a href="/ja/sprite-baker/">スプライトベイカー</a>
+<a href="/ja/2d-lighting/">2D ライティング</a>
+</div>
+</div>
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<button type="button" class="support" popovertarget="support-address">サポート</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a><div class="languages" role="group" aria-label="言語"><a href="/guide/unity/2d-day-night-cycle/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-day-night-cycle/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/2d-day-night-cycle/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-day-night-cycle/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="言語"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-day-night-cycle/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-day-night-cycle/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/2d-day-night-cycle/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-day-night-cycle/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="ガイドの各部"><a href="/guide/sunforge/ja/" hreflang="ja"><span translate="no">Sun Forge</span></a><a href="/ja/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>検索</span><input type="search" placeholder="検索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="一致するものはありません。" hidden></div></div><details open><summary>目次</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目次"><ul><li><a href="/ja/guide/unity/">概要</a></li></ul><p class="label">スプライト</p><ul><li><a href="/ja/guide/unity/slice-sprite-sheet/">スプライトシートのスライス</a></li></ul><p class="label">ライティング</p><ul><li><a href="/ja/guide/unity/2d-lights-not-working/">2D ライトが反映されない</a></li><li><a href="/ja/guide/unity/2d-sprite-normal-maps/">スプライトの法線マップ</a></li><li><a href="/ja/guide/unity/2d-day-night-cycle/" aria-current=page>昼と夜</a></li><li><a href="/ja/guide/unity/2d-fog-and-mist/">フォグと霧</a></li></ul><p class="label">影</p><ul><li><a href="/ja/guide/unity/2d-shadows-top-down/">2D スプライトの影</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ja/guide/unity/3d-models-to-2d-sprites/">3D モデルから 2D スプライトへ</a></li><li><a href="/ja/guide/unity/8-directional-sprites/">8 方向スプライト</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-day-night-cycle"><div class="reading"><div class="head"><nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/ja/guide/unity/">Unity 2D</a></li><li><a href="/ja/guide/unity/#lighting">ライティング</a></li><li aria-current="page">昼と夜</li></ol></nav><h1>Unity 2D の<wbr>昼夜サイクルの<wbr>作り方 (スクリプト付き)</h1><p class="lead">Unity 2D シーンの昼夜サイクルは、Global Light 2D の色をスクリプトで一日を通して変えて作ります。同じスクリプトで、夕暮れにランプを徐々に灯します。プロジェクトには 2D レンダラーを使うユニバーサルレンダーパイプライン (URP) が必要で、Unity の 2D テンプレートではこれが設定されています。</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/2d-day-night-cycle/first-four-hours-8d77a962.scene.798w.webp" srcset="/guide/unity/2d-day-night-cycle/first-four-hours-8d77a962.scene.798w.webp 798w, /guide/unity/2d-day-night-cycle/first-four-hours-8d77a962.scene.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="昼夜サイクルで、夜明けは薄暗いバラ色、正午は白、夕暮れは濃いオレンジ、真夜中は燃える火鉢のそばで濃い青に照らされた、石の床に立つ同じ騎士 4 体" fetchpriority="high" elementtiming="first"></div></div><figcaption>夜明け、正午、夕暮れ、真夜中。</figcaption></figure></div><nav class="onpage" aria-label="このページの内容"><details open><summary>このページの内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#unity-2d-day-night-cycle-with-a-global-light-2d">昼夜サイクルの作り方</a></li><li><a href="#make-it-look-like-night">夜らしい見た目</a></li><li><a href="#unity-2d-sunlight-what-a-global-light-2d-cannot-show">一方向から差す太陽光</a></li><li><a href="#unity-2d-cloud-shadows">雲の影</a></li><li><a href="#traps-in-a-2d-day-and-night-cycle">見た目がおかしいとき</a></li><li><a href="#unity-manual">Unity のマニュアル</a></li></ul></details></nav><article class="doc"><h2 id="unity-2d-day-night-cycle-with-a-global-light-2d">昼夜サイクルの<wbr>作り方</h2>
+<ol>
+<li><strong>ゲームオブジェクト &gt; ライト &gt; グローバルライト 2D</strong> (GameObject &gt; Light &gt; Global Light 2D) を選択するか、シーンにあるものを使います。このライトはすべてのスプライトを均等に照らします。</li>
+<li>ランプや火ごとに、同じメニューから <strong>2D スポットライト</strong> (Spot Light 2D) を追加します。</li>
+<li><code>DayCycle</code> という名前のスクリプトを作成して次のコードを書き、空のゲームオブジェクトに追加します。<pre tabindex="0" translate="no"><code>using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+public class DayCycle : MonoBehaviour
+{
+    public Light2D globalLight;
+    public Gradient lightColor;   // the same color at both ends
+    public AnimationCurve night;  // 1 at both ends, 0 by day
+    public Light2D[] lamps;
+    public float lampIntensity = 1f;
+    public float dayLengthSeconds = 600f;
+    public float time;            // 0 and 1 are midnight, 0.5 is noon
+
+    void Update()
+    {
+        time = Mathf.Repeat(time + Time.deltaTime / dayLengthSeconds, 1f);
+
+        globalLight.color = lightColor.Evaluate(time);
+        float lampLight = lampIntensity * night.Evaluate(time);
+        foreach (Light2D lamp in lamps)
+            lamp.intensity = lampLight;
+    }
+}</code></pre>
+</li>
+<li>グローバルライトを <strong>Global Light</strong> に、ランプを <strong>Lamps</strong> にドラッグします。<strong>Lamp Intensity</strong> には、夜のランプの明るさを設定します。</li>
+<li><strong>Light Color</strong> をクリックしてグラデーションを設定します。両端を濃い青、中央を白にし、日の出に当たる約 4 分の 1 の位置を淡いバラ色、日の入りに当たる 4 分の 3 の位置を濃いオレンジにします。グラデーションに置ける色は 8 色までです。</li>
+<li><strong>Night</strong> をクリックしてカーブを描きます。時間 0 と時間 1 で 1 に、朝から夕方までは 0 にします。</li>
+<li><strong>Day Length Seconds</strong> を 20 に設定し、Play ボタンを押して一日全体を確認します。そのあと、ゲームに必要な長さに設定します。<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/384"><img src="/guide/unity/2d-day-night-cycle/day-cycle-inspector-a62ab5fb.420w.webp" srcset="/guide/unity/2d-day-night-cycle/day-cycle-inspector-a62ab5fb.420w.webp 420w, /guide/unity/2d-day-night-cycle/day-cycle-inspector-a62ab5fb.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="192" alt="Global Light が設定済みで、Light Color が濃い青からバラ色、白、オレンジを経て濃い青に戻るグラデーション、Night が両端で高いカーブ、Lamps が 1 つ、Lamp Intensity が 3、Day Length Seconds が 20 の、インスペクターの Day Cycle コンポーネント" loading="lazy"><i class="ring" style="left:3.3333%;top:75.0000%;width:96.6667%;height:13.5417%"></i></div></div></figure>
+</li>
+</ol>
+<h2 id="make-it-look-like-night">夜らしい<wbr>見た<wbr>目</h2>
+<p><strong>窓や炎を明るく保つ。</strong> グローバルライトは、発光する窓も含め、照らされるスプライトをすべて暗くします。発光部分を別のスプライトとして描き、その Sprite Renderer の<strong>マテリアル</strong> (Material) を、2D ライトの影響を受けない <strong>Sprite-Unlit-Default</strong> に設定してください。</p>
+<p><strong>夜の色を抜く。</strong> カメラの<strong>ポストプロセス</strong> (Post Processing) をオンにし、<strong>ゲームオブジェクト &gt; ボリューム &gt; グローバルボリューム</strong> (GameObject &gt; Volume &gt; Global Volume) を選択してください。<strong>New</strong> をクリックし、続けて<strong>オーバーライドを追加</strong> (Add Override) をクリックして <strong>Post-processing &gt; Color Adjustments</strong> を選び、<strong>Saturation</strong> を下げてください。夕暮れにフェードインさせるには、スクリプトに <code>public UnityEngine.Rendering.Volume nightVolume;</code> を追加し、<code>Update</code> で <code>nightVolume.weight = night.Evaluate(time);</code> と設定してください。そのあと、Global Volume を <strong>Night Volume</strong> にドラッグしてください。暗さはグローバルライトに任せてください。<strong>Post Exposure</strong> と<strong>カラーフィルター</strong> (Color Filter) は、窓や炎まで暗くします。</p>
+<p><strong>発光にブルームを加える。</strong> 同じ Volume に <strong>Bloom</strong> オーバーライドを追加し、その<strong>強さ</strong> (Intensity) を上げてください。初期値は 0 です。ブルームは、<strong>しきい値</strong> (Threshold) より明るいピクセルにだけかかります。</p>
+<h2 id="unity-2d-sunlight-what-a-global-light-2d-cannot-show">一方<wbr>向から<wbr>差す太陽光</h2>
+<p>グローバルライトには方向がないため、正午と夕暮れの違いは色だけです。スプライトのどの面も明るくならず、影を落とすものもありません。</p>
+<ol>
+<li>各スプライトに法線マップを追加します。手順は <a href="/ja/guide/unity/2d-sprite-normal-maps/">Unity で 2D スプライトにノーマルマップを追加する方法</a>を参照してください。</li>
+<li>画面全体を覆う大きさの 2D スポットライトを追加し、<strong>法線マップ &gt; 品質</strong> (Normal Maps &gt; Quality) を<strong>高速</strong> (Fast) に設定します。</li>
+<li>スクリプトに <code>public Light2D sun;</code> と、2 つの <code>public Vector3</code> フィールド <code>sunrise</code> と <code>sunset</code> を追加し、<code>Update</code> に次の行を追加します。<pre tabindex="0" translate="no"><code>sun.transform.position = Vector3.Lerp(sunrise, sunset, Mathf.InverseLerp(0.25f, 0.75f, time));
+sun.intensity = 1f - night.Evaluate(time);</code></pre>
+</li>
+<li>ライトを <strong>Sun</strong> にドラッグします。<strong>Sunrise</strong> を画面の片側の位置に、<strong>Sunset</strong> を反対側の位置に設定します。</li>
+</ol>
+<p>Unity のサンプルゲーム Happy Harvest は、このようなライトで昼を照らしています。法線マップとこれほど大きなライトはどちらも GPU 時間を使うため、最も性能の低いデバイスでシーンをテストしてください。</p>
+<p>太陽による影には別の方法が必要です。それぞれの方法の比較は <a href="/ja/guide/unity/2d-shadows-top-down/">Unity 2D の見下ろしとサイドビューのゲームで影を落とす方法</a>を参照してください。</p>
+<p>有料の Asset Store パッケージ <a href="/guide/sunforge/ja/time-of-day/" hreflang="ja">Sun Forge</a> は、方向のある太陽でスプライトを照らします。太陽の高さと色は時刻という 1 つの値に従って変わり、夜は月がシーンを照らします。</p>
+<h2 id="unity-2d-cloud-shadows">雲の<wbr>影</h2>
+<p>雲でランプや発光するスプライトまで暗くしてよいかどうかで選んでください。</p>
+<p><strong>暗いオーバーレイ</strong>は、発光も含めて、その下にあるものをすべて暗くします。</p>
+<ol>
+<li>タイル状に繰り返せる柔らかな雲のテクスチャをインポートします。その<strong>ラップモード</strong> (Wrap Mode) を<strong>繰り返し</strong> (Repeat) に、<strong>メッシュタイプ</strong> (Mesh Type) を<strong>完全な矩形</strong> (Full Rect) に設定します。</li>
+<li>それを、地面より手前にソートされる Sprite Renderer に設定します。<strong>マテリアル</strong> (Material) を <strong>Sprite-Unlit-Default</strong> に、<strong>描画モード</strong> (Draw Mode) を<strong>タイル</strong> (Tiled) に、<strong>色</strong> (Color) を低いアルファの黒に設定します。</li>
+<li>画面の中央に置き、その<strong>サイズ</strong> (Size) を画面より 2 タイル分大きくします。スクリプトで動かします。<code>start</code> は最初の位置、<code>speed</code> は 1 秒あたりのユニット数、<code>tileWidth</code> はユニット単位の 1 タイルの幅です。<pre tabindex="0" translate="no"><code>transform.position = start + Vector3.right * Mathf.Repeat(Time.time * speed, tileWidth);</code></pre>
+</li>
+</ol>
+<p><strong>光を減算するライト</strong>は照らされるスプライトだけを暗くするため、窓や炎は明るいままです。</p>
+<ol>
+<li>2D レンダラーアセットを選択します。<strong>ライトブレンドスタイル</strong> (Light Blend Styles) で、使っていないスタイルの<strong>ブレンドモード</strong> (Blend Mode) を<strong>減法</strong> (Subtractive) に設定します。</li>
+<li><strong>ゲームオブジェクト &gt; ライト &gt; 2D スプライトライト</strong> (GameObject &gt; Light &gt; Sprite Light 2D) を選択して雲のスプライトを設定し、その<strong>ブレンド</strong> (Blending) セクションの<strong>ブレンドスタイル</strong> (Blend Style) をそのスタイルにします。</li>
+<li>同じ 1 行のスクリプトでライトを動かします。ここでの <code>tileWidth</code> は、ライトが最初の位置に戻るまでに移動する距離です。</li>
+</ol>
+<p>どちらの方法でも、夜には雲をフェードアウトさせてください。そうしないと、真夜中でも正午と同じくらい影が濃くなります。</p>
+<h2 id="traps-in-a-2d-day-and-night-cycle">見た<wbr>目が<wbr>おかしい<wbr>とき</h2>
+<h3 id="the-color-jumps-at-midnight">真夜中に<wbr>色が<wbr>急に<wbr>変わる</h3>
+<p>スクリプトの時間はそこで 1 から 0 に戻ります。グラデーションの両端を同じ色に、カーブの両端を同じ値にしてください。</p>
+<h3 id="a-glow-fades-at-night">夜に<wbr>窓や<wbr>炎が<wbr>暗くなる</h3>
+<p>グローバルライトが、ほかのものと一緒に窓や炎も暗くしています。窓や炎のスプライトの<strong>マテリアル</strong> (Material) を <strong>Sprite-Unlit-Default</strong> に設定し、<strong>Post Exposure</strong> と<strong>カラーフィルター</strong> (Color Filter) は元のままにしてください。</p>
+<h3 id="pale-walls-glow-by-day">昼間に<wbr>淡い色の<wbr>壁が<wbr>光る</h3>
+<p>壁がブルームのかかる明るさになっています。ブルームの<strong>しきい値</strong> (Threshold) を上げるか、<code>nightVolume.weight</code> で昼間は Volume をフェードアウトさせてください。</p>
+<h2 id="unity-manual">Unity の<wbr>マニュアル</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2dlight-properties">URP の Light 2D コンポーネントリファレンス</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/post-processing-and-full-screen-effects/urp/add-post-processing">URP でのポストプロセスの追加</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/post-processing-and-full-screen-effects/urp/effect-list/color-adjustments">URP の Color Adjustments Volume オーバーライドリファレンス</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/post-processing-and-full-screen-effects/urp/effect-list/bloom">URP のブルーム Volume オーバーライドリファレンス</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2drenderer-data-overview">URP の 2D レンダラーアセットリファレンス</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/ja/guide/unity/2d-fog-and-mist/"><span class="label">ライティング</span><b>フォグと霧</b><span>スクロールするスプライト、パーティクル、フルスクリーンパス、色味を付けたレイヤーと、覆いすぎるフォグの直し方。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ja/#top" aria-label="Sun Forge ホーム"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="フッター">
+<a href="/guide/sunforge/ja/" hreflang="ja">ガイド</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">購入</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ja/credits/">クレジット</a><span class="languages" role="group" aria-label="言語"><a href="/guide/unity/2d-day-night-cycle/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-day-night-cycle/" lang="ja" hreflang="ja" translate="no" aria-current=true>日本語</a><a href="/ko/guide/unity/2d-day-night-cycle/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-day-night-cycle/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ja/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

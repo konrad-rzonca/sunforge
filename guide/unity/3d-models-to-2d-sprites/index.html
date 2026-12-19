@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn a 3D model into 2D sprites, in Unity or Blender | Sun Forge</title>
+<meta name="description" content="Render an animated 3D model into 2D sprites: a Unity script that saves every frame and direction as PNG, the Blender settings, and how to animate them.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/unity/3d-models-to-2d-sprites/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/unity/3d-models-to-2d-sprites/">
+<meta property="og:title" content="Turn a 3D model into 2D sprites, in Unity or Blender | Sun Forge">
+<meta property="og:description" content="Render an animated 3D model into 2D sprites: a Unity script that saves every frame and direction as PNG, the Blender settings, and how to animate them.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-3d-models-to-2d-sprites.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A knight made from a 3D model as a 2D sprite, beside the same sprite&#x27;s normal map">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Turn a 3D model into 2D sprites, in Unity or Blender", "description": "Render an animated 3D model into 2D sprites: a Unity script that saves every frame and direction as PNG, the Blender settings, and how to animate them.", "image": "https://sunforgetools.com/assets/share/guide-unity-3d-models-to-2d-sprites.jpg", "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/unity/3d-models-to-2d-sprites/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "2.5D", "item": "https://sunforgetools.com/guide/unity/#2-5d"}, {"@type": "ListItem", "position": 3, "name": "3D models to 2D sprites", "item": "https://sunforgetools.com/guide/unity/3d-models-to-2d-sprites/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/3d-models-to-2d-sprites/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/3d-models-to-2d-sprites/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/3d-models-to-2d-sprites/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/3d-models-to-2d-sprites/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/3d-models-to-2d-sprites/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="Site">
+<a class="brand" href="/#top" aria-label="Sun Forge home">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">Features</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/#features">All features</a>
+<a href="/sprite-baker/">Sprite baker</a>
+<a href="/2d-lighting/">2D lighting</a>
+</div>
+</div>
+<a href="/guide/sunforge/en/">Guide</a>
+<button type="button" class="support" popovertarget="support-address">Support</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a><div class="languages" role="group" aria-label="Language"><a href="/guide/unity/3d-models-to-2d-sprites/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/3d-models-to-2d-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/3d-models-to-2d-sprites/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/3d-models-to-2d-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="Language"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/3d-models-to-2d-sprites/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/3d-models-to-2d-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/3d-models-to-2d-sprites/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/3d-models-to-2d-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="Parts of the guide"><a href="/guide/sunforge/en/"><span translate="no">Sun Forge</span></a><a href="/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>Search</span><input type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="Nothing matches." hidden></div></div><details open><summary>Contents</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="Contents"><ul><li><a href="/guide/unity/">Overview</a></li></ul><p class="label">Sprites</p><ul><li><a href="/guide/unity/slice-sprite-sheet/">Slice a sprite sheet</a></li></ul><p class="label">Lighting</p><ul><li><a href="/guide/unity/2d-lights-not-working/">2D lights not working</a></li><li><a href="/guide/unity/2d-sprite-normal-maps/">Sprite normal maps</a></li><li><a href="/guide/unity/2d-day-night-cycle/">Day and night</a></li><li><a href="/guide/unity/2d-fog-and-mist/">Fog and mist</a></li></ul><p class="label">Shadows</p><ul><li><a href="/guide/unity/2d-shadows-top-down/">Shadows for 2D sprites</a></li></ul><p class="label">2.5D</p><ul><li><a href="/guide/unity/3d-models-to-2d-sprites/" aria-current=page>3D models to 2D sprites</a></li><li><a href="/guide/unity/8-directional-sprites/">8-directional sprites</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-3d-models-to-2d-sprites"><div class="reading"><div class="head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/guide/unity/">Unity 2D</a></li><li><a href="/guide/unity/#2-5d">2.5D</a></li><li aria-current="page">3D models to 2D sprites</li></ol></nav><h1>Turn a 3D model into 2D sprites, in Unity or Blender</h1><p class="lead">A 2D sprite of a 3D model is a picture of the model on a transparent background. Put a camera in front of the model, save one picture for each frame of its animation, and play the pictures as a sprite animation. You can do all of it in Unity with the script below, or render the pictures in Blender.</p><figure class="pictured row"><img fetchpriority="high" elementtiming="first" src="/features/knight-view-00.webp" width="332" height="688" style="--w: 332; --h: 688" alt="A knight rendered from a 3D model as a 2D sprite, seen level from the side"><img src="/features/knight-view-30.webp" loading="lazy" width="332" height="684" style="--w: 332; --h: 684" alt="The same knight with the camera 30 degrees above him"><img src="/features/knight-view-60.webp" loading="lazy" width="332" height="508" style="--w: 332; --h: 508" alt="The same knight with the camera 60 degrees above him"><figcaption>Three sprites of one 3D model, with the camera level, 30 degrees and 60 degrees above it.</figcaption></figure></div><nav class="onpage" aria-label="On this page"><details open><summary>On this page</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#rendering-a-3d-model-to-sprites-in-unity">Render a 3D model to sprites in Unity</a></li><li><a href="#how-to-make-2d-sprites-from-3d-models-in-blender">Render a 3D model to sprites in Blender</a></li><li><a href="#animation-clips-and-an-animator-controller-from-the-frames">Play the pictures as an animation in Unity</a></li><li><a href="#the-traps">When the sprites look wrong</a></li><li><a href="#unity-manual">In Unity's manual</a></li></ul></details></nav><article class="doc"><h2 id="rendering-a-3d-model-to-sprites-in-unity">Render a 3D model to sprites in Unity</h2>
+<p>Any model with an animation clip works, such as one from Mixamo.</p>
+<ol>
+<li>Open a project made from a 3D template. In a 2D project, the model would come out in flat colors, because the 2D Renderer does not use 3D lights.</li>
+<li>Choose <strong>File &gt; New Scene</strong> and create the basic scene, which has a camera and a light. Put the model at position 0, 0, 0.</li>
+<li>Select the camera. Set <strong>Projection</strong> to <strong>Orthographic</strong>, and <strong>Size</strong> to a little more than half the model's height.</li>
+<li>Turn the camera to your game's view: <strong>Rotation</strong> X 0 for a side view, 30 for isometric, 60 for top-down. Move it until the model is in the middle of the picture.</li>
+<li>Leave <strong>Post Processing</strong> off on the camera. With it on, the background comes out opaque.</li>
+<li>Create a script named <code>FrameRenderer</code> with this code, and add it to the camera:
+<pre tabindex="0" translate="no"><code>using System.IO;
+using UnityEngine;
+
+public class FrameRenderer : MonoBehaviour
+{
+    public GameObject model;
+    public AnimationClip clip;
+    public string frameName = "walk";
+    public int directions = 1;
+    public int framesPerSecond = 12;
+    public int pixelsPerUnit = 64;
+
+    const int Samples = 4;  // each sprite pixel averages 4 by 4 camera pixels, for smooth edges
+
+    [ContextMenu("Render Frames")]
+    void RenderFrames()
+    {
+        var camera = GetComponent&lt;Camera&gt;();
+        int size = Mathf.RoundToInt(2 * camera.orthographicSize * pixelsPerUnit);
+        int large = size * Samples;
+        var target = new RenderTexture(large, large, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        var picture = new Texture2D(large, large, TextureFormat.RGBA32, false);
+        var frame = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        Directory.CreateDirectory("Assets/Frames");
+        camera.targetTexture = target;
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = Color.clear;
+
+        int count = Mathf.Max(1, Mathf.RoundToInt(clip.length * framesPerSecond));
+        for (int d = 0; d &lt; directions; d++)
+        for (int i = 0; i &lt; count; i++)
+        {
+            clip.SampleAnimation(model, (float)i / framesPerSecond);
+            // Direction 0 faces right. The next ones turn counterclockwise.
+            model.transform.rotation = Quaternion.Euler(0, 90 - d * 360f / directions, 0);
+            camera.Render();
+
+            RenderTexture.active = target;
+            picture.ReadPixels(new Rect(0, 0, large, large), 0, 0);
+            frame.SetPixels(Shrink(picture.GetPixels(), size));
+            File.WriteAllBytes($"Assets/Frames/{frameName}_{d}_{i:00}.png", frame.EncodeToPNG());
+        }
+        camera.targetTexture = null;
+        RenderTexture.active = null;
+    }
+
+    static Color[] Shrink(Color[] large, int size)
+    {
+        var small = new Color[size * size];
+        for (int p = 0; p &lt; large.Length; p++)
+            small[p / (size * Samples) / Samples * size + p % (size * Samples) / Samples] += large[p];
+        // Dividing by alpha keeps the soft edges from coming out dark.
+        for (int p = 0; p &lt; small.Length; p++)
+            if (small[p].a &gt; 0)
+                small[p] = new Color(small[p].r / small[p].a, small[p].g / small[p].a, small[p].b / small[p].a, small[p].a / (Samples * Samples));
+        return small;
+    }
+}</code></pre>
+</li>
+<li>Drag the model to <strong>Model</strong> and its animation clip to <strong>Clip</strong>. Set <strong>Directions</strong> to 1 for a side view, or to 8 for a character that walks every way.</li>
+<li>Right-click the component's header and choose <strong>Render Frames</strong>. Then press Ctrl+R (Cmd+R on a Mac) to see the pictures in <code>Assets/Frames</code>, named by direction and frame, such as <code>walk_0_00</code>.</li>
+</ol>
+<p>Run it once for each clip, with another <strong>Frame Name</strong>. Keep the camera's <strong>Size</strong> and position the same for all of them, with room for the widest pose, so that the character stays in place when the animation changes.</p>
+<h2 id="how-to-make-2d-sprites-from-3d-models-in-blender">Render a 3D model to sprites in Blender</h2>
+<ol>
+<li>Select the camera and set its type to Orthographic. Orthographic Scale sets how large the model is in the picture.</li>
+<li>In the render settings, turn on Transparent under Film.</li>
+<li>In the output settings, choose PNG and the color RGBA, which keeps the transparent background.</li>
+<li>Choose Render &gt; Render Animation. Blender saves one picture a frame.</li>
+<li>For another direction, turn the model, not the camera, so that the light keeps coming from the same side. Render again.</li>
+</ol>
+<h2 id="animation-clips-and-an-animator-controller-from-the-frames">Play the pictures as an animation in Unity</h2>
+<ol>
+<li>Copy the folder of pictures into your game's project, under <code>Assets</code>.</li>
+<li>Select them all. In the Inspector, set <strong>Texture Type</strong> to <strong>Sprite (2D and UI)</strong>, <strong>Sprite Mode</strong> to <strong>Single</strong>, and <strong>Pixels Per Unit</strong> to the value you rendered with. Click <strong>Apply</strong>.</li>
+<li>Select the pictures of one animation and one direction, and drag them together into the Scene view. Unity asks where to save the clip, and adds a GameObject that plays it at 12 frames a second.</li>
+<li>For the next animation, select that GameObject, open <strong>Window &gt; Animation &gt; Animation</strong>, click the clip's name under the playback buttons, and choose <strong>Create New Clip</strong>. Drag its sprites onto the timeline.</li>
+<li>A clip made this way plays at 60 frames a second. Open the menu at the right end of the timeline, turn on <strong>Show Sample Rate</strong> and set <strong>Samples</strong> to 12.</li>
+</ol>
+<p id="slicing-a-sprite-sheet-in-the-sprite-editor">If your pictures are in one sheet, slice it first: <a href="/guide/unity/slice-sprite-sheet/">How to slice a sprite sheet in Unity</a>. To show the right direction as the character turns, see <a href="/guide/unity/8-directional-sprites/">8-directional sprites in Unity: show the right one</a>.</p>
+<p><a href="/guide/sunforge/en/first-bake/">Sun Forge</a>, a paid Asset Store package, does all of this in one bake. It renders each animation of a model from 1 to 64 directions and writes the sprite sheets, a normal map beside each, the animation clips and a prefab that plays them. The three knights at the top of this page were baked with it.</p>
+<h2 id="the-traps">When the sprites look wrong</h2>
+<h3 id="pixels-per-unit">The sprites are blurry, or larger than other sprites</h3>
+<p>Use one <strong>Pixels Per Unit</strong> for every sprite in the game, and render with that value. The sprite is then as tall in the 2D scene as the model was in 3D. An imported picture larger than its <strong>Max Size</strong> is scaled down, so raise <strong>Max Size</strong> for a large sheet.</p>
+<h3 id="pivots-and-framing">The character jitters or slides</h3>
+<p>Every picture needs the same size, the same camera and the same pivot. Set the <strong>Pivot</strong> of all of them at the feet. In a sheet, slice by grid: the <strong>Automatic</strong> slice gives each frame a box and a pivot of its own.</p>
+<p>If the model walks out of the picture, its clip moves it forward. Download the Mixamo animation again with <strong>In Place</strong> turned on, or move the model back in each frame.</p>
+<h3 id="premultiplied-alpha-and-edge-halos">The edges are dark</h3>
+<p>A pixel on a soft edge is an average of the model and the clear background, which darkens its color, and Unity's sprite material darkens it a second time. The script divides by alpha to undo the first. For pictures from another source, turn on <strong>Alpha Is Transparency</strong> in the import settings, which fills the transparent pixels around the edge with the edge's color.</p>
+<h3 id="texture-size-and-atlas-packing">The pictures take too much memory</h3>
+<p>Three animations of 16 frames in 8 directions are 384 pictures. At 256 by 256 pixels they take 96 MiB uncompressed, and at half the Pixels Per Unit a quarter of that. Pack them with <strong>Assets &gt; Create &gt; 2D &gt; Sprite Atlas</strong>, which also lets Unity draw many of them in one call.</p>
+<h3 id="lighting-baked-into-the-color-or-normal-maps">The light does not change in the game</h3>
+<p>The light of the render is part of the picture. A knight lit from the left stays lit from the left beside a torch on his right. For light that changes, render the color under even light, and render a normal map of every frame with the same camera. <a href="/guide/unity/2d-sprite-normal-maps/">Add a normal map to a 2D sprite in Unity</a> shows how to add it.</p>
+<figure class="pictured bare"><img src="/features/knight-page-normal.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="The normal map of a knight sprite: each color is the direction that part of the surface faces"></figure>
+<h2 id="unity-manual">In Unity's manual</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/textures/render-texture/output-to-render-texture">Render a camera view to a Render Texture</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/script-reference/unityengine/animationclip/sampleanimation">AnimationClip.SampleAnimation</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/animation-section/animation-mecanim/animation-clips/animation-editor-guide/animeditor-creating-anew-animation-clip">Create a new Animation Clip</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/atlas/create-sprite-atlas">Create a sprite atlas</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/guide/unity/8-directional-sprites/"><span class="label">2.5D</span><b>8-directional sprites</b><span>The script that picks the sprite for a direction, the Animator setup, and what 4, 8 or 16 directions cost.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/#top" aria-label="Sun Forge home"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="Footer">
+<a href="/guide/sunforge/en/">Guide</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/credits/">Credits</a><span class="languages" role="group" aria-label="Language"><a href="/guide/unity/3d-models-to-2d-sprites/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/3d-models-to-2d-sprites/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/3d-models-to-2d-sprites/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/3d-models-to-2d-sprites/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/en/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

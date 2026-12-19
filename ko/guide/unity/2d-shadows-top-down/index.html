@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니티 2D 그림자: 탑다운과 사이드 뷰 게임 | Sun Forge</title>
+<meta name="description" content="유니티 2D 스프라이트에 그림자를 넣습니다. 벽과 Tilemap은 Shadow Caster 2D, 탑다운 캐릭터는 블롭 그림자나 기울인 사본으로 만들고, 안 보이는 그림자도 고칩니다.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/ko/guide/unity/2d-shadows-top-down/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/ko/guide/unity/2d-shadows-top-down/">
+<meta property="og:title" content="유니티 2D 그림자: 탑다운과 사이드 뷰 게임 | Sun Forge">
+<meta property="og:description" content="유니티 2D 스프라이트에 그림자를 넣습니다. 벽과 Tilemap은 Shadow Caster 2D, 탑다운 캐릭터는 블롭 그림자나 기울인 사본으로 만들고, 안 보이는 그림자도 고칩니다.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-shadows-top-down.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="돌바닥 위, 타오르는 화로 옆에 선 기사 두 컷. 왼쪽 기사는 그림자를 드리우지 않고, 오른쪽 기사는 Shadow Caster 2D가 있어 불 반대쪽으로 짙은 그림자가 퍼집니다.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "유니티 2D 그림자: 탑다운과 사이드 뷰 게임", "description": "유니티 2D 스프라이트에 그림자를 넣습니다. 벽과 Tilemap은 Shadow Caster 2D, 탑다운 캐릭터는 블롭 그림자나 기울인 사본으로 만들고, 안 보이는 그림자도 고칩니다.", "image": ["https://sunforgetools.com/assets/share/guide-unity-2d-shadows-top-down.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-shadows-top-down.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-shadows-top-down.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/ko/guide/unity/2d-shadows-top-down/", "inLanguage": "ko"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/ko/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "그림자", "item": "https://sunforgetools.com/ko/guide/unity/#shadows"}, {"@type": "ListItem", "position": 3, "name": "2D 스프라이트 그림자", "item": "https://sunforgetools.com/ko/guide/unity/2d-shadows-top-down/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-shadows-top-down/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-shadows-top-down/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-shadows-top-down/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-shadows-top-down/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-shadows-top-down/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="사이트 메뉴">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">기능</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/ko/#features">모든 기능</a>
+<a href="/ko/sprite-baker/">스프라이트 베이커</a>
+<a href="/ko/2d-lighting/">2D 조명</a>
+</div>
+</div>
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<button type="button" class="support" popovertarget="support-address">지원</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a><div class="languages" role="group" aria-label="언어"><a href="/guide/unity/2d-shadows-top-down/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-shadows-top-down/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-shadows-top-down/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/2d-shadows-top-down/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="언어"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-shadows-top-down/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-shadows-top-down/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-shadows-top-down/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/2d-shadows-top-down/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="가이드의 각 부분"><a href="/guide/sunforge/ko/" hreflang="ko"><span translate="no">Sun Forge</span></a><a href="/ko/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>검색</span><input type="search" placeholder="검색" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="일치하는 항목이 없습니다." hidden></div></div><details open><summary>목차</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="목차"><ul><li><a href="/ko/guide/unity/">개요</a></li></ul><p class="label">스프라이트</p><ul><li><a href="/ko/guide/unity/slice-sprite-sheet/">스프라이트 시트 자르기</a></li></ul><p class="label">조명</p><ul><li><a href="/ko/guide/unity/2d-lights-not-working/">작동하지 않는 2D 광원</a></li><li><a href="/ko/guide/unity/2d-sprite-normal-maps/">스프라이트 노멀 맵</a></li><li><a href="/ko/guide/unity/2d-day-night-cycle/">낮과 밤</a></li><li><a href="/ko/guide/unity/2d-fog-and-mist/">안개</a></li></ul><p class="label">그림자</p><ul><li><a href="/ko/guide/unity/2d-shadows-top-down/" aria-current=page>2D 스프라이트 그림자</a></li></ul><p class="label">2.5D</p><ul><li><a href="/ko/guide/unity/3d-models-to-2d-sprites/">3D 모델을 2D 스프라이트로</a></li><li><a href="/ko/guide/unity/8-directional-sprites/">8방향 스프라이트</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-shadows-top-down"><div class="reading"><div class="head"><nav class="crumbs" aria-label="이동 경로"><ol><li><a href="/ko/guide/unity/">Unity 2D</a></li><li><a href="/ko/guide/unity/#shadows">그림자</a></li><li aria-current="page">2D 스프라이트 그림자</li></ol></nav><h1>유니티 2D 그림자: 탑다운과 사이드 뷰 게임</h1><p class="lead">알맞은 그림자는 게임의 카메라가 어디에 있는지에 따라 다릅니다. 사이드 뷰나 바로 위에서 내려다보는 맵에는 Unity의 Shadow Caster 2D 컴포넌트를 쓰세요. 비스듬히 위에서 보는 캐릭터에는 발치의 지면에 그림자 스프라이트를 그리세요.</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/2d-shadows-top-down/first-shadow-caster-edda4b9b.scene.798w.webp" srcset="/guide/unity/2d-shadows-top-down/first-shadow-caster-edda4b9b.scene.798w.webp 798w, /guide/unity/2d-shadows-top-down/first-shadow-caster-edda4b9b.scene.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="돌바닥 위, 타오르는 화로 옆에 선 기사 두 컷. 왼쪽 기사는 그림자를 드리우지 않고, 오른쪽 기사는 Shadow Caster 2D가 있어 불 반대쪽으로 짙은 그림자가 퍼집니다." fetchpriority="high" elementtiming="first"></div></div><figcaption>Shadow Caster 2D가 없을 때와 있을 때.</figcaption></figure></div><nav class="onpage" aria-label="이 페이지의 내용"><details open><summary>이 페이지의 내용</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#unity-s-shadow-caster-2d-and-light-2d">Shadow Caster 2D: 광원의 빛을 막는 벽</a></li><li><a href="#a-blob-shadow-under-a-2d-sprite">발밑의 블롭 그림자</a></li><li><a href="#a-skewed-copy-as-a-sprite-cast-shadow">캐릭터 모양의 그림자: 기울인 사본</a></li><li><a href="#a-shadow-rendered-from-the-3d-model">3D 모델에서 렌더한 그림자</a></li><li><a href="#traps-with-2d-sprite-shadows">스프라이트 그림자가 어색해 보일 때</a></li><li><a href="#shadows-from-a-package">패키지로 만드는 그림자</a></li><li><a href="#unity-manual">Unity 매뉴얼</a></li></ul></details></nav><article class="doc"><div class="table" tabindex="0" role="group" aria-label="유니티 2D 그림자: 탑다운과 사이드 뷰 게임"><table id="two-kinds-of-2d-shadows">
+<thead><tr><th scope="col">게임</th><th scope="col">사용할 방법</th></tr></thead>
+<tbody>
+<tr><td>사이드 뷰, 또는 바로 위에서 내려다보는 맵</td><td><a href="#unity-s-shadow-caster-2d-and-light-2d">Shadow Caster 2D</a>: 광원의 빛을 막는 벽과 프롭</td></tr>
+<tr><td>비스듬히 위에서 보는 시점, 탑다운 또는 아이소메트릭</td><td><a href="#a-blob-shadow-under-a-2d-sprite">블롭</a>: 발밑의 부드럽고 어두운 타원</td></tr>
+<tr><td>같은 시점에 태양이 있는 경우</td><td><a href="#a-skewed-copy-as-a-sprite-cast-shadow">기울인 사본</a>: 같은 스프라이트를 어둡게 지면에 눕혀 한 번 더 그린 것</td></tr>
+<tr><td>3D 모델에서 렌더한 스프라이트</td><td><a href="#a-shadow-rendered-from-the-3d-model">모델에서 렌더한 그림자</a></td></tr>
+</tbody>
+</table></div>
+<figure class="captures"><div class="row row-3" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-shadows-top-down/way-shadow-caster-6880600c.scene.255w.webp" srcset="/guide/unity/2d-shadows-top-down/way-shadow-caster-6880600c.scene.255w.webp 255w, /guide/unity/2d-shadows-top-down/way-shadow-caster-6880600c.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="Shadow Caster 2D가 있는 기사. 그림자는 오른쪽 위로 뻗은 짙은 쐐기 모양입니다." loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-shadows-top-down/way-blob-ae5b789c.scene.255w.webp" srcset="/guide/unity/2d-shadows-top-down/way-blob-ae5b789c.scene.255w.webp 255w, /guide/unity/2d-shadows-top-down/way-blob-ae5b789c.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="부드럽고 어두운 타원 위에 선 기사. 타원은 두 발 너비보다 조금 넓습니다." loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-shadows-top-down/way-skewed-copy-216fc9ce.scene.255w.webp" srcset="/guide/unity/2d-shadows-top-down/way-skewed-copy-216fc9ce.scene.255w.webp 255w, /guide/unity/2d-shadows-top-down/way-skewed-copy-216fc9ce.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="기사와 그 사본. 어둡고 납작한 사본이 발에서 오른쪽 위로 바닥에 누워 있습니다." loading="lazy"></div></div></div><figcaption>같은 광원 아래의 Shadow Caster 2D, 블롭 그림자, 기울인 사본.</figcaption></figure>
+<h2 id="unity-s-shadow-caster-2d-and-light-2d">Shadow Caster 2D: 광원의 빛을 막는 벽</h2>
+<p>2D 렌더러를 쓰는 유니버설 렌더 파이프라인(URP)이 필요합니다. Unity의 2D 템플릿은 이를 미리 설정해 둡니다.</p>
+<ol>
+<li><strong>게임 오브젝트 &gt; 광원 &gt; 스폿 광원 2D</strong>(GameObject &gt; Light &gt; Spot Light 2D) 메뉴를 선택합니다. 이 광원의 <strong>그림자</strong>(Shadows) 체크박스가 켜져 있는지 확인합니다.<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/162"><img src="/guide/unity/2d-shadows-top-down/light-shadows-f9dd541b.420w.webp" srcset="/guide/unity/2d-shadows-top-down/light-shadows-f9dd541b.420w.webp 420w, /guide/unity/2d-shadows-top-down/light-shadows-f9dd541b.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="81" alt="인스펙터에 표시된 스폿 광원 2D의 그림자 섹션. 체크박스는 켜져 있고, 강도는 0.75, 부드러움은 0.3입니다." loading="lazy"><i class="ring" style="left:0.0000%;top:0.0000%;width:100.0000%;height:30.8642%"></i></div></div></figure>
+</li>
+<li>빛을 막을 스프라이트를 선택하고 <strong>컴포넌트 추가</strong>(Add Component) 버튼을 클릭해 <strong>Shadow Caster 2D</strong> 컴포넌트를 추가합니다. 스프라이트 뒤에 그림자가 나타납니다. 그림자의 모양은 스프라이트의 외곽선이며, 씬 뷰는 이 외곽선을 흰색으로 그립니다.</li>
+<li>광원에서 <strong>강도</strong>(Strength) 필드로 그림자가 얼마나 어두운지, <strong>부드러움</strong>(Softness) 필드로 가장자리가 얼마나 부드러운지 설정합니다. 예를 들어 어둡고 선명한 그림자에는 1과 0.1을 씁니다.</li>
+</ol>
+<p>그림자를 다른 모양으로 만들려면 <strong>캐스팅 소스</strong>(Casting Source) 필드를 <strong>Shape Editor</strong> 옵션으로 설정하고 <strong>Edit Shape</strong> 버튼을 클릭한 다음 점을 드래그하세요. 여러 스프라이트의 그림자를 합치려면 <strong>Composite Shadow Caster 2D</strong> 컴포넌트가 있는 게임 오브젝트 하나 아래에 그 스프라이트를 두세요.</p>
+<h3 id="shadow-caster-2d-on-a-tilemap">Tilemap에 쓰는 Shadow Caster 2D</h3>
+<p>먼저 Tilemap에 <strong>Tilemap Collider 2D</strong> 컴포넌트를 추가하고, 그다음 <strong>Shadow Caster 2D</strong> 컴포넌트를 추가하세요. 그러면 그림자 캐스터가 콜라이더에서 모양을 가져오고, 벽마다 자기 그림자를 드리웁니다. 콜라이더 없이 추가하면 맵 전체를 감싸는 큰 사각형 그림자 하나를 드리웁니다.</p>
+<p>Tilemap에 <strong>Composite Collider 2D</strong> 컴포넌트도 있다면, 그림자 캐스터의 <strong>캐스팅 소스</strong> 필드를 Composite Collider 2D로 설정하세요. Tilemap Collider 2D 컴포넌트가 자기 모양을 Composite Collider 2D에 넘기므로, Tilemap Collider 2D에 그대로 둔 그림자 캐스터는 아무 그림자도 드리우지 않습니다.</p>
+<h3 id="shadow-caster-2d-not-working">Shadow Caster 2D가 작동하지 않을 때</h3>
+<ul>
+<li>씬에 Global Light 2D만 있습니다. 이 타입은 그림자를 드리우지 않으므로 스폿 광원 2D, 자유형 광원 2D, 스프라이트 광원 2D 중 하나를 추가하세요.</li>
+<li>광원의 <strong>그림자</strong> 체크박스가 꺼져 있거나 <strong>강도</strong> 필드가 0입니다.</li>
+<li>광원이나 그림자 캐스터의 <strong>타겟 정렬 레이어</strong>(Target Sorting Layers) 필드에 지면의 정렬 레이어가 빠져 있습니다. 광원에서는 이 필드가 <strong>필터링</strong>(Filtering) 섹션에 있을 수 있습니다.</li>
+<li>지면에 Sprite-Lit-Default 머티리얼을 쓰지 않습니다. 2D 광원이 비추지 않는 스프라이트에는 그림자가 보이지 않습니다.</li>
+<li>스프라이트 자신에게도 그림자가 지기를 바라는 경우입니다. <strong>캐스팅 옵션</strong>(Casting Option) 필드를 <strong>Cast And Self Shadow</strong> 옵션으로 설정하세요.</li>
+</ul>
+<h3 id="send-every-shadow-the-same-way">햇빛처럼 모든 그림자를 같은 방향으로 드리우기</h3>
+<p>2D 광원의 그림자는 광원 반대쪽을 향하고 광원이 비추는 영역의 가장자리까지 뻗으므로, 태양의 그림자로는 어색해 보입니다. 광원의 <strong>그림자</strong> 섹션에 <strong>머티리얼</strong>(Material) 필드가 있으면, 머티리얼 하나로 그 광원의 모든 그림자에 같은 방향과 길이를 줄 수 있습니다.</p>
+<ol>
+<li>태양으로 쓸 <strong>자유형 광원 2D</strong>(Freeform Light 2D)를 추가합니다. 인스펙터에서 <strong>Edit Shape</strong> 버튼을 클릭합니다. <strong>자유형</strong>(Freeform) 섹션이 있다면 이 버튼은 그 섹션에 있습니다. 그다음 광원이 레벨 전체를 덮을 때까지 점을 드래그합니다.</li>
+<li><strong>편집 &gt; 프로젝트 설정 &gt; 그래픽스</strong>(Edit &gt; Project Settings &gt; Graphics) 창을 엽니다. <strong>Pipeline Specific Settings &gt; URP</strong> 아래에서 <strong>2D Shadow Geometry</strong> 섹션을 찾아 <strong>Geometry Version</strong> 필드를 <strong>Enhanced</strong> 옵션으로 설정합니다. Unity가 프로젝트의 2D 그림자를 다시 만들므로, 기존 그림자가 여전히 제대로 보이는지 확인합니다.</li>
+<li><strong>에셋 &gt; 생성 &gt; 셰이더 그래프 &gt; URP &gt; Shadow2D Shader Graph</strong>(Assets &gt; Create &gt; Shader Graph &gt; URP &gt; Shadow2D Shader Graph) 메뉴를 선택하고 그래프를 엽니다.</li>
+<li><strong>Shadow Displacement</strong> 블록에 그림자가 오른쪽과 위쪽으로 뻗는 거리를 유닛 단위로 입력합니다. 예를 들어 X 2.5, Y -1.5 값은 그림자를 오른쪽 아래로 보냅니다. 그래프를 저장합니다.</li>
+<li>그래프를 광원의 <strong>머티리얼</strong> 필드로 드래그합니다.</li>
+</ol>
+<p>광원에 <strong>머티리얼</strong>(Material) 필드가 없다면, 아래의 블롭 그림자, 기울인 사본, 3D 모델에서 렌더한 그림자 중 하나를 쓰세요.</p>
+<p>비스듬히 보이는 캐릭터라면 그림자 캐스터의 모양을 발 주위에만 그리세요. 그러지 않으면 그림자가 머리에서 시작합니다.</p>
+<h2 id="a-blob-shadow-under-a-2d-sprite">발밑의 블롭 그림자</h2>
+<ol>
+<li>투명한 배경에 부드러운 흰색 타원을 그린 텍스처를 만들고, 스프라이트로 임포트합니다.</li>
+<li>이 스프라이트를 캐릭터의 자식으로 발 위치에 추가합니다.</li>
+<li><strong>컬러</strong>(Color) 필드를 알파가 0.8 정도인 검은색으로 설정하고, 캐릭터보다 뒤에 오도록 정렬합니다.</li>
+</ol>
+<p>블롭은 어떤 스프라이트, 어떤 애니메이션에도 쓸 수 있습니다. 캐릭터가 서 있는 위치는 보여 주지만, 캐릭터의 모양이나 태양의 위치는 보여 주지 않습니다.</p>
+<h2 id="a-skewed-copy-as-a-sprite-cast-shadow">캐릭터 모양의 그림자: 기울인 사본</h2>
+<p>캐릭터의 스프라이트를 어둡고 납작하게, 기울여서 한 번 더 그리세요. Transform 컴포넌트에는 기울이기 설정이 없지만, 회전한 게임 오브젝트 두 개 사이에 납작한 스케일을 끼우면 기울어진 모양이 됩니다.</p>
+<ol>
+<li>캐릭터 스프라이트의 <strong>피벗</strong>(Pivot) 필드를 발 위치로 설정합니다.</li>
+<li>캐릭터 위치에 이름이 <code>Shadow</code>인 빈 자식 게임 오브젝트를 추가합니다. 그 <strong>회전</strong>(Rotation) 필드의 Z를 13으로, <strong>스케일</strong>(Scale) 필드를 X 1.14, Y 0.44로 설정합니다.</li>
+<li><code>Shadow</code> 게임 오브젝트 아래에 <strong>Sprite Renderer</strong> 컴포넌트와 캐릭터의 스프라이트가 있는 게임 오브젝트를 추가합니다. 그 <strong>회전</strong> 필드의 Z를 -32로, <strong>컬러</strong>(Color) 필드를 알파가 절반 정도인 검은색으로, <strong>레이어 순서</strong>(Order in Layer) 필드를 캐릭터보다 낮은 값으로 설정합니다. 이제 그림자가 캐릭터 키의 절반 높이로 오른쪽 위에 놓입니다.</li>
+<li>그림자를 오른쪽 아래에 두려면 <code>Shadow</code> 게임 오브젝트의 회전 Z를 -13으로, 스케일 Y를 -0.44로 설정합니다. 어느 그림자든 왼쪽으로 돌리려면 두 회전 값의 부호를 모두 바꿉니다.</li>
+<li>캐릭터에 애니메이션이 있다면, 사본이 같은 프레임을 보여 주도록 캐릭터에 이 스크립트를 추가합니다:<pre tabindex="0" translate="no"><code>using UnityEngine;
+
+public class SpriteShadow : MonoBehaviour
+{
+    public SpriteRenderer body;
+    public SpriteRenderer shadow;
+
+    void LateUpdate()
+    {
+        shadow.sprite = body.sprite;
+        shadow.flipX = body.flipX;
+    }
+}</code></pre>
+<p>그다음 캐릭터를 <strong>Body</strong> 필드로, 사본을 <strong>Shadow</strong> 필드로 드래그하세요.</p>
+</li>
+</ol>
+<p>사본은 태양이 아니라 카메라가 보는 캐릭터의 모습을 보여 줍니다. 태양이 대략 카메라 뒤나 앞에 있을 때는 자연스럽게 보이지만, 태양이 옆으로 갈수록 덜 자연스럽습니다.</p>
+<h2 id="a-shadow-rendered-from-the-3d-model">3D 모델에서 렌더한 그림자</h2>
+<p>스프라이트가 3D 모델을 렌더한 것이라면 그림자도 모델에서 렌더하세요. 그러면 그림자의 외곽선이 태양이 보는 모습과 같아집니다.</p>
+<ol>
+<li>블렌더에서 지면 평면을 추가하고 <strong>Object Properties &gt; Visibility &gt; Shadow Catcher</strong> 체크박스를 켭니다. 그러면 Cycles 엔진으로 렌더할 때 평면에 그림자만 보입니다.</li>
+<li>캐릭터를 선택하고 <strong>Object Properties &gt; Visibility &gt; Ray Visibility</strong> 아래의 <strong>Camera</strong> 체크박스를 끕니다. 카메라에는 캐릭터가 보이지 않지만 그림자는 남습니다.</li>
+<li>렌더 설정에서 <strong>Film</strong> 아래의 <strong>Transparent</strong> 체크박스를 켭니다. 캐릭터를 렌더한 것과 프레임마다 똑같이 그림자를 렌더합니다.</li>
+<li>Unity에서 캐릭터 아래의 두 번째 Sprite Renderer 컴포넌트에 그림자 프레임을 표시합니다.</li>
+</ol>
+<p>이 방법은 이미지 수가 두 배가 되고, 렌더한 뒤에는 태양의 방향이 고정됩니다. 방향이 여러 개인 캐릭터라면 모델을 돌리고 태양은 고정하세요. 캐릭터 자체를 렌더하는 단계는 <a href="/ko/guide/unity/3d-models-to-2d-sprites/">유니티나 블렌더에서 3D 모델을 2D 스프라이트로 변환하기</a>에 있습니다.</p>
+<p>유료 에셋 스토어 패키지인 <a href="/ko/sprite-baker/">Sun Forge</a>는 모델에서 베이크하는 스프라이트마다 이 그림자를 함께 렌더합니다.</p>
+<h2 id="traps-with-2d-sprite-shadows">스프라이트 그림자가 어색해 보일 때</h2>
+<h3 id="a-shadow-covers-another-character-s-feet">다른 캐릭터의 발을 덮는 그림자</h3>
+<p>그림자가 캐릭터와 같은 정렬 레이어에 있습니다. <strong>편집 &gt; 프로젝트 설정 &gt; 태그와 레이어</strong>(Edit &gt; Project Settings &gt; Tags and Layers) 창을 열고, 지면 레이어와 캐릭터 레이어 사이에 그림자용 정렬 레이어를 추가한 다음, 모든 그림자 스프라이트를 그 레이어에 두세요.</p>
+<h3 id="the-ground-is-darker-where-two-shadows-overlap">두 그림자가 겹치는 곳에서 더 어두워지는 지면</h3>
+<p>그림자 스프라이트는 저마다 아래에 있는 것을 어둡게 합니다. 그림자의 모든 픽셀을 한 번씩만 그리려면, ShaderLab의 <code>Stencil</code> 명령을 쓰는 직접 만든 그림자 셰이더가 필요합니다.</p>
+<h3 id="the-shadows-do-not-match-the-light">빛과 맞지 않는 그림자</h3>
+<p>모든 그림자는 같은 방향을 향해야 하며, 스프라이트를 밝게 칠한 쪽의 반대쪽을 향해야 합니다. 모든 사본의 각도를 한곳에서 설정하고, 모든 모델을 하나의 태양 아래에서 렌더하세요.</p>
+<h3 id="a-character-stays-bright-in-another-s-shadow">나무 그림자 속에서도 밝은 캐릭터</h3>
+<p>그림자 스프라이트는 캐릭터 아래에 놓이므로 지면만 어둡게 합니다. 캐릭터가 그 자리에 서 있는 동안 캐릭터의 Sprite Renderer 컴포넌트에서 <strong>컬러</strong>(Color) 필드를 어둡게 하세요. Shadow Caster 2D 컴포넌트의 그림자에는 이런 처리가 필요 없습니다. 그 그림자는 <strong>타겟 정렬 레이어</strong>(Target Sorting Layers) 필드에 있는 레이어에서 빛을 받는 모든 스프라이트에 드리우며, 캐릭터도 예외가 아닙니다.</p>
+<h2 id="shadows-from-a-package">패키지로 만드는 그림자</h2>
+<figure class="pictured"><a href="/guide/sunforge/ko/shadows/" hreflang="ko"><img sizes="(max-width: 860px) min(100vw - 2 * clamp(20px, 3.4vw, 56px)), (max-width: 1347px) min(800px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px)), min(800px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px)" src="/features/ruins-shadows.webp" srcset="/features/ruins-shadows.768w.webp 768w, /features/ruins-shadows.960w.webp 960w, /features/ruins-shadows.1024w.webp 1024w, /features/ruins-shadows.1440w.webp 1440w, /features/ruins-shadows.webp 1920w" loading="lazy" width="1920" height="1280" style="--w: 1920; --h: 1280" alt="돌바닥을 가로지르는 긴 그림자. 그림자 안에 선 기사의 다리 위로 드리웁니다."></a><figcaption>Sun Forge가 드리운 그림자: 긴 그림자가 바닥을 가로질러 기사의 다리를 덮습니다.</figcaption></figure>
+<p>탑다운 씬이나 아이소메트릭 씬에서 <a href="/guide/sunforge/ko/shadows/" hreflang="ko">Sun Forge</a>의 조명은 각 스프라이트의 그림자를 지면에 드리우고, 그 그림자 안에 선 스프라이트 위에도 드리웁니다. 그림자가 겹쳐도 그림자 하나일 때보다 어두워지지 않습니다.</p>
+<h2 id="unity-manual">Unity 매뉴얼</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2d-shadows/2dshadows">URP에서 2D 광원으로 그림자 추가</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2d-shadows/shadow-caster2d">Shadow Caster 2D 컴포넌트 레퍼런스</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2d-shadows/2d-shadow-custom-material">2D 그림자용 커스텀 머티리얼 생성</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sort-sprites/2d-renderer-sorting">2D 게임 오브젝트의 정렬 순서 변경</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/ko/guide/unity/3d-models-to-2d-sprites/"><span class="label">2.5D</span><b>3D 모델을 2D 스프라이트로</b><span>3D 모델의 모든 프레임과 방향을 PNG로 저장하는 스크립트, 블렌더 설정, 스프라이트 애니메이션을 만드는 방법을 다룹니다.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/ko/#top" aria-label="Sun Forge 홈"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="바닥글">
+<a href="/guide/sunforge/ko/" hreflang="ko">가이드</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">구매</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/ko/credits/">크레딧</a><span class="languages" role="group" aria-label="언어"><a href="/guide/unity/2d-shadows-top-down/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/2d-shadows-top-down/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-shadows-top-down/" lang="ko" hreflang="ko" translate="no" aria-current=true>한국어</a><a href="/zh-hans/guide/unity/2d-shadows-top-down/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/ko/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

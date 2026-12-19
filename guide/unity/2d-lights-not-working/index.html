@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 2D lights not working: what to check | Sun Forge</title>
+<meta name="description" content="Find why a Unity Light 2D is grayed out, does not affect a sprite, turns the scene black or is missing in a build, and change the setting that fixes it.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/unity/2d-lights-not-working/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/unity/2d-lights-not-working/">
+<meta property="og:title" content="Unity 2D lights not working: what to check | Sun Forge">
+<meta property="og:description" content="Find why a Unity Light 2D is grayed out, does not affect a sprite, turns the scene black or is missing in a build, and change the setting that fixes it.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-lights-not-working.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A knight on a stone floor twice: on the left the 2D lights leave him evenly lit, and on the right a burning brazier beside him lights his near side warm and leaves his far side dark">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity 2D lights not working: what to check", "description": "Find why a Unity Light 2D is grayed out, does not affect a sprite, turns the scene black or is missing in a build, and change the setting that fixes it.", "image": ["https://sunforgetools.com/assets/share/guide-unity-2d-lights-not-working.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-lights-not-working.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-lights-not-working.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/unity/2d-lights-not-working/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "Lighting", "item": "https://sunforgetools.com/guide/unity/#lighting"}, {"@type": "ListItem", "position": 3, "name": "2D lights not working", "item": "https://sunforgetools.com/guide/unity/2d-lights-not-working/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-lights-not-working/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-lights-not-working/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-lights-not-working/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-lights-not-working/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-lights-not-working/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="Site">
+<a class="brand" href="/#top" aria-label="Sun Forge home">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">Features</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/#features">All features</a>
+<a href="/sprite-baker/">Sprite baker</a>
+<a href="/2d-lighting/">2D lighting</a>
+</div>
+</div>
+<a href="/guide/sunforge/en/">Guide</a>
+<button type="button" class="support" popovertarget="support-address">Support</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a><div class="languages" role="group" aria-label="Language"><a href="/guide/unity/2d-lights-not-working/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-lights-not-working/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-lights-not-working/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-lights-not-working/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="Language"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-lights-not-working/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-lights-not-working/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-lights-not-working/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-lights-not-working/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="Parts of the guide"><a href="/guide/sunforge/en/"><span translate="no">Sun Forge</span></a><a href="/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>Search</span><input type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="Nothing matches." hidden></div></div><details open><summary>Contents</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="Contents"><ul><li><a href="/guide/unity/">Overview</a></li></ul><p class="label">Sprites</p><ul><li><a href="/guide/unity/slice-sprite-sheet/">Slice a sprite sheet</a></li></ul><p class="label">Lighting</p><ul><li><a href="/guide/unity/2d-lights-not-working/" aria-current=page>2D lights not working</a></li><li><a href="/guide/unity/2d-sprite-normal-maps/">Sprite normal maps</a></li><li><a href="/guide/unity/2d-day-night-cycle/">Day and night</a></li><li><a href="/guide/unity/2d-fog-and-mist/">Fog and mist</a></li></ul><p class="label">Shadows</p><ul><li><a href="/guide/unity/2d-shadows-top-down/">Shadows for 2D sprites</a></li></ul><p class="label">2.5D</p><ul><li><a href="/guide/unity/3d-models-to-2d-sprites/">3D models to 2D sprites</a></li><li><a href="/guide/unity/8-directional-sprites/">8-directional sprites</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-lights-not-working"><div class="reading"><div class="head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/guide/unity/">Unity 2D</a></li><li><a href="/guide/unity/#lighting">Lighting</a></li><li aria-current="page">2D lights not working</li></ol></nav><h1>Unity 2D lights not working: what to check</h1><p class="lead">A Light 2D needs three things: a project that uses the 2D Renderer of the Universal Render Pipeline (URP), a sprite whose material is Sprite-Lit-Default, and the sprite's sorting layer in the light's <strong>Target Sorting Layers</strong>. Find what you see in the table and go to its fix.</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/2d-lights-not-working/first-unlit-lit-05add133.scene.798w.webp" srcset="/guide/unity/2d-lights-not-working/first-unlit-lit-05add133.scene.798w.webp 798w, /guide/unity/2d-lights-not-working/first-unlit-lit-05add133.scene.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="A knight on a stone floor twice: on the left the 2D lights leave him evenly lit, and on the right a burning brazier beside him lights his near side warm and leaves his far side dark" fetchpriority="high" elementtiming="first"></div></div><figcaption>Sprite-Unlit-Default, then Sprite-Lit-Default.</figcaption></figure></div><nav class="onpage" aria-label="On this page"><details open><summary>On this page</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#unity-2d-lights-grayed-out-in-the-menu">Unity 2D lights are grayed out in the menu</a></li><li><a href="#unity-2d-light-not-affecting-a-sprite">A 2D light does not affect a sprite</a></li><li><a href="#the-light-s-target-sorting-layers-leave-the-sprite-out">The light reaches some sprites and not others</a></li><li><a href="#everything-outside-the-light-is-black">Everything outside the light is black</a></li><li><a href="#unity-light-2d-not-showing-blend-style-and-intensity">A Light 2D does not show, or hardly shows</a></li><li><a href="#unity-2d-normal-map-not-working">A 2D normal map does not work</a></li><li><a href="#lights-show-in-the-game-view-but-not-in-the-scene-view">Lights show in the Game view but not in the Scene view</a></li><li><a href="#unity-light-2d-not-showing-in-a-build">2D lights do not show in a build</a></li><li><a href="#unity-manual">In Unity's manual</a></li></ul></details></nav><article class="doc"><div class="table" tabindex="0" role="group" aria-label="Unity 2D lights not working: what to check"><table>
+<thead><tr><th scope="col">What you see</th><th scope="col">What to change</th></tr></thead>
+<tbody>
+<tr><td>The 2D lights are grayed out in the menu</td><td><a href="#unity-2d-lights-grayed-out-in-the-menu">The project's renderer</a></td></tr>
+<tr><td>A sprite stays at full brightness whatever the lights do</td><td><a href="#unity-2d-light-not-affecting-a-sprite">The sprite's material</a></td></tr>
+<tr><td>A light reaches some sprites and not others</td><td><a href="#the-light-s-target-sorting-layers-leave-the-sprite-out">The light's Target Sorting Layers</a></td></tr>
+<tr><td>Everything outside the light is black</td><td><a href="#everything-outside-the-light-is-black">Add a Global Light 2D</a></td></tr>
+<tr><td>The light hardly shows</td><td><a href="#unity-light-2d-not-showing-blend-style-and-intensity">The Global Light 2D's Intensity</a></td></tr>
+<tr><td>The sprite is lit, but its normal map does nothing</td><td><a href="#unity-2d-normal-map-not-working">The light's Normal Maps setting</a></td></tr>
+<tr><td>The lights show in the Game view only</td><td><a href="#lights-show-in-the-game-view-but-not-in-the-scene-view">The Scene view's lighting switch</a></td></tr>
+<tr><td>The lights work in the editor and not in a build</td><td><a href="#unity-light-2d-not-showing-in-a-build">The quality level of the build</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="unity-2d-lights-grayed-out-in-the-menu">Unity 2D lights are grayed out in the menu</h2>
+<p>The project does not use the 2D Renderer. A Light 2D that is already in the scene then says "2D renderer data must be assigned to your universal render pipeline asset or camera."</p>
+<ol>
+<li>Choose <strong>Assets &gt; Create &gt; Rendering &gt; URP Asset (with 2D Renderer)</strong>. Unity creates a URP Asset and a 2D Renderer asset.</li>
+<li>Open <strong>Edit &gt; Project Settings &gt; Graphics</strong> and set <strong>Default Render Pipeline</strong> to the new URP Asset.</li>
+<li id="a-quality-level-names-another-urp-asset">Open <strong>Edit &gt; Project Settings &gt; Quality</strong> and click each level in turn. Where <strong>Render Pipeline Asset</strong> names another asset, set it to the new one. Unity uses that asset instead of the one in Graphics while the level is active.</li>
+</ol>
+<p>To keep the URP Asset you have, choose <strong>Assets &gt; Create &gt; Rendering &gt; URP 2D Renderer</strong>, add the new renderer to the asset's <strong>Renderer List</strong> and click <strong>Set Default</strong> beside it.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/364"><img src="/guide/unity/2d-lights-not-working/urp-asset-renderer-6463bc0e.420w.webp" srcset="/guide/unity/2d-lights-not-working/urp-asset-renderer-6463bc0e.420w.webp 420w, /guide/unity/2d-lights-not-working/urp-asset-renderer-6463bc0e.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(420px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="420" height="182" alt="The URP Asset in the Inspector, whose Renderer List holds Renderer2D (Renderer 2D Data)" loading="lazy"><i class="ring" style="left:8.3333%;top:57.6923%;width:90.2381%;height:14.2857%"></i></div></div><figcaption>The URP Asset of Unity's 2D template.</figcaption></figure>
+<h2 id="unity-2d-light-not-affecting-a-sprite">A 2D light does not affect a sprite</h2>
+<p>Select the sprite and set <strong>Material</strong> on its Sprite Renderer to <strong>Sprite-Lit-Default</strong>. 2D lights do not light Sprite-Unlit-Default, or materials from the Built-In Render Pipeline, such as Sprites-Default, which sprites made before a move to URP still have.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/390"><img src="/guide/unity/2d-lights-not-working/sprite-material-9b258546.420w.webp" srcset="/guide/unity/2d-lights-not-working/sprite-material-9b258546.420w.webp 420w, /guide/unity/2d-lights-not-working/sprite-material-9b258546.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(420px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="420" height="195" alt="A Sprite Renderer in the Inspector, with Material set to Sprite-Lit-Default" loading="lazy"><i class="ring" style="left:3.3333%;top:87.6923%;width:96.6667%;height:12.3077%"></i></div></div></figure>
+<p>To change a whole project, back it up and open <strong>Window &gt; Rendering &gt; Render Pipeline Converter</strong>. Set <strong>Target Pipeline</strong> to <strong>Universal Render Pipeline (2D Renderer)</strong>, select <strong>Material Reference Converter</strong> and <strong>Material Shader Converter</strong>, and click <strong>Scan</strong>, then <strong>Convert Assets</strong>. If the window has no Target Pipeline, pick <strong>2D Converters &gt; Built-in to 2D URP Material Upgrader</strong>, tick <strong>Material and Material Reference Upgrade</strong>, and click <strong>Initialize Converters</strong>, then <strong>Convert Assets</strong>.</p>
+<p>For a shader of your own, start from <strong>Assets &gt; Create &gt; Shader Graph &gt; URP &gt; Sprite Lit Shader Graph</strong>.</p>
+<h2 id="the-light-s-target-sorting-layers-leave-the-sprite-out">The light reaches some sprites and not others</h2>
+<p>A Light 2D lights only the sorting layers in its <strong>Target Sorting Layers</strong>. Look up <strong>Sorting Layer</strong> on the sprite's Sprite Renderer, then select the light and add that layer. If you see no <strong>Target Sorting Layers</strong>, open the section named <strong>Filtering</strong>.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/298"><img src="/guide/unity/2d-lights-not-working/light-target-sorting-layers-62aa6a40.420w.webp" srcset="/guide/unity/2d-lights-not-working/light-target-sorting-layers-62aa6a40.420w.webp 420w, /guide/unity/2d-lights-not-working/light-target-sorting-layers-62aa6a40.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(420px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="420" height="149" alt="A Spot Light 2D in the Inspector, with Target Sorting Layers set to Default, the one sorting layer of a new project" loading="lazy"><i class="ring" style="left:3.3333%;top:83.8926%;width:96.6667%;height:16.1074%"></i></div></div></figure>
+<p>A new light targets every layer. A light in a scene or prefab that was closed when you added a sorting layer does not get the new one.</p>
+<p>The light's Z position does not matter. A 2D light lights a sprite at any distance in front of or behind it.</p>
+<h2 id="everything-outside-the-light-is-black">Everything outside the light is black</h2>
+<p>Choose <strong>GameObject &gt; Light &gt; Global Light 2D</strong>, and set its <strong>Color</strong> and <strong>Intensity</strong> to how the scene should look away from the other lights.</p>
+<p>With no Light 2D in the scene, Unity draws sprites in their own colors. From the first light on, a sprite shows only the light that reaches it.</p>
+<p>If the Console says "More than one global light on layer", delete one of the two, or give each its own <strong>Target Sorting Layers</strong>. Unity allows one global light per sorting layer and blend style.</p>
+<h2 id="unity-light-2d-not-showing-blend-style-and-intensity">A Light 2D does not show, or hardly shows</h2>
+<p>Lower the <strong>Intensity</strong> of the Global Light 2D, for example to 0.3. At 1 and white it already shows each sprite in its full colors, and another light has little to add.</p>
+<p>Then select the Light 2D, open its <strong>Blending</strong> section and check <strong>Blend Style</strong>. <strong>Multiply with Mask (R)</strong> and <strong>Additive with Mask (R)</strong> light only the red parts of a sprite's mask map. To light the whole sprite, choose <strong>Multiply</strong> or <strong>Additive</strong>.</p>
+<h2 id="unity-2d-normal-map-not-working">A 2D normal map does not work</h2>
+<p>Select the light, open <strong>Normal Maps</strong> and set <strong>Quality</strong> to <strong>Fast</strong>. A new light has it at <strong>Disabled</strong>. A Global Light 2D has no such setting, so the scene also needs a Spot, Freeform or Sprite light.</p>
+<p>If the sprite stays flat, the map may have the wrong name or import setting. <a href="/guide/unity/2d-sprite-normal-maps/#why-a-unity-sprite-normal-map-does-not-work">Add a normal map to a 2D sprite in Unity</a> goes through the causes.</p>
+<h2 id="lights-show-in-the-game-view-but-not-in-the-scene-view">Lights show in the Game view but not in the Scene view</h2>
+<p>Click the lightbulb in the Scene view's toolbar. While it is off, the Scene view draws sprites without your lights. The Game view and builds do not use it.</p>
+<h2 id="unity-light-2d-not-showing-in-a-build">2D lights do not show in a build</h2>
+<p>The build may use another quality level than the editor, with another URP Asset.</p>
+<ol>
+<li>Open <strong>Edit &gt; Project Settings &gt; Quality</strong>. For every level whose checkbox is on in your platform's column, check that <strong>Render Pipeline Asset</strong> is empty or names an asset with the 2D Renderer.</li>
+<li>If you use a build profile that has Graphics settings of its own, check the render pipeline asset there too.</li>
+<li>If only the lights that the game creates as it runs are wrong, such as one in a prefab, open <strong>Edit &gt; Project Settings &gt; Graphics</strong>, find <strong>Strip 2D Unused Variants</strong> under <strong>Pipeline Specific Settings &gt; URP &gt; Additional Shader Stripping Settings</strong> and turn it off. With it on, a build keeps only what the lights in its scenes need. Some Unity versions have no such setting.</li>
+<li>If the cause is none of these, open <strong>Edit &gt; Project Settings &gt; Player</strong>, turn on <strong>Strict shader variant matching</strong> under <strong>Other Settings</strong>, and build again. The game's log then names each shader variant that the build lacks.</li>
+</ol>
+<h2 id="unity-manual">In Unity's manual</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2d-light-properties-explained">Create a 2D light in URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2dlight-properties">Light 2D component reference for URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/prep-shader">Make a GameObject compatible with 2D lights in URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-game-development/urp-2d-convert-assets">Convert 2D assets from the Built-In Render Pipeline to URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/render-pipelines/choose-a-render-pipeline/srp-setting-render-pipeline-asset">Change or detect the active render pipeline</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/guide/unity/2d-sprite-normal-maps/"><span class="label">Lighting</span><b>Sprite normal maps</b><span>Add a normal map to a sprite so 2D lights shade its form, and what to check when it stays flat.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/#top" aria-label="Sun Forge home"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="Footer">
+<a href="/guide/sunforge/en/">Guide</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/credits/">Credits</a><span class="languages" role="group" aria-label="Language"><a href="/guide/unity/2d-lights-not-working/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-lights-not-working/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-lights-not-working/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-lights-not-working/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/en/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

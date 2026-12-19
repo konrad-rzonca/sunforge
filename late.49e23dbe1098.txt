@@ -1,0 +1,4 @@
+<img src="/features/knight-page-normal.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="기사의 노멀 맵">
+<img src="/features/knight-page-mask.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="기사의 마스크 텍스처">
+<img src="/features/knight-page-geometry-texture.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="기사의 지오메트리 텍스처">
+<img src="/features/knight-page-emission.webp" loading="lazy" width="410" height="870" style="--w: 410; --h: 870" alt="기사의 이미션 텍스처: 발광하는 부분 외에는 검은색">

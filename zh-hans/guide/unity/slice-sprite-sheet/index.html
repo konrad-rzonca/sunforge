@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 如何切图：切割精灵图（序列帧） | Sun Forge</title>
+<meta name="description" content="在 Unity 中分五步把精灵表切割成精灵，附图。介绍该用哪种切片类型、填充和偏移的作用，以及切片按钮为何变灰。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/zh-hans/guide/unity/slice-sprite-sheet/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/zh-hans/guide/unity/slice-sprite-sheet/">
+<meta property="og:title" content="Unity 如何切图：切割精灵图（序列帧） | Sun Forge">
+<meta property="og:description" content="在 Unity 中分五步把精灵表切割成精灵，附图。介绍该用哪种切片类型、填充和偏移的作用，以及切片按钮为何变灰。">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unity 的 Sprite 编辑器中打开的精灵表 Knight_Attack，十六帧骑士挥剑动作：红线把它等分成格子，叠在 Unity 首次切片时大小不一的白框之上">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity 如何切图：切割精灵图（序列帧）", "description": "在 Unity 中分五步把精灵表切割成精灵，附图。介绍该用哪种切片类型、填充和偏移的作用，以及切片按钮为何变灰。", "image": ["https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-slice-sprite-sheet.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/zh-hans/guide/unity/slice-sprite-sheet/", "inLanguage": "zh-Hans"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/zh-hans/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "精灵", "item": "https://sunforgetools.com/zh-hans/guide/unity/#sprites"}, {"@type": "ListItem", "position": 3, "name": "切割精灵表", "item": "https://sunforgetools.com/zh-hans/guide/unity/slice-sprite-sheet/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/slice-sprite-sheet/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/slice-sprite-sheet/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="网站">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">功能</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/zh-hans/#features">全部功能</a>
+<a href="/zh-hans/sprite-baker/">精灵烘焙</a>
+<a href="/zh-hans/2d-lighting/">2D 光照</a>
+</div>
+</div>
+<a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans">指南</a>
+<button type="button" class="support" popovertarget="support-address">技术支持</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a><div class="languages" role="group" aria-label="语言"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="语言"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="指南的各部分"><a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans"><span translate="no">Sun Forge</span></a><a href="/zh-hans/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>搜索</span><input type="search" placeholder="搜索" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="没有匹配的结果。" hidden></div></div><details open><summary>目录</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="目录"><ul><li><a href="/zh-hans/guide/unity/">概述</a></li></ul><p class="label">精灵</p><ul><li><a href="/zh-hans/guide/unity/slice-sprite-sheet/" aria-current=page>切割精灵表</a></li></ul><p class="label">光照</p><ul><li><a href="/zh-hans/guide/unity/2d-lights-not-working/">2D 光照不生效</a></li><li><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/">精灵法线贴图</a></li><li><a href="/zh-hans/guide/unity/2d-day-night-cycle/">昼夜</a></li><li><a href="/zh-hans/guide/unity/2d-fog-and-mist/">雾与薄雾</a></li></ul><p class="label">阴影</p><ul><li><a href="/zh-hans/guide/unity/2d-shadows-top-down/">2D 精灵的阴影</a></li></ul><p class="label">2.5D</p><ul><li><a href="/zh-hans/guide/unity/3d-models-to-2d-sprites/">3D 模型转 2D 精灵</a></li><li><a href="/zh-hans/guide/unity/8-directional-sprites/">八方向精灵</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-slice-sprite-sheet"><div class="reading"><div class="head"><nav class="crumbs" aria-label="面包屑导航"><ol><li><a href="/zh-hans/guide/unity/">Unity 2D</a></li><li><a href="/zh-hans/guide/unity/#sprites">精灵</a></li><li aria-current="page">切割精灵表</li></ol></nav><h1>Unity 如何<wbr>切图：<wbr>切割<wbr>精灵<wbr>图<wbr>（序列帧）</h1><p class="lead">要在 Unity 中切割精灵表，请选择图片，在检查器（Inspector）窗口中将 <strong>Sprite 模式</strong>（Sprite Mode）设为<strong>多个</strong>（Multiple），然后单击<strong>打开 Sprite 编辑器</strong>（Open Sprite Editor）。再打开<strong>切片</strong>（Slice）菜单，将<strong>类型</strong>（Type）设为 <strong>Grid By Cell Size</strong>，输入一帧的大小，单击<strong>切片</strong>，然后单击<strong>应用</strong>（Apply）。现在每一帧都是一个单独的精灵。</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.798w.webp" srcset="/guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.798w.webp 798w, /guide/unity/slice-sprite-sheet/first-where-unity-will-cut-2b9427e2.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="Unity 的 Sprite 编辑器中打开的精灵表 Knight_Attack，十六帧骑士挥剑动作：红线把它等分成格子，叠在 Unity 首次切片时大小不一的白框之上" fetchpriority="high" elementtiming="first"></div></div><figcaption>红线是 Unity 即将沿其切割的网格。</figcaption></figure></div><nav class="onpage" aria-label="本页内容"><details open><summary>本页内容</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#slice-a-sprite-sheet-step-by-step">精灵表切片步骤</a></li><li><a href="#automatic-grid-by-cell-size-or-grid-by-cell-count">自动、Grid By Cell Size 还是 Grid By Cell Count</a></li><li><a href="#padding-and-offset">填充与偏移：有间隙或边框的精灵表</a></li><li><a href="#automatic-slicing">自动切片：大小不一的精灵</a></li><li><a href="#cut-resize-or-delete-one-sprite-by-hand">手动切片：添加、调整大小或删除单个精灵</a></li><li><a href="#slice-again-without-breaking-animations">重新切片而不破坏动画</a></li><li><a href="#slice-many-sprite-sheets-with-a-script">用脚本批量切片精灵表</a></li><li><a href="#slice-is-grayed-out-or-slicing-goes-wrong">切片按钮变灰或切片出错：排查要点</a></li><li><a href="#unity-manual">Unity 手册中的相关页面</a></li></ul></details></nav><article class="doc"><p>切片也常被称为切割或拆分精灵表，它不会改变图片文件。Unity 在图片的导入设置中为每个精灵保存一个矩形，因此随时可以移动某个精灵，或重新切片整张精灵表。</p>
+<h2 id="slice-a-sprite-sheet-step-by-step">精灵<wbr>表<wbr>切片<wbr>步骤</h2>
+<p>示例是骑士的挥剑动作：16 帧，每帧 280 × 308 像素，共 4 列 4 行。要用它跟着操作，请<a href="/guide/unity/slice-sprite-sheet/example.zip">下载示例文件</a>，解压后把其中的文件拖拽到项目（Project）窗口中。</p>
+<ol>
+<li>
+<p>在项目窗口中选择精灵表。在检查器（Inspector）窗口中，将<strong>纹理类型</strong>（Texture Type）设为 <strong>Sprite (2D 和 UI)</strong>（Sprite (2D and UI)），将 <strong>Sprite 模式</strong>（Sprite Mode）设为<strong>多个</strong>（Multiple），然后单击设置下方的<strong>应用</strong>（Apply）。2D 项目通常已经设好这两项。</p>
+<figure class="captures"><div class="shot" style="--own:520px"><div class="canvas" style="aspect-ratio:1040/1128"><img src="/guide/unity/slice-sprite-sheet/import-settings-aa930ee2.520w.webp" srcset="/guide/unity/slice-sprite-sheet/import-settings-aa930ee2.520w.webp 520w, /guide/unity/slice-sprite-sheet/import-settings-aa930ee2.1040w.webp 1040w" sizes="(max-width: 860px) min(520px, 100vw - 2px), (max-width: 1347px) min(520px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(520px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="520" height="564" alt="图片 Knight_Attack 的检查器窗口：纹理类型为 Sprite (2D 和 UI)，圈出的 Sprite 模式为多个。往下几行是较宽的打开 Sprite 编辑器按钮，最底部的最大尺寸和压缩下方是恢复和应用按钮" loading="lazy"><i class="ring" style="left:2.6923%;top:24.8227%;width:97.3077%;height:4.6099%"></i></div></div><figcaption>“多个”表示图片中包含不止一个精灵。</figcaption></figure>
+</li>
+<li>
+<p>单击 Sprite 模式下方几行处的<strong>打开 Sprite 编辑器</strong>（Open Sprite Editor）。如果按钮显示为<strong>安装 2D Sprite 包</strong>（Install 2D Sprite Package），就像用 3D 模板创建的项目那样，单击该按钮：Unity 会安装并打开 Sprite 编辑器。</p>
+</li>
+<li>
+<p>单击 Sprite 编辑器工具栏中的<strong>切片</strong>（Slice）。在打开的菜单中，将<strong>类型</strong>（Type）设为 <strong>Grid By Cell Size</strong>，将<strong>像素大小</strong>（Pixel Size）设为一帧的宽度和高度：示例中为 280 和 308。</p>
+<figure class="captures"><div class="shot" style="--own:640px"><div class="canvas" style="aspect-ratio:1280/1940"><img src="/guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.640w.webp" srcset="/guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.640w.webp 640w, /guide/unity/slice-sprite-sheet/slice-menu-2b1aabe1.1280w.webp 1280w" sizes="(max-width: 860px) min(640px, 100vw - 2px), (max-width: 1347px) min(640px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(640px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="640" height="970" alt="Sprite 编辑器中，精灵表上方打开了切片菜单：类型为 Grid By Cell Size，圈出的像素大小为 280 × 308，红线把精灵表等分成十六个格子，每格一个骑士，下方是首次切片的白框" loading="lazy"><i class="ring" style="left:19.3750%;top:8.8660%;width:47.0312%;height:2.6804%"></i></div></div><figcaption>每一帧都应完整地位于一个红色格子中。白框是 Unity 自行做出的首次切片，新的切片会替换它。</figcaption></figure>
+<p>如果知道列数和行数，但不知道一帧的大小，请改选 <strong>Grid By Cell Count</strong>。如果有红线穿过某一帧，说明精灵表有<a href="#padding-and-offset">间隙或边框</a>。</p>
+</li>
+<li>
+<p>单击菜单底部的<strong>切片</strong>按钮，然后单击工具栏中的<strong>应用</strong>。单击应用之前，什么都不会保存。</p>
+<figure class="captures"><div class="shot" style="--own:776px"><div class="canvas" style="aspect-ratio:1552/1843"><img src="/guide/unity/slice-sprite-sheet/sliced-d3fd78e8.776w.webp" srcset="/guide/unity/slice-sprite-sheet/sliced-d3fd78e8.776w.webp 776w, /guide/unity/slice-sprite-sheet/sliced-d3fd78e8.1552w.webp 1552w" sizes="(max-width: 860px) min(776px, 100vw - 2px), (max-width: 1347px) min(776px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(776px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="776" height="922" alt="切片后的 Sprite 编辑器：十六帧周围各有一个白色轮廓，工具栏中的应用按钮被圈出" loading="lazy"><i class="ring" style="left:71.9072%;top:2.3874%;width:6.7010%;height:3.0385%"></i></div></div><figcaption>切片后，每一帧都有一个大小相同的白色轮廓。</figcaption></figure>
+</li>
+<li>
+<p>在项目窗口中，单击精灵表上的箭头，查看其中的精灵。</p>
+<figure class="captures"><div class="shot" style="--own:160px"><div class="canvas" style="aspect-ratio:320/304"><img src="/guide/unity/slice-sprite-sheet/expand-sheet-45767b71.160w.webp" srcset="/guide/unity/slice-sprite-sheet/expand-sheet-45767b71.160w.webp 160w, /guide/unity/slice-sprite-sheet/expand-sheet-45767b71.320w.webp 320w" sizes="(max-width: 860px) min(160px, 100vw - 2px), (max-width: 1347px) min(160px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(160px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="160" height="152" alt="项目窗口，Knight_Attack 精灵表图标右边缘的圆形箭头按钮被圈出" loading="lazy"><i class="ring" style="left:68.7500%;top:36.1842%;width:22.5000%;height:26.3158%"></i></div></div><figcaption>箭头用于展开和收起精灵表。</figcaption></figure>
+<figure class="captures"><div class="shot" style="--own:697px"><div class="canvas" style="aspect-ratio:1394/756"><img src="/guide/unity/slice-sprite-sheet/result-a13704e7.697w.webp" srcset="/guide/unity/slice-sprite-sheet/result-a13704e7.697w.webp 697w, /guide/unity/slice-sprite-sheet/result-a13704e7.1394w.webp 1394w" sizes="(max-width: 860px) min(697px, 100vw - 2px), (max-width: 1347px) min(697px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(697px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="697" height="378" alt="展开精灵表 Knight_Attack 后的 Unity 项目窗口：十六个精灵，名称从 Knight_Attack_0 到 Knight_Attack_15，每个都是骑士挥剑动作的一帧" loading="lazy"></div></div><figcaption>一张图片，十六个精灵，按帧的顺序编号。</figcaption></figure>
+</li>
+</ol>
+<p>把其中一个精灵拖拽到场景（Scene）视图中即可放置。要看到帧动起来，请把精灵表本身拖拽到场景视图：Unity 会要求输入文件名，用其中所有精灵制作一个每秒 12 帧的动画，并添加一个对象，在按下 Play 时播放该动画。</p>
+<p>Unity 从 0 开始为精灵编号，从左到右，再从上往下逐行编号。空的格子不会生成精灵，下一帧会接用它的编号。在切片菜单中启用<strong>保留空的矩形</strong>（Keep Empty Rects），每个格子都会编号。</p>
+<p>骑士是 dark_igorek 的 <a target="_blank" href="https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd">The Forgotten Knight</a>，采用 <a target="_blank" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。只要用 <code>credits.txt</code> 中的署名行注明作者，就可以在自己的项目中使用这些精灵表，包括出售的游戏。挥剑动作来自 Adobe Mixamo，Adobe 的条款不允许用它训练 AI。下载中的道具无需署名。</p>
+<h2 id="automatic-grid-by-cell-size-or-grid-by-cell-count">自动、<wbr>Grid By Cell Size 还是 Grid By Cell Count</h2>
+<p>菜单默认为<strong>自动</strong>（Automatic），也可能显示上次为另一张图片选的类型，因此切片前请检查<strong>类型</strong>（Type）。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="automatic-grid-by-cell-size-or-grid-by-cell-count"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">类型</th><th role="columnheader" scope="col">用途</th><th role="columnheader" scope="col">需要输入的内容</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>Grid By Cell Size</strong></td><td role="cell" data-label="用途">动画帧和瓦片（已知单格像素尺寸时）</td><td role="cell" data-label="需要输入的内容"><strong>像素大小</strong>（Pixel Size）：一帧的宽度和高度</td></tr>
+<tr role="row"><td role="cell"><strong>Grid By Cell Count</strong></td><td role="cell" data-label="用途">大小相同、填满整张图片的帧</td><td role="cell" data-label="需要输入的内容"><strong>列 &amp; 行</strong>（Column &amp; Row）：C 为列数，R 为行数</td></tr>
+<tr role="row"><td role="cell"><strong>自动</strong></td><td role="cell" data-label="用途">大小不一、彼此之间有透明像素的精灵，如道具和图标</td><td role="cell" data-label="需要输入的内容">无需输入</td></tr>
+<tr role="row"><td role="cell"><strong>Isometric Grid</strong></td><td role="cell" data-label="用途">菱形的等距瓦片</td><td role="cell" data-label="需要输入的内容"><strong>像素大小</strong>：一个菱形的宽度和高度</td></tr>
+</tbody>
+</table></div>
+<p>要把一个精灵切成两半，请使用 <strong>Grid By Cell Count</strong>，设为 2 列 1 行。</p>
+<h3 id="why-animation-frames-need-a-grid">为什么<wbr>动画<wbr>帧<wbr>需要<wbr>网格</h3>
+<p>自动切片会让每个框贴合其中的像素，因此骑士伸出剑时的框比举起剑时更宽。Unity 按框的中心放置精灵，于是角色会在帧与帧之间跳动。网格让每一帧都有相同的框。</p>
+<figure class="captures"><div class="row row-2 stays" style="--widest:172px"><div class="shot" style="--own:170px"><div class="canvas" style="aspect-ratio:340/360"><img src="/guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.170w.webp" srcset="/guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.170w.webp 170w, /guide/unity/slice-sprite-sheet/frames-first-slice-1e7a77dc.scene.340w.webp 340w" sizes="(max-width: 860px) min(170px, (100vw - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), (max-width: 1347px) min(170px, 391px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), min(170px, 391px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 14px) / 2 - 2px)" width="170" height="180" alt="攻击动作的两帧画在同一位置，前一帧较淡，按 Unity 首次切片的结果：淡的骑士比另一个更靠下、更靠左，因此画面中有两个头盔和两个十字" loading="lazy"></div></div><div class="shot" style="--own:170px"><div class="canvas" style="aspect-ratio:340/360"><img src="/guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.170w.webp" srcset="/guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.170w.webp 170w, /guide/unity/slice-sprite-sheet/frames-grid-2eecdc51.scene.340w.webp 340w" sizes="(max-width: 860px) min(170px, (100vw - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), (max-width: 1347px) min(170px, 391px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 14px) / 2 - 2px), min(170px, 391px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 14px) / 2 - 2px)" width="170" height="180" alt="同样两帧经网格切片后：只有一个骑士，他的剑上方只多了前一帧举起的剑的淡影" loading="lazy"></div></div></div><figcaption>相邻两帧，前一帧较淡。自动切片后，骑士会跳动；网格切片后，只有剑在动。</figcaption></figure>
+<p>即使从未选择自动，也可能遇到这种情况。2D 项目首次导入图片时，Unity 会自行对其做一次自动切片。在示例中，它把 16 帧切成了 20 个精灵，因为四片散落的花瓣各自得到了一个框。</p>
+<h2 id="padding-and-offset">填充<wbr>与<wbr>偏移：<wbr>有间隙<wbr>或<wbr>边框<wbr>的<wbr>精灵<wbr>表</h2>
+<p>如果每条切割线落入帧内的距离都比前一条稍远一些，说明精灵表中有网格没有算进去的空白像素。</p>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/2244"><img src="/guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.798w.webp" srcset="/guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.798w.webp 798w, /guide/unity/slice-sprite-sheet/grid-drift-5ab558ba.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="1122" alt="Sprite 编辑器中一张带边框、帧间有间隙的精灵表，切片菜单已打开，偏移和填充均为 0：红色网格从图片左上角开始，每条线都比前一条更深地落入帧内。最后一条线穿过右下角骑士的剑，每行下方的线穿过骑士的脚底，右侧和底部各剩下一条窄边" loading="lazy"></div></div><figcaption>偏移和填充为 0 时，线条会逐渐偏进帧内。</figcaption></figure>
+<ul>
+<li><strong>偏移</strong>（Offset）是第一帧之前的边框：X 从图片左边缘算起，Y 从上边缘算起。</li>
+<li><strong>填充</strong>（Padding）是帧之间的间隙：X 为列之间，Y 为行之间。它不会在精灵周围添加空白。</li>
+</ul>
+<p>下载中的 Knight_Attack_Padded 从距左边和上边 24 像素处开始，帧间隙为 16 像素。如果不知道精灵表的这些数值，请调整它们，直到每一帧都位于其格子中。输入时红线会随之移动。</p>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/2244"><img src="/guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.798w.webp" srcset="/guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.798w.webp 798w, /guide/unity/slice-sprite-sheet/padding-offset-1fe2638d.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="1122" alt="同一张精灵表，切片菜单中偏移为 24 和 24，圈出的填充为 16 和 16：每个红框都容纳一个完整的骑士" loading="lazy"><i class="ring" style="left:15.5388%;top:11.2299%;width:37.7193%;height:2.3173%"></i></div></div><figcaption>偏移为 24、填充为 16 时，每个红框都容纳完整的一帧。</figcaption></figure>
+<p><strong>Grid By Cell Count</strong> 也需要这两个数值。它会先从图片尺寸中减去这两个数值，再按列数和行数等分。</p>
+<h2 id="automatic-slicing">自动<wbr>切片：<wbr>大小<wbr>不一<wbr>的<wbr>精灵</h2>
+<p>要切分道具、图标或角色的各个部件，请将<strong>类型</strong>（Type）设为<strong>自动</strong>（Automatic），然后切片。Unity 会在每组相连的像素周围画一个框。在 2D 项目中，导入时精灵表可能就已经切对了。</p>
+<figure class="captures"><div class="shot" style="--own:440.5px"><div class="canvas" style="aspect-ratio:881/416"><img src="/guide/unity/slice-sprite-sheet/automatic-props-b5a39660.440w.webp" srcset="/guide/unity/slice-sprite-sheet/automatic-props-b5a39660.440w.webp 440w, /guide/unity/slice-sprite-sheet/automatic-props-b5a39660.880w.webp 880w" sizes="(max-width: 860px) min(440.5px, 100vw - 2px), (max-width: 1347px) min(440.5px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(440.5px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="440" height="208" alt="自动切片后的 Sprite 编辑器，精灵表上是大小不一的道具：每个道具周围都有一个紧贴的白色轮廓，每只高脚杯和每枚散落的硬币也各有一个" loading="lazy"></div></div><figcaption>自动切片会为每个道具贴合一个框，无论大小。</figcaption></figure>
+<p>自动切片结果不对时：</p>
+<ul>
+<li><strong>一个精灵覆盖了整张图片。</strong> 精灵表有背景色，而自动切片需要精灵之间有透明像素。在图像编辑器中去掉背景，或改用网格。</li>
+<li><strong>多出一些小精灵。</strong> 不与其他部分相连的部分，如火花或飘落的叶子，会得到单独的框。删除这个框，再拉大它所属精灵的框。</li>
+<li><strong>框大得离谱，或包含好几个微小精灵。</strong> 宽或高小于 4 像素的部分不会得到框。Unity 会拉大最近的框去包含它，无论距离多远。擦掉零散的像素，或手动绘制框。</li>
+<li><strong>菜单显示“Texture is in compressed format”。</strong> 压缩丢失了淡淡的边缘时，框可能会少一个像素。在检查器（Inspector）窗口中将<strong>压缩</strong>（Compression）设为<strong>无</strong>（None），单击<strong>应用</strong>（Apply）后再切片。改回原设置后，精灵仍会保留。</li>
+</ul>
+<h2 id="cut-resize-or-delete-one-sprite-by-hand">手动<wbr>切片：<wbr>添加、<wbr>调整<wbr>大小<wbr>或<wbr>删除<wbr>单个<wbr>精灵</h2>
+<p>在 Sprite 编辑器中，可以自己绘制和修改框。完成后单击<strong>应用</strong>（Apply）。</p>
+<ul>
+<li><strong>添加精灵：</strong>在图片的空白处拖拽。</li>
+<li><strong>移动或调整大小：</strong>拖拽精灵或其蓝色手柄，或在 <strong>Sprite</strong> 面板的 <strong>Position</strong> 中输入精确数值。X 和 Y 是框左下角的位置，从图片左下角算起。</li>
+<li><strong>让框贴合像素：</strong>选择精灵，然后单击工具栏中的<strong>剪裁</strong>（Trim），或按 Shift+T。</li>
+<li><strong>重命名：</strong>在 Sprite 面板的 <strong>Name</strong> 中输入新名称。</li>
+<li><strong>删除：</strong>选择精灵，然后按 Delete（Mac 上按 Cmd+Delete）。</li>
+</ul>
+<figure class="captures"><div class="shot" style="--own:798px"><div class="canvas" style="aspect-ratio:1596/1886"><img src="/guide/unity/slice-sprite-sheet/one-sprite-763e2e55.798w.webp" srcset="/guide/unity/slice-sprite-sheet/one-sprite-763e2e55.798w.webp 798w, /guide/unity/slice-sprite-sheet/one-sprite-763e2e55.1596w.webp 1596w" sizes="(max-width: 860px) min(798px, 100vw - 2px), (max-width: 1347px) min(798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="798" height="943" alt="选中第二帧的 Sprite 编辑器：帧周围是带圆形手柄的蓝色轮廓，右下角的 Sprite 面板显示名称 Knight_Attack_1，圈出的 Position 为 X 280、Y 924、W 280、H 308" loading="lazy"><i class="ring" style="left:54.5113%;top:81.0180%;width:41.1028%;height:5.0901%"></i></div></div><figcaption>选中的精灵带有蓝色手柄，Sprite 面板显示其名称和位置。</figcaption></figure>
+<h2 id="slice-again-without-breaking-animations">重新<wbr>切片<wbr>而<wbr>不破<wbr>坏<wbr>动画</h2>
+<p>对已有精灵的精灵表重新切片时，切片菜单中的<strong>方法</strong>（Method）决定这些精灵，以及使用它们的动画和对象会怎样。</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="slice-again-without-breaking-animations"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">方法</th><th role="columnheader" scope="col">作用</th><th role="columnheader" scope="col">适用情况</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>删除现有（Delete Existing）</strong></td><td role="cell" data-label="作用">创建新精灵，从 0 开始编号。原来使用 Knight_Attack_3 的内容现在使用新的 Knight_Attack_3。使用已重命名精灵的内容会丢失该精灵。</td><td role="cell" data-label="适用情况">替换 Unity 的首次切片，或没有重命名过任何精灵。</td></tr>
+<tr role="row"><td role="cell"><strong>聪明（Smart）</strong></td><td role="cell" data-label="作用">新框至少有一半落在某个现有精灵上时，把该精灵移到新框。精灵保留其名称，因此使用它的内容仍然有效。其余的框成为新精灵。</td><td role="cell" data-label="适用情况">帧移动了位置或改变了大小，或重命名过精灵。</td></tr>
+<tr role="row"><td role="cell"><strong>安全（Safe）</strong></td><td role="cell" data-label="作用">所有精灵保持原样，只在框与任何现有精灵都不重叠处添加新精灵。</td><td role="cell" data-label="适用情况">添加了新帧，而原有帧没有移动。</td></tr>
+</tbody>
+</table></div>
+<p>最后再设置方法：每次更改<strong>类型</strong>（Type）时，Unity 都会把它改回<strong>删除现有</strong>。如果 Unity 警告<strong>可能丢失精灵数据</strong>（Potential loss of Sprite data），说明有重命名过的精灵会被这次切片移除。单击<strong>否</strong>（No），改用<strong>聪明</strong>。</p>
+<p>精灵表变大时，请把新帧添加到空的格子中或右侧。Unity 从图片底部计算精灵的位置，因此在底部添加一行后，每个已保存的框都会落到更靠下的帧上。如果已经发生这种情况，请用<strong>删除现有</strong>切片，它会重新从顶部开始为帧编号。</p>
+<p>如果图片文件经常变化，请在菜单顶部启用 <strong>Slice on Import</strong>，将<strong>方法</strong>设为<strong>聪明</strong>或<strong>安全</strong>，然后单击<strong>切片</strong>（Slice）和<strong>应用</strong>（Apply）。此后每当文件变化，Unity 都会重新切片精灵表。请让检查器（Inspector）窗口中的<strong>最大尺寸</strong>（Max Size）至少与精灵表一样大，因为 Slice on Import 处理的是缩小后的图片，并会移除不再位于其中的精灵。</p>
+<h2 id="slice-many-sprite-sheets-with-a-script">用<wbr>脚本<wbr>批量<wbr>切片<wbr>精灵<wbr>表</h2>
+<p>请把以下脚本保存到名为 <code>Editor</code> 的文件夹中。它会添加<strong>资产 &gt; Slice Into 4 x 4 Grid</strong>（Assets &gt; Slice Into 4 x 4 Grid）菜单项，把选中的每张图片切成 4 列 4 行，并替换图片原有的精灵。请根据精灵表修改 <code>Columns</code> 和 <code>Rows</code>。</p>
+<pre tabindex="0" translate="no"><code>using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+
+static class SliceSelectedSheets
+{
+    const int Columns = 4, Rows = 4;
+
+    [MenuItem("Assets/Slice Into 4 x 4 Grid")]
+    static void Slice()
+    {
+        foreach (Texture2D sheet in Selection.GetFiltered&lt;Texture2D&gt;(SelectionMode.Assets))
+        {
+            string path = AssetDatabase.GetAssetPath(sheet);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            int cellWidth = width / Columns, cellHeight = height / Rows;
+
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            ISpriteEditorDataProvider data = factory.GetSpriteEditorDataProviderFromObject(importer);
+            data.InitSpriteEditorDataProvider();
+
+            var sprites = new List&lt;SpriteRect&gt;();
+            var names = new List&lt;SpriteNameFileIdPair&gt;();
+            for (int row = 0; row &lt; Rows; row++)
+            {
+                for (int column = 0; column &lt; Columns; column++)
+                {
+                    var sprite = new SpriteRect
+                    {
+                        name = Path.GetFileNameWithoutExtension(path) + "_" + sprites.Count,
+                        spriteID = GUID.Generate(),
+                        // A sprite's rectangle counts Y from the bottom of the image.
+                        rect = new Rect(column * cellWidth, height - (row + 1) * cellHeight, cellWidth, cellHeight),
+                    };
+                    sprites.Add(sprite);
+                    names.Add(new SpriteNameFileIdPair(sprite.name, sprite.spriteID));
+                }
+            }
+
+            data.SetSpriteRects(sprites.ToArray());
+            data.GetDataProvider&lt;ISpriteNameFileIdDataProvider&gt;().SetNameFileIdPairs(names);
+            data.Apply();
+            importer.SaveAndReimport();
+        }
+    }
+}</code></pre>
+<p>要同时设置轴心，请为每个 <code>SpriteRect</code> 指定 <code>alignment</code>，如 <code>SpriteAlignment.BottomCenter</code>。较早的网上回答使用的 <code>TextureImporter.spritesheet</code> 已过时。</p>
+<h2 id="slice-is-grayed-out-or-slicing-goes-wrong">切片<wbr>按钮<wbr>变灰<wbr>或<wbr>切片<wbr>出错：<wbr>排查要<wbr>点</h2>
+<h3 id="slice-is-grayed-out-in-the-sprite-editor">Sprite 编辑器<wbr>中<wbr>的<wbr>切片<wbr>按钮变灰</h3>
+<figure class="captures"><div class="shot" style="--own:364px"><div class="canvas" style="aspect-ratio:728/440"><img src="/guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.364w.webp" srcset="/guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.364w.webp 364w, /guide/unity/slice-sprite-sheet/slice-grayed-out-b42574f0.728w.webp 728w" sizes="(max-width: 860px) min(364px, 100vw - 2px), (max-width: 1347px) min(364px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(364px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="364" height="220" alt="Sprite 编辑器工具栏的左端，切片和剪裁呈灰色，下方是精灵表的顶部" loading="lazy"></div></div><figcaption>Sprite 模式（Sprite Mode）为单一（Single）时，切片（Slice）和剪裁（Trim）都是灰色的。</figcaption></figure>
+<ol>
+<li><strong>Sprite 模式为单一，</strong>这是通常的原因。在检查器（Inspector）窗口中将 <strong>Sprite 模式</strong>设为<strong>多个</strong>（Multiple），然后单击检查器窗口中的<strong>应用</strong>（Apply）。</li>
+<li><strong>游戏正在运行。</strong> Sprite 编辑器会显示“播放模式中禁止编辑”（Editing is disabled during play mode）。停止运行游戏。</li>
+<li><strong>Create/Delete 处于锁定状态。</strong> 单击 Sprite 编辑器工具栏中的挂锁，然后禁用 <strong>Create/Delete</strong>。在某些 Unity 版本中，这个锁会在所有项目中一直开启，直到手动禁用。</li>
+<li><strong>文件是 Aseprite 或 Photoshop 文件，</strong>其导入器会自行生成精灵。Aseprite 文件：在检查器窗口中将 <strong>Import Mode</strong> 设为 <strong>Sprite Sheet</strong>。Photoshop 文件：将其设为 <strong>Merged</strong>。然后单击<strong>应用</strong>。</li>
+<li><strong>图片是只读的。</strong> Sprite 编辑器会显示“已禁用编辑，因为该资产不可编辑”（Editing is disabled because the asset is not editable）。如果图片位于包中，把它复制到 <code>Assets</code> 中，再对副本切片。如果版本控制会锁定文件，先签出该文件。</li>
+</ol>
+<h3 id="trim-is-grayed-out">剪裁<wbr>按钮变灰</h3>
+<p>请先单击一个精灵，因为<strong>剪裁</strong>（Trim）作用于选中的精灵。<strong>Sprite 模式</strong>（Sprite Mode）为<strong>单一</strong>（Single）时，或挂锁中锁定了 <strong>Position</strong> 时，剪裁按钮也是灰色的。</p>
+<h3 id="the-sprite-editor-does-not-open">Sprite 编辑器<wbr>打不开，<wbr>或<wbr>没有<wbr>切片<wbr>按钮</h3>
+<ul>
+<li><strong>按钮显示为安装 2D Sprite 包（Install 2D Sprite Package）。</strong> 单击该按钮。Sprite 编辑器就在这个包中。</li>
+<li><strong>检查器窗口中没有打开 Sprite 编辑器（Open Sprite Editor）按钮，</strong>或者 Sprite 编辑器显示“No suitable Sprite Editor module is compatible with the properties of the selected object”。将<strong>纹理类型</strong>（Texture Type）设为 <strong>Sprite (2D 和 UI)</strong>（Sprite (2D and UI)），然后单击<strong>应用</strong>（Apply）。</li>
+<li><strong>打开 Sprite 编辑器按钮是灰色的。</strong> 只选择一张图片，不要选择多张。</li>
+</ul>
+<p><strong>窗口 &gt; 2D &gt; Sprite 编辑器</strong>（Window &gt; 2D &gt; Sprite Editor）会打开同一个窗口。</p>
+<h3 id="the-sprites-do-not-show-in-the-project-window">项目窗口<wbr>中<wbr>不显示<wbr>精灵</h3>
+<p>单击 Sprite 编辑器工具栏中的<strong>应用</strong>（Apply），然后单击精灵表上的箭头。没有箭头的精灵表还没有精灵。</p>
+<h3 id="a-sprite-is-cut-off-or-shows-part-of-another-frame">精灵<wbr>被<wbr>截断，<wbr>或<wbr>带有<wbr>另一帧<wbr>的<wbr>一部<wbr>分</h3>
+<p>网格与精灵表不匹配。请用图片宽度除以列数。如果结果不等于<strong>像素大小</strong>（Pixel Size），请设置<a href="#padding-and-offset">填充和偏移</a>。</p>
+<h3 id="too-many-sprites-or-the-animation-jitters">精灵<wbr>太多，<wbr>或<wbr>角色<wbr>在<wbr>动画<wbr>中<wbr>抖动</h3>
+<p>这些精灵来自<a href="#why-animation-frames-need-a-grid">自动切片</a>，可能是 Unity 自行做出的那次。请用网格重新切片，然后播放每个使用该精灵表的动画，因为某个编号现在可能对应另一帧。</p>
+<h3 id="the-sprites-look-blurry">精灵<wbr>看起来<wbr>模糊</h3>
+<p>图片大于检查器（Inspector）窗口中的<strong>最大尺寸</strong>（Max Size）时，Unity 会将其缩小。请把最大尺寸设为至少等于精灵表的长边，最大 16384，然后单击<strong>应用</strong>（Apply）。框的位置不会出错。</p>
+<h2 id="unity-manual">Unity 手册<wbr>中<wbr>的<wbr>相关<wbr>页面</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/use-editor">从纹理中切出精灵</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sprite-editor-window-reference/reference">Sprite 编辑器窗口的 Sprite 编辑器选项卡参考</a>，包含切片菜单的每项设置</li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/import-images-sprites">导入精灵或精灵表纹理</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/textures/textures-reference/texture-type-sprite">Sprite (2D 和 UI) 纹理导入设置窗口参考</a></li>
+<li><a target="_blank" href="https://docs.unity3d.com/Packages/com.unity.2d.sprite@1.0/manual/DataProvider.html">Sprite Editor Data Provider API</a>，供脚本使用</li>
+</ul></article><div class="doors read-next"><a class="door" href="/zh-hans/guide/unity/2d-lights-not-working/"><span class="label">光照</span><b>2D 光照不生效</b><span>Light 2D 呈灰色不可用、照不亮任何精灵、忽略法线贴图或在构建中消失。</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/zh-hans/#top" aria-label="Sun Forge 首页"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="页脚">
+<a href="/guide/sunforge/zh-hans/" hreflang="zh-Hans">指南</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">购买</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/zh-hans/credits/">致谢</a><span class="languages" role="group" aria-label="语言"><a href="/guide/unity/slice-sprite-sheet/" lang="en" hreflang="en" translate="no">English</a><a href="/ja/guide/unity/slice-sprite-sheet/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/slice-sprite-sheet/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/slice-sprite-sheet/" lang="zh-Hans" hreflang="zh-Hans" translate="no" aria-current=true>简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/zh-hans/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

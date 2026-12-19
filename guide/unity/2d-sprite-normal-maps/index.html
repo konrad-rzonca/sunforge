@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a normal map to a 2D sprite in Unity | Sun Forge</title>
+<meta name="description" content="Give a Unity sprite a normal map so 2D lights shade its form: the steps with pictures, the light setting that is off by default, and fixes when it stays flat.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/">
+<meta property="og:title" content="Add a normal map to a 2D sprite in Unity | Sun Forge">
+<meta property="og:description" content="Give a Unity sprite a normal map so 2D lights shade its form: the steps with pictures, the light setting that is off by default, and fixes when it stays flat.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A knight sprite on a stone floor three times: lit by a brazier&#x27;s 2D light with no normal map, his normal map in blue, violet and pink, and lit with the map, his armor shaded by its form">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Add a normal map to a 2D sprite in Unity", "description": "Give a Unity sprite a normal map so 2D lights shade its form: the steps with pictures, the light setting that is off by default, and fixes when it stays flat.", "image": ["https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-sprite-normal-maps.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "Lighting", "item": "https://sunforgetools.com/guide/unity/#lighting"}, {"@type": "ListItem", "position": 3, "name": "Sprite normal maps", "item": "https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-sprite-normal-maps/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-sprite-normal-maps/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="Site">
+<a class="brand" href="/#top" aria-label="Sun Forge home">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">Features</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/#features">All features</a>
+<a href="/sprite-baker/">Sprite baker</a>
+<a href="/2d-lighting/">2D lighting</a>
+</div>
+</div>
+<a href="/guide/sunforge/en/">Guide</a>
+<button type="button" class="support" popovertarget="support-address">Support</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a><div class="languages" role="group" aria-label="Language"><a href="/guide/unity/2d-sprite-normal-maps/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-sprite-normal-maps/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-sprite-normal-maps/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="Language"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-sprite-normal-maps/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-sprite-normal-maps/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-sprite-normal-maps/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="Parts of the guide"><a href="/guide/sunforge/en/"><span translate="no">Sun Forge</span></a><a href="/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>Search</span><input type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="Nothing matches." hidden></div></div><details open><summary>Contents</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="Contents"><ul><li><a href="/guide/unity/">Overview</a></li></ul><p class="label">Sprites</p><ul><li><a href="/guide/unity/slice-sprite-sheet/">Slice a sprite sheet</a></li></ul><p class="label">Lighting</p><ul><li><a href="/guide/unity/2d-lights-not-working/">2D lights not working</a></li><li><a href="/guide/unity/2d-sprite-normal-maps/" aria-current=page>Sprite normal maps</a></li><li><a href="/guide/unity/2d-day-night-cycle/">Day and night</a></li><li><a href="/guide/unity/2d-fog-and-mist/">Fog and mist</a></li></ul><p class="label">Shadows</p><ul><li><a href="/guide/unity/2d-shadows-top-down/">Shadows for 2D sprites</a></li></ul><p class="label">2.5D</p><ul><li><a href="/guide/unity/3d-models-to-2d-sprites/">3D models to 2D sprites</a></li><li><a href="/guide/unity/8-directional-sprites/">8-directional sprites</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-sprite-normal-maps"><div class="reading"><div class="head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/guide/unity/">Unity 2D</a></li><li><a href="/guide/unity/#lighting">Lighting</a></li><li aria-current="page">Sprite normal maps</li></ol></nav><h1>Add a normal map to a 2D sprite in Unity</h1><p class="lead">To add a normal map to a sprite in Unity, set the map's <strong>Texture Type</strong> to <strong>Normal map</strong>, open the sprite's texture in the Sprite Editor and add the map under <strong>Secondary Textures</strong> with the name <code>_NormalMap</code>. Then set <strong>Normal Maps &gt; Quality</strong> to <strong>Fast</strong> on the 2D light. Every new light has it at <strong>Disabled</strong>, so without that last step the sprite stays flat.</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/2d-sprite-normal-maps/first-sprite-map-lit-61c6cfd2.scene.798w.webp" srcset="/guide/unity/2d-sprite-normal-maps/first-sprite-map-lit-61c6cfd2.scene.798w.webp 798w, /guide/unity/2d-sprite-normal-maps/first-sprite-map-lit-61c6cfd2.scene.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="A knight sprite on a stone floor three times, a brazier's light at the left: lit flat with no normal map, his normal map in blue, violet and pink, and lit with the map, his armor shaded by its form" fetchpriority="high" elementtiming="first"></div></div><figcaption>Left: a sprite under a 2D light. Middle: its normal map. Right: the sprite with the map, under the same light.</figcaption></figure></div><nav class="onpage" aria-label="On this page"><details open><summary>On this page</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#add-a-normal-map-to-a-sprite-in-unity">Add a normal map to a sprite, step by step</a></li><li><a href="#where-to-put-the-light">Where to put the light</a></li><li><a href="#fast-or-accurate">Fast or Accurate</a></li><li><a href="#texture-type-for-a-sprite-normal-map">Which Texture Type for a normal map: Normal map, Sprite or Default?</a></li><li><a href="#where-normal-maps-come-from">Where to get a normal map for a sprite</a></li><li><a href="#flip-or-rotate-a-sprite-with-a-normal-map">Flip or rotate a sprite that has a normal map</a></li><li><a href="#sprite-sheets-animations-and-atlases">Sprite sheets, animations, atlases and tilemaps</a></li><li><a href="#the-mask-texture-masktex">The mask map, _MaskTex</a></li><li><a href="#add-normal-maps-to-many-sprites-with-a-script">Add normal maps to many sprites with a script</a></li><li><a href="#what-a-normal-map-cannot-do-alone">Limits and cost</a></li><li><a href="#why-a-unity-sprite-normal-map-does-not-work">Why a sprite normal map does not work</a></li><li><a href="#unity-manual">In Unity's manual</a></li></ul></details></nav><article class="doc"><h2 id="what-you-need">What you need</h2>
+<ul>
+<li id="sprite-lit-and-light-2d-how-unity-lights-a-sprite"><strong>A project that uses the 2D Renderer</strong> of the Universal Render Pipeline (URP), as one made from the <strong>Universal 2D</strong> template does. To check, right-click in the Hierarchy and point at <strong>Light</strong>. If <strong>Spot Light 2D</strong> is gray or missing, the project uses another renderer. </li>
+<li><strong>The sprite and its normal map, as two images of the same size.</strong> For a sprite sheet, the map is a sheet with every frame in the same place. If you have no map yet, see <a href="#where-normal-maps-come-from">where to get one</a>.</li>
+</ul>
+<p>To follow the steps with the knight, <a href="/guide/unity/2d-sprite-normal-maps/example.zip">download the example's files</a>, unzip the download and drag its files into the Project window. The numbers for his light are under <a href="#where-to-put-the-light">Where to put the light</a>.</p>
+<h2 id="add-a-normal-map-to-a-sprite-in-unity">Add a normal map to a sprite, step by step</h2>
+<ol>
+<li>
+<p>Select the normal map in the Project window. In the Inspector, set <strong>Texture Type</strong> to <strong>Normal map</strong> and click <strong>Apply</strong>. Leave <strong>Create from Grayscale</strong> off, because it is for black and white height pictures.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/376"><img src="/guide/unity/2d-sprite-normal-maps/normal-map-import-eb99ef22.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/normal-map-import-eb99ef22.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/normal-map-import-eb99ef22.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="188" alt="The Inspector with the normal map selected. Texture Type reads Normal map, and Create from Grayscale and Flip Green Channel are off" loading="lazy"><i class="ring" style="left:3.3333%;top:48.9362%;width:96.6667%;height:13.8298%"></i></div></div><figcaption>If a <a href="#only-pot-texture-can-be-compressed">warning about POT textures</a> shows under the settings, the map works all the same.</figcaption></figure>
+</li>
+<li>
+<p>Select the sprite's own texture and click <strong>Open Sprite Editor</strong> in the Inspector.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/578"><img src="/guide/unity/2d-sprite-normal-maps/open-sprite-editor-823fbe13.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/open-sprite-editor-823fbe13.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/open-sprite-editor-823fbe13.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="289" alt="The Inspector with the sprite's texture selected. Texture Type reads Sprite (2D and UI), and the Open Sprite Editor button is among the sprite settings" loading="lazy"><i class="ring" style="left:3.3333%;top:89.9654%;width:96.6667%;height:9.3426%"></i></div></div><figcaption>The button is there when Texture Type is Sprite (2D and UI).</figcaption></figure>
+<p>In the dropdown at the top left of the Sprite Editor, choose <strong>Secondary Textures</strong>.</p>
+<figure class="captures"><div class="shot" style="--own:380px"><div class="canvas" style="aspect-ratio:760/560"><img src="/guide/unity/2d-sprite-normal-maps/sprite-editor-dropdown-8c401030.380w.webp" srcset="/guide/unity/2d-sprite-normal-maps/sprite-editor-dropdown-8c401030.380w.webp 380w, /guide/unity/2d-sprite-normal-maps/sprite-editor-dropdown-8c401030.760w.webp 760w" sizes="(max-width: 860px) min(380px, 100vw - 2px), (max-width: 1347px) min(380px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(380px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="380" height="280" alt="The Sprite Editor window with the dropdown at its top left open. Secondary Textures is in its list" loading="lazy"><i class="ring" style="left:0.5263%;top:47.1429%;width:59.4737%;height:10.7143%"></i></div></div><figcaption>The dropdown shows Sprite Editor, or whatever you last chose in it.</figcaption></figure>
+</li>
+<li>
+<p>In the <strong>Secondary Textures</strong> panel, click <strong>+</strong>. In <strong>Name</strong>, type <code>_NormalMap</code>, with the underscore and both capital letters. Drag the normal map onto <strong>Texture</strong>, or click the circle beside it and double-click the map. Then click <strong>Apply</strong> at the top right.</p>
+<figure class="captures"><div class="shot" style="--own:760px"><div class="canvas" style="aspect-ratio:1520/1172"><img src="/guide/unity/2d-sprite-normal-maps/secondary-textures-3008fc27.760w.webp" srcset="/guide/unity/2d-sprite-normal-maps/secondary-textures-3008fc27.760w.webp 760w, /guide/unity/2d-sprite-normal-maps/secondary-textures-3008fc27.1520w.webp 1520w" sizes="(max-width: 860px) min(760px, 100vw - 2px), (max-width: 1347px) min(760px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(760px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="760" height="586" alt="The Sprite Editor's Secondary Textures panel with one entry: Name reads _NormalMap and Texture holds the knight's normal map" loading="lazy"><i class="ring" style="left:59.6053%;top:51.3652%;width:36.1842%;height:4.4369%"></i></div></div><figcaption>The sprite's shader looks for the map under this exact name.</figcaption></figure>
+<p>The sprite looks the same as before, because no light reads its map yet.</p>
+</li>
+<li>
+<p>Drag the sprite into the Scene view if it is not in the scene. Right-click in the Hierarchy, choose <strong>Light &gt; Spot Light 2D</strong> and move the light to one side of the sprite. In the Inspector, raise <strong>Outer</strong> under <strong>Radius</strong> to more than the sprite's height, then <strong>Inner</strong> until the light is even across the sprite. If you see no Radius, open the section named <strong>Spot</strong>.</p>
+<figure class="captures"><div class="shot" style="--own:857px"><div class="canvas" style="aspect-ratio:1714/1458"><img src="/guide/unity/2d-sprite-normal-maps/light-menu-c494192e.776w.webp" srcset="/guide/unity/2d-sprite-normal-maps/light-menu-c494192e.776w.webp 776w, /guide/unity/2d-sprite-normal-maps/light-menu-c494192e.1552w.webp 1552w" sizes="(max-width: 860px) min(857px, 100vw - 2px), (max-width: 1347px) min(857px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(857px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="857" height="729" alt="The Hierarchy window's right-click menu with Light open. Spot Light 2D is in its list" loading="lazy"><i class="ring" style="left:72.2287%;top:79.6982%;width:27.7713%;height:4.1152%"></i></div></div><figcaption>The 2D lights are in the lower half of the Light menu.</figcaption></figure>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/678"><img src="/guide/unity/2d-sprite-normal-maps/light-place-db89fc9a.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/light-place-db89fc9a.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/light-place-db89fc9a.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="339" alt="The Inspector with the new Spot Light 2D selected. Position reads X -5.6 and Y -0.5, and Radius reads Inner 8 and Outer 14" loading="lazy"><i class="ring" style="left:3.3333%;top:93.5103%;width:96.6667%;height:6.4897%"></i></div></div><figcaption>The knight's light. He is 11 units tall, and <a href="#where-to-put-the-light">the numbers for your sprite</a> follow from its height.</figcaption></figure>
+</li>
+<li>
+<p>In the light's <strong>Light 2D</strong> component, open <strong>Normal Maps</strong>, the last section, and set <strong>Quality</strong> to <strong>Fast</strong>. The sprite now gets less light where it faces away, so raise <strong>Intensity</strong> to make up for it.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/648"><img src="/guide/unity/2d-sprite-normal-maps/light-2d-e68dd1ce.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/light-2d-e68dd1ce.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/light-2d-e68dd1ce.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="324" alt="The Light 2D component in the Inspector. Color is orange and Intensity reads 3, the Normal Maps section is open, Quality reads Fast and Distance reads 3" loading="lazy"><i class="ring" style="left:3.3333%;top:85.1852%;width:96.6667%;height:8.0247%"></i></div></div><figcaption>The light of the pictures has Intensity at 3 and Distance at 3.</figcaption></figure>
+</li>
+<li>
+<p>Select <strong>Global Light 2D</strong> in the Hierarchy and lower its <strong>Intensity</strong> from 1 to 0.5. This light reaches every sprite evenly, and at 1 it washes the shading out. If the scene has none, add one with <strong>Light &gt; Global Light 2D</strong>, or the parts in shade are black.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/270"><img src="/guide/unity/2d-sprite-normal-maps/global-light-intensity-b0b97380.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/global-light-intensity-b0b97380.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/global-light-intensity-b0b97380.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="135" alt="The Light 2D component of the Global Light 2D in the Inspector. Light Type reads Global, Color is a grayish blue and Intensity reads 0.5" loading="lazy"><i class="ring" style="left:3.3333%;top:48.1481%;width:96.6667%;height:19.2593%"></i></div></div><figcaption>A grayish blue Color makes the shade look like night.</figcaption></figure>
+</li>
+<li>
+<p>Move the Spot Light 2D to the other side of the sprite. The shading follows it.</p>
+<figure class="captures"><div class="row row-2" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.380w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.380w.webp 380w, /guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.760w.webp 760w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 379.95px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 36.1px) / 2 - 2px), min(400px, 379.95px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 36.1px) / 2 - 2px)" width="400" height="400" alt="The knight with the brazier and its light on the left: the side of his armor toward the light is bright, and the other side is in shade" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-light-right-cf69139d.scene.380w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-light-right-cf69139d.scene.380w.webp 380w, /guide/unity/2d-sprite-normal-maps/lit-light-right-cf69139d.scene.760w.webp 760w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 379.95px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 36.1px) / 2 - 2px), min(400px, 379.95px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 36.1px) / 2 - 2px)" width="400" height="400" alt="The same knight with the brazier and its light moved to the right: now that side of his armor is bright, and the other side is in shade" loading="lazy"></div></div></div><figcaption>The same sprite, with the light on the left and on the right. The brazier stands where the light is.</figcaption></figure>
+</li>
+</ol>
+<p>If the shading looks blurred, raise the <a href="#the-shading-is-soft">Render Scale</a>.</p>
+<p>The knight is <a target="_blank" href="https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd">The Forgotten Knight</a> by dark_igorek, under the <a target="_blank" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. You can use the knight in your own projects, games you sell included, if you credit its author with the line in <code>credits.txt</code>. The rest of the download needs no credit.</p>
+<h2 id="where-to-put-the-light">Where to put the light</h2>
+<p>Put the light at the sprite's side, about half the sprite's height away. The numbers depend on the size of the sprite, which is 11 units for the knight.</p>
+<div class="table" tabindex="0" role="group" aria-labelledby="where-to-put-the-light"><table class="stacks" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Setting</th><th role="columnheader" scope="col">For any sprite</th><th role="columnheader" scope="col">The knight, at 0, 0</th><th role="columnheader" scope="col">A character 2 units tall</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell"><strong>Position</strong> X</td><td role="cell" data-label="For any sprite">Half the sprite's height to the side</td><td role="cell" data-label="The knight, at 0, 0">-5.6</td><td role="cell" data-label="A character 2 units tall">-1</td></tr>
+<tr role="row"><td role="cell"><strong>Position</strong> Y</td><td role="cell" data-label="For any sprite">A little below the middle</td><td role="cell" data-label="The knight, at 0, 0">-0.5</td><td role="cell" data-label="A character 2 units tall">-0.1</td></tr>
+<tr role="row"><td role="cell"><strong>Inner</strong></td><td role="cell" data-label="For any sprite">Three quarters of the sprite's height</td><td role="cell" data-label="The knight, at 0, 0">8</td><td role="cell" data-label="A character 2 units tall">1.5</td></tr>
+<tr role="row"><td role="cell"><strong>Outer</strong></td><td role="cell" data-label="For any sprite">One and a third sprite heights</td><td role="cell" data-label="The knight, at 0, 0">14</td><td role="cell" data-label="A character 2 units tall">2.7</td></tr>
+<tr role="row"><td role="cell"><strong>Distance</strong></td><td role="cell" data-label="For any sprite">Half the way from the light to the sprite</td><td role="cell" data-label="The knight, at 0, 0">3</td><td role="cell" data-label="A character 2 units tall">0.5</td></tr>
+</tbody>
+</table></div>
+<p>In the pictures, the light's Color is <code>FFA050</code> and the Global Light 2D's is <code>8E9BC4</code>. Set the Main Camera's <strong>Size</strong> to 7.2 to see the whole knight.</p>
+<h3 id="normal-map-distance">Distance: how strong the shading is</h3>
+<p><strong>Distance</strong>, below <strong>Quality</strong>, says how far in front of the sprite the light is for its normal map. The light itself does not move, and its position on the Z axis changes nothing.</p>
+<figure class="captures"><div class="row row-3" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/distance-near-6081774a.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/distance-near-6081774a.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/distance-near-6081774a.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="The knight under the same light with Distance at 0.5: the parts of his armor that face the light are lit, and more of him is in deep shade" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/lit-with-normal-map-9398f436.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="The knight with Distance at 3: the side of his armor toward the light is bright, and the far side is in shade" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/distance-far-2d47824b.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/distance-far-2d47824b.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/distance-far-2d47824b.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="The knight with Distance at 10: most of the knight is lit, and the shading is gentle" loading="lazy"></div></div></div><figcaption>The same light with Distance at 0.5, 3 and 10. A small Distance rakes light across the form, and a large one flattens it.</figcaption></figure>
+<p>Distance is in the scene's units, and a new light has it at 3. For a character 2 units tall that is far in front, and the shading stays weak until you lower it.</p>
+<h2 id="fast-or-accurate">Fast or Accurate</h2>
+<p>Use <strong>Fast</strong>. On a desktop GPU it draws the same picture as <strong>Accurate</strong> and does less work: in the scene above, no pixel differs by more than one level in 255. On a phone the two may differ, so compare them there. Use the same Quality for every light that shades form, because a game that mixes them loads a shader variant for each.</p>
+<p>A Global Light 2D has no <strong>Normal Maps</strong> section. Its light comes from no direction, so shading needs a Spot, Freeform or Sprite light.</p>
+<h2 id="texture-type-for-a-sprite-normal-map">Which Texture Type for a normal map: Normal map, Sprite or Default?</h2>
+<p>Use <strong>Normal map</strong>. Only the sprite's own texture has to be a sprite. With <strong>Sprite (2D and UI)</strong> or <strong>Default</strong>, Unity reads the map as a color picture and converts its values, so every surface leans the wrong way and the sprite turns dark.</p>
+<p>Some guides tell you to clear <strong>sRGB (Color Texture)</strong>, the box that turns the conversion off. The Normal map type has no such box, because it never converts.</p>
+<h3 id="only-pot-texture-can-be-compressed">Only POT texture can be compressed if mip-maps are enabled</h3>
+<p>This warning means that the map's width or height is not a power of two, such as 512 or 1024. The map works, but takes more memory, because Unity stores it uncompressed. To fix that, open <strong>Advanced</strong> in the map's import settings, turn off <strong>Generate Mipmap</strong> and click <strong>Apply</strong>. Unity then compresses the map if both sides are multiples of 4. The knight's goes from 2.3 MB to 437 KB and looks the same.</p>
+<h2 id="where-normal-maps-come-from">Where to get a normal map for a sprite</h2>
+<p id="what-a-sprite-normal-map-stores">A normal map stores, for each pixel, the direction the surface faces. Red is how far it leans right, green how far it leans up, and blue how much it faces you, so a flat surface is the light blue #8080FF. There are three ways to make one:</p>
+<ul>
+<li><strong>From a height picture.</strong> Paint the sprite's form in gray, lighter where it is higher. Import it with <strong>Texture Type</strong> at <strong>Normal map</strong> and turn on <strong>Create from Grayscale</strong>. Free tools such as Laigter guess the form from the drawing instead.</li>
+<li><strong>By hand.</strong> Paint the directions themselves. Krita has a Tangent Normal brush for it. An animated character needs a map for every frame.</li>
+<li><strong>From a 3D model.</strong> If the sprite is a render of a model, render its normals from the same camera, and each frame's map matches it. Blender's Normal pass has directions in world space and from -1 to 1. Turn them to the camera's view, then halve them and add 0.5 to get colors. <a href="/guide/sunforge/en/baked-textures/">Sun Forge</a>, a paid Asset Store package, bakes a 3D model into sprite sheets and writes a normal map beside each one. The knight's normal map on this page was baked that way.</li>
+</ul>
+<h2 id="flip-or-rotate-a-sprite-with-a-normal-map">Flip or rotate a sprite that has a normal map</h2>
+<p>Turn a character around with <strong>Flip</strong> X on its Sprite Renderer. Flip X, Flip Y and a rotation around Z all keep the shading right. Two other ways break it:</p>
+<ul>
+<li><strong>A negative Scale X</strong> swaps up and down in the shading, so a light above the sprite lights its undersides.</li>
+<li><strong>A rotation of 180 degrees around Y</strong> turns the sprite's back to the lights, and it gets about a sixth of the light.</li>
+</ul>
+<h2 id="sprite-sheets-animations-and-atlases">Sprite sheets, animations, atlases and tilemaps</h2>
+<ul>
+<li><strong>Sprite sheet.</strong> Add the map once, to the sheet's texture. It serves every sprite sliced from it.</li>
+<li><strong>Animation.</strong> There is nothing to do. When the animation changes the sprite, the map changes with it.</li>
+<li><strong>Sprite Atlas.</strong> Unity packs the normal maps into an atlas of their own. Give every sprite you pack together the same secondary textures, or the packed maps hold empty space. </li>
+<li><strong>Tilemap.</strong> A tile's sprite takes a map the same way. </li>
+</ul>
+<h2 id="the-mask-texture-masktex">The mask map, _MaskTex</h2>
+<p>The other texture a 2D light reads is a mask, which says where a light may fall: for a rim light, or a glint on armor and nowhere else. Import it with <strong>Texture Type</strong> at <strong>Default</strong> and <strong>sRGB (Color Texture)</strong> off, and add it under <strong>Secondary Textures</strong> as <code>_MaskTex</code>. A light whose <strong>Blend Style</strong> is <strong>Multiply with Mask (R)</strong> or <strong>Additive with Mask (R)</strong> then lights only where the mask has red. </p>
+<h2 id="add-normal-maps-to-many-sprites-with-a-script">Add normal maps to many sprites with a script</h2>
+<p>Save this script in a folder named <code>Editor</code>, select the sprites' textures and choose <strong>Assets &gt; Add Normal Maps</strong>. Each texture gets the one beside it whose name ends in <code>_Normal</code>.</p>
+<pre tabindex="0" translate="no"><code>using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+static class NormalMapMenu
+{
+    [MenuItem("Assets/Add Normal Maps")]
+    static void AddNormalMaps()
+    {
+        foreach (Texture2D texture in Selection.GetFiltered&lt;Texture2D&gt;(SelectionMode.Assets))
+        {
+            // Knight.png gets Knight_Normal.png.
+            string path = AssetDatabase.GetAssetPath(texture);
+            string mapPath = Path.ChangeExtension(path, null) + "_Normal" + Path.GetExtension(path);
+
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            var mapImporter = AssetImporter.GetAtPath(mapPath) as TextureImporter;
+            if (importer == null || mapImporter == null)
+                continue;
+
+            mapImporter.textureType = TextureImporterType.NormalMap;
+            mapImporter.SaveAndReimport();
+
+            // This replaces any secondary textures the sprite's texture already has.
+            importer.secondarySpriteTextures = new[]
+            {
+                new SecondarySpriteTexture { name = "_NormalMap", texture = AssetDatabase.LoadAssetAtPath&lt;Texture2D&gt;(mapPath) }
+            };
+            importer.SaveAndReimport();
+        }
+    }
+}</code></pre>
+<p>A script can read a light's Quality and Distance, as <code>Light2D.normalMapQuality</code> and <code>Light2D.normalMapDistance</code>, but not set them. For a light your game creates, set them on its prefab.</p>
+<p>In a Sprite Lit Shader Graph of your own, add a Texture2D property whose <strong>Reference</strong> is <code>_NormalMap</code>, sample it as a normal map and connect it to <strong>Normal (Tangent Space)</strong>.</p>
+<h2 id="what-a-normal-map-cannot-do-alone">Limits and cost</h2>
+<ul>
+<li><strong>Shading only.</strong> Unity's 2D lights add no shiny highlights, so steel and cloth take the light alike. A normal map casts no shadow either. For that, see <a href="/guide/unity/2d-shadows-top-down/">Unity 2D shadows for top-down and side-view games</a>. <a href="/guide/sunforge/en/your-sprites/">Sun Forge</a>'s lighting adds both to sprites you drew: the colors you pick shine like metal, and in a top-down or isometric scene standing sprites cast shadows.</li>
+<li><strong>One more texture</strong> as large as the sprite's, and one more drawing of every sprite on the sorting layers that such a light reaches. Leave Quality at <strong>Disabled</strong> on the lights that only fill. </li>
+</ul>
+<h2 id="why-a-unity-sprite-normal-map-does-not-work">Why a sprite normal map does not work</h2>
+<h3 id="spot-light-2d-is-grayed-out">Spot Light 2D is grayed out, or the light shows a warning</h3>
+<p>"2D renderer data must be assigned to your universal render pipeline asset or camera." means that the project does not use the 2D Renderer. No 2D light works without it. </p>
+<h3 id="the-light-does-not-light-the-sprite">The light does not light the sprite at all</h3>
+<p>The normal map is not the cause. See <a href="/guide/unity/2d-lights-not-working/">Unity 2D lights not working: what to check</a>.</p>
+<h3 id="the-sprite-is-lit-but-flat">The sprite is lit but stays flat</h3>
+<ol>
+<li><strong>Quality is Disabled</strong> on this light, or the light is a Global one. You set it light by light.</li>
+<li><strong>The name is not exactly <code>_NormalMap</code>.</strong> <code>_Normal</code>, <code>NormalMap</code> and <code>_normalmap</code> do nothing.</li>
+<li><strong>The map is not on this texture.</strong> Click the <strong>Sprite</strong> field of the Sprite Renderer to find the texture the sprite comes from, and check its <strong>Secondary Textures</strong>. Nothing is saved there until you click <strong>Apply</strong>.</li>
+<li><strong>The material ignores normal maps.</strong> Set the Sprite Renderer's <strong>Material</strong> to Sprite-Lit-Default.</li>
+<li><strong>The Global Light 2D is too bright,</strong> or <strong>Distance</strong> is too large for the sprite. Lower them.</li>
+</ol>
+<h3 id="the-shading-is-on-the-wrong-side">The shading is on the wrong side, or the sprite turned dark</h3>
+<ul>
+<li><strong>It is dark with the light above, and brightest with the light below and to the left.</strong> The map's <strong>Texture Type</strong> is not <strong>Normal map</strong>.</li>
+<li><strong>Up and down are swapped, and left and right are correct.</strong> The map was made for the DirectX, or Y-, convention, and Unity expects OpenGL, or Y+. Turn on <strong>Flip Green Channel</strong> in the map's import settings and click <strong>Apply</strong>.</li>
+<li><strong>It goes wrong when the character turns around.</strong> Use <a href="#flip-or-rotate-a-sprite-with-a-normal-map">Flip X</a>, not a negative Scale or a rotation.</li>
+<li><strong>It looks embossed along its outlines.</strong> Turn off <strong>Create from Grayscale</strong>.</li>
+<li><strong>It got darker when you turned Quality on.</strong> That is normal. Raise the light's <strong>Intensity</strong>. If only the edges that lean toward the light are lit, raise <strong>Distance</strong>.</li>
+</ul>
+<figure class="captures"><div class="row row-3" style="--widest:402px"><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/lit-light-above-eeff6398.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/lit-light-above-eeff6398.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/lit-light-above-eeff6398.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="The knight under a light straight above it, with its map as it should be: the top of the helmet and the shoulders are bright, and the parts that face down are in shade" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/wrong-texture-type-9417573f.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/wrong-texture-type-9417573f.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/wrong-texture-type-9417573f.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="The knight under the same light, with the map's Texture Type left at Sprite (2D and UI): the whole knight is darker, the top of the helmet included" loading="lazy"></div></div><div class="shot" style="--own:400px"><div class="canvas" style="aspect-ratio:800/800"><img src="/guide/unity/2d-sprite-normal-maps/wrong-green-channel-8e73bc48.scene.255w.webp" srcset="/guide/unity/2d-sprite-normal-maps/wrong-green-channel-8e73bc48.scene.255w.webp 255w, /guide/unity/2d-sprite-normal-maps/wrong-green-channel-8e73bc48.scene.510w.webp 510w" sizes="(max-width: 860px) min(400px, 100vw - 2px), (max-width: 1347px) min(400px, 255.333px, (100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 28px) / 3 - 2px), min(400px, 255.333px, ((min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 28px) / 3 - 2px)" width="400" height="400" alt="The knight under the same light, with the map's green channel the wrong way up: the parts that face down are bright, and the top of the helmet is darker" loading="lazy"></div></div></div><figcaption>A light straight above the knight. Left: the map as it should be. Middle: its Texture Type is Sprite (2D and UI). Right: its green channel is the wrong way up.</figcaption></figure>
+<h3 id="the-shading-is-soft">The shading is soft or blurred</h3>
+<p>A new project draws its 2D lights at half the screen's resolution. Select the Renderer 2D asset, at <code>Assets/Settings/Renderer2D</code> in a new project, and raise <strong>Render Scale</strong> from 0.5 to 1. The lights' textures then have four times the pixels, in every scene that uses this renderer.</p>
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/640"><img src="/guide/unity/2d-sprite-normal-maps/render-scale-c829ee5a.420w.webp" srcset="/guide/unity/2d-sprite-normal-maps/render-scale-c829ee5a.420w.webp 420w, /guide/unity/2d-sprite-normal-maps/render-scale-c829ee5a.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(420px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="420" height="320" alt="The Renderer 2D asset in the Inspector. Under Light Render Textures, Render Scale reads 1" loading="lazy"><i class="ring" style="left:3.3333%;top:85.0000%;width:96.6667%;height:8.1250%"></i></div></div><figcaption>Render Scale is under Light Render Textures.</figcaption></figure>
+<h3 id="works-in-the-editor-not-in-a-build">It works in the editor and not in a build</h3>
+<p>In the build, sprites are flat or magenta under a light that the game creates as it runs, such as one in a prefab. Open <strong>Edit &gt; Project Settings &gt; Graphics</strong> and look under <strong>Pipeline Specific Settings &gt; URP &gt; Additional Shader Stripping Settings</strong> for <strong>Strip 2D Unused Variants</strong>. With it on, a build keeps only the light shaders that the lights in its scenes use. Turn it off, or put an inactive light with the same settings in one of the scenes. If your project has no such checkbox, this is not the cause.</p>
+<h3 id="the-shading-does-not-line-up">The shading does not line up with the sprite</h3>
+<p>Unity reads the map at the same place as the sprite's texture. Export the map again at the texture's exact size, with every frame in the same place.</p>
+<h2 id="unity-manual">In Unity's manual</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/secondary-textures">Add a normal map or a mask map to a sprite in URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/sprite/sprite-editor-window-reference/secondary-textures-editor-reference">Secondary Textures tab reference for the Sprite Editor window</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/materials-and-shaders/textures/textures-reference/texture-type-normal-map">Normal Map texture Import Settings window reference</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2dlight-properties">Light 2D component reference for URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2drenderer-data-overview">Renderer 2D asset reference for URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2d-light-batching-debugger">Optimize 2D lights in URP</a></li>
+<li><a target="_blank" href="https://learn.unity.com/course/2d-lighting-for-pixel-art/tutorial/make-normal-maps-affect-the-scene">Make Normal Maps affect the scene</a>, a Unity Learn lesson that goes on to rim lights</li>
+</ul></article><div class="doors read-next"><a class="door" href="/guide/unity/2d-day-night-cycle/"><span class="label">Lighting</span><b>Day and night</b><span>One script that drives a Global Light 2D, lamps that fade in at dusk, and cloud shadows on the ground.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/#top" aria-label="Sun Forge home"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="Footer">
+<a href="/guide/sunforge/en/">Guide</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/credits/">Credits</a><span class="languages" role="group" aria-label="Language"><a href="/guide/unity/2d-sprite-normal-maps/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-sprite-normal-maps/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-sprite-normal-maps/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-sprite-normal-maps/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/en/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>

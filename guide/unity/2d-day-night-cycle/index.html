@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity 2D day and night cycle, with the script | Sun Forge</title>
+<meta name="description" content="Make a day and night cycle in a Unity 2D scene: one script that drives a Global Light 2D, lamps that fade in at dusk, and cloud shadows on the ground.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://sunforgetools.com/guide/unity/2d-day-night-cycle/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sun Forge">
+<meta property="og:url" content="https://sunforgetools.com/guide/unity/2d-day-night-cycle/">
+<meta property="og:title" content="Unity 2D day and night cycle, with the script | Sun Forge">
+<meta property="og:description" content="Make a day and night cycle in a Unity 2D scene: one script that drives a Global Light 2D, lamps that fade in at dusk, and cloud shadows on the ground.">
+<meta property="og:image" content="https://sunforgetools.com/assets/share/guide-unity-2d-day-night-cycle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The knight on a stone floor four times, lit by the day cycle: dim rose at dawn, white at noon, deep orange at dusk, and dark blue at midnight beside a burning brazier">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Unity 2D day and night cycle, with the script", "description": "Make a day and night cycle in a Unity 2D scene: one script that drives a Global Light 2D, lamps that fade in at dusk, and cloud shadows on the ground.", "image": ["https://sunforgetools.com/assets/share/guide-unity-2d-day-night-cycle.16x9.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-day-night-cycle.4x3.jpg", "https://sunforgetools.com/assets/share/guide-unity-2d-day-night-cycle.1x1.jpg"], "author": {"@type": "Organization", "@id": "https://sunforgetools.com/#organization", "name": "Sun Forge", "url": "https://sunforgetools.com/", "logo": "https://sunforgetools.com/assets/mark-180.png", "email": "support@sunforgetools.com"}, "publisher": {"@id": "https://sunforgetools.com/#organization"}, "mainEntityOfPage": "https://sunforgetools.com/guide/unity/2d-day-night-cycle/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unity 2D", "item": "https://sunforgetools.com/guide/unity/"}, {"@type": "ListItem", "position": 2, "name": "Lighting", "item": "https://sunforgetools.com/guide/unity/#lighting"}, {"@type": "ListItem", "position": 3, "name": "Day and night", "item": "https://sunforgetools.com/guide/unity/2d-day-night-cycle/"}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://sunforgetools.com/guide/unity/2d-day-night-cycle/">
+<link rel="alternate" hreflang="ja" href="https://sunforgetools.com/ja/guide/unity/2d-day-night-cycle/">
+<link rel="alternate" hreflang="ko" href="https://sunforgetools.com/ko/guide/unity/2d-day-night-cycle/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sunforgetools.com/zh-hans/guide/unity/2d-day-night-cycle/">
+<link rel="alternate" hreflang="x-default" href="https://sunforgetools.com/guide/unity/2d-day-night-cycle/">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/mark-flat-16-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/mark-flat-32-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/mark-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/mark-180.png">
+<link rel="preload" href="/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/name.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/guide.css">
+<noscript><style>.copy { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="nav" aria-label="Site">
+<a class="brand" href="/#top" aria-label="Sun Forge home">
+<i class="mark"></i>
+<span class="wordmark" translate="no"><b>SUN</b> FORGE</span>
+</a>
+<nav class="sells">
+<div class="parts">
+<button type="button" popovertarget="feature-pages">Features</button>
+<div class="menu" id="feature-pages" popover onclick="this.hidePopover?.()">
+<a href="/#features">All features</a>
+<a href="/sprite-baker/">Sprite baker</a>
+<a href="/2d-lighting/">2D lighting</a>
+</div>
+</div>
+<a href="/guide/sunforge/en/">Guide</a>
+<button type="button" class="support" popovertarget="support-address">Support</button>
+<div class="address" id="support-address" popover ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</div>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a><div class="languages" role="group" aria-label="Language"><a href="/guide/unity/2d-day-night-cycle/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-day-night-cycle/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-day-night-cycle/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-day-night-cycle/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+<div class="language-menu">
+<button type="button" popovertarget="language-list" aria-label="Language"><i></i></button>
+<div class="menu" id="language-list" popover onclick="this.hidePopover?.()"><a href="/guide/unity/2d-day-night-cycle/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-day-night-cycle/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-day-night-cycle/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-day-night-cycle/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></div>
+</div>
+</nav>
+</header>
+
+<main class="guide" id="top"><div class="nave" aria-hidden="true"><i></i></div><div class="shell"><aside class="side"><div class="finder"><nav class="halves" aria-label="Parts of the guide"><a href="/guide/sunforge/en/"><span translate="no">Sun Forge</span></a><a href="/guide/unity/" aria-current=true>Unity 2D</a></nav><label class="search"><span>Search</span><input type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-controls="found"><kbd>/</kbd></label><div class="found" id="found" data-nothing="Nothing matches." hidden></div></div><details open><summary>Contents</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><nav class="pages" aria-label="Contents"><ul><li><a href="/guide/unity/">Overview</a></li></ul><p class="label">Sprites</p><ul><li><a href="/guide/unity/slice-sprite-sheet/">Slice a sprite sheet</a></li></ul><p class="label">Lighting</p><ul><li><a href="/guide/unity/2d-lights-not-working/">2D lights not working</a></li><li><a href="/guide/unity/2d-sprite-normal-maps/">Sprite normal maps</a></li><li><a href="/guide/unity/2d-day-night-cycle/" aria-current=page>Day and night</a></li><li><a href="/guide/unity/2d-fog-and-mist/">Fog and mist</a></li></ul><p class="label">Shadows</p><ul><li><a href="/guide/unity/2d-shadows-top-down/">Shadows for 2D sprites</a></li></ul><p class="label">2.5D</p><ul><li><a href="/guide/unity/3d-models-to-2d-sprites/">3D models to 2D sprites</a></li><li><a href="/guide/unity/8-directional-sprites/">8-directional sprites</a></li></ul></nav><script>(() => { const list = document.currentScript.parentElement; const open = list.querySelector("[aria-current=page]");
+if (!open) return; const group = open.closest("ul"); const box = list.getBoundingClientRect(); const pad = getComputedStyle(list);
+const within = (edge) => edge - box.top + list.scrollTop; const room = list.clientHeight - parseFloat(pad.paddingBottom);
+list.scrollTop = within(group.getBoundingClientRect().bottom) <= room ? 0
+  : within((group.previousElementSibling || group).getBoundingClientRect().top) - parseFloat(pad.paddingTop);
+const item = open.getBoundingClientRect(); if (item.bottom > box.top + room) list.scrollTop += item.top - box.top - list.clientHeight / 2; })();</script></details></aside><div class="content page-unity-2d-day-night-cycle"><div class="reading"><div class="head"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/guide/unity/">Unity 2D</a></li><li><a href="/guide/unity/#lighting">Lighting</a></li><li aria-current="page">Day and night</li></ol></nav><h1>Unity 2D day and night cycle, with the script</h1><p class="lead">A day and night cycle in a Unity 2D scene is a Global Light 2D whose color a script changes over the day. The same script fades in the lamps at dusk. Your project needs the Universal Render Pipeline (URP) with the 2D Renderer, which Unity's 2D templates set up.</p><figure class="captures"><div class="shot" style="--own:1200px"><div class="canvas" style="aspect-ratio:2400/1260"><img src="/guide/unity/2d-day-night-cycle/first-four-hours-8d77a962.scene.798w.webp" srcset="/guide/unity/2d-day-night-cycle/first-four-hours-8d77a962.scene.798w.webp 798w, /guide/unity/2d-day-night-cycle/first-four-hours-8d77a962.scene.1596w.webp 1596w" sizes="(max-width: 860px) min(1200px, 100vw - 2px), (max-width: 1347px) min(1200px, 798px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 2px), min(1200px, 798px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 2px)" width="1200" height="630" alt="The knight on a stone floor four times, lit by the day cycle: dim rose at dawn, white at noon, deep orange at dusk, and dark blue at midnight beside a burning brazier" fetchpriority="high" elementtiming="first"></div></div><figcaption>Dawn, noon, dusk and midnight.</figcaption></figure></div><nav class="onpage" aria-label="On this page"><details open><summary>On this page</summary><script>(() => { const list = document.currentScript.parentElement; const narrow = matchMedia("(max-width: 860px)");
+const set = () => { list.open = !narrow.matches; }; set(); narrow.addEventListener("change", set); })();</script><ul><li><a href="#unity-2d-day-night-cycle-with-a-global-light-2d">Make the day and night cycle</a></li><li><a href="#make-it-look-like-night">Make it look like night</a></li><li><a href="#unity-2d-sunlight-what-a-global-light-2d-cannot-show">Sunlight that comes from one side</a></li><li><a href="#unity-2d-cloud-shadows">Cloud shadows</a></li><li><a href="#traps-in-a-2d-day-and-night-cycle">When it looks wrong</a></li><li><a href="#unity-manual">In Unity's manual</a></li></ul></details></nav><article class="doc"><h2 id="unity-2d-day-night-cycle-with-a-global-light-2d">Make the day and night cycle</h2>
+<ol>
+<li>Choose <strong>GameObject &gt; Light &gt; Global Light 2D</strong>, or use the one your scene has. It lights every sprite equally.</li>
+<li>Add a <strong>Spot Light 2D</strong> from the same menu for each lamp or fire.</li>
+<li>Create a script named <code>DayCycle</code> with this code, and add it to an empty GameObject:
+<pre tabindex="0" translate="no"><code>using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+public class DayCycle : MonoBehaviour
+{
+    public Light2D globalLight;
+    public Gradient lightColor;   // the same color at both ends
+    public AnimationCurve night;  // 1 at both ends, 0 by day
+    public Light2D[] lamps;
+    public float lampIntensity = 1f;
+    public float dayLengthSeconds = 600f;
+    public float time;            // 0 and 1 are midnight, 0.5 is noon
+
+    void Update()
+    {
+        time = Mathf.Repeat(time + Time.deltaTime / dayLengthSeconds, 1f);
+
+        globalLight.color = lightColor.Evaluate(time);
+        float lampLight = lampIntensity * night.Evaluate(time);
+        foreach (Light2D lamp in lamps)
+            lamp.intensity = lampLight;
+    }
+}</code></pre>
+</li>
+<li>Drag the global light to <strong>Global Light</strong> and the lamps to <strong>Lamps</strong>. Set <strong>Lamp Intensity</strong> to how bright the lamps are at night.</li>
+<li>Click <strong>Light Color</strong> and set the gradient: dark blue at both ends, white in the middle, pale rose at about a quarter of the way for sunrise, and deep orange at three quarters for sunset. A gradient holds up to eight colors.</li>
+<li>Click <strong>Night</strong> and draw the curve: 1 at time 0 and at time 1, and 0 from morning to evening.</li>
+<li>Set <strong>Day Length Seconds</strong> to 20 and press Play to watch a whole day. Then set the length your game needs.
+<figure class="captures"><div class="shot" style="--own:420px"><div class="canvas" style="aspect-ratio:840/384"><img src="/guide/unity/2d-day-night-cycle/day-cycle-inspector-a62ab5fb.420w.webp" srcset="/guide/unity/2d-day-night-cycle/day-cycle-inspector-a62ab5fb.420w.webp 420w, /guide/unity/2d-day-night-cycle/day-cycle-inspector-a62ab5fb.840w.webp 840w" sizes="(max-width: 860px) min(420px, 100vw - 2px), (max-width: 1347px) min(420px, 775.9px, 100vw - clamp(256px, 19vw, 300px) - 2 * clamp(20px, 3.4vw, 56px) - 24.1px), min(420px, 775.9px, (min(1520px, 100vw - clamp(256px, 19vw, 300px)) - 2 * clamp(20px, 3.4vw, 56px)) * 0.96 - 230px - 24.1px)" width="420" height="192" alt="The Day Cycle component in the Inspector: its Global Light set, a Light Color gradient from dark blue through rose, white and orange back to dark blue, a Night curve high at both ends, one lamp, Lamp Intensity 3 and Day Length Seconds 20" loading="lazy"><i class="ring" style="left:3.3333%;top:75.0000%;width:96.6667%;height:13.5417%"></i></div></div></figure>
+</li>
+</ol>
+<h2 id="make-it-look-like-night">Make it look like night</h2>
+<p><strong>Keep windows and flames bright.</strong> The global light darkens every lit sprite, a glowing window too. Draw the glowing part as a sprite of its own, and set the <strong>Material</strong> of its Sprite Renderer to <strong>Sprite-Unlit-Default</strong>, which 2D lights do not affect.</p>
+<p><strong>Take color out of the night.</strong> Turn on <strong>Post Processing</strong> on the camera and choose <strong>GameObject &gt; Volume &gt; Global Volume</strong>. Click <strong>New</strong>, then <strong>Add Override</strong>, pick <strong>Post-processing &gt; Color Adjustments</strong>, and lower <strong>Saturation</strong>. To fade it in at dusk, give the script a <code>public UnityEngine.Rendering.Volume nightVolume;</code> and set <code>nightVolume.weight = night.Evaluate(time);</code> in <code>Update</code>. Then drag the Global Volume to <strong>Night Volume</strong>. Leave the darkness to the global light: <strong>Post Exposure</strong> and <strong>Color Filter</strong> also darken the windows and flames.</p>
+<p><strong>Add bloom to the glows.</strong> Add the <strong>Bloom</strong> override to the same Volume and raise its <strong>Intensity</strong>, which starts at 0. Bloom affects only pixels brighter than its <strong>Threshold</strong>.</p>
+<h2 id="unity-2d-sunlight-what-a-global-light-2d-cannot-show">Sunlight that comes from one side</h2>
+<p>A global light has no direction, so noon and dusk differ only in color. No side of a sprite is brighter, and nothing casts a shadow.</p>
+<ol>
+<li>Add a normal map to each sprite. <a href="/guide/unity/2d-sprite-normal-maps/">Add a normal map to a 2D sprite in Unity</a> has the steps.</li>
+<li>Add a Spot Light 2D that is large enough to cover the view, and set <strong>Normal Maps &gt; Quality</strong> to <strong>Fast</strong>.</li>
+<li>Give the script a <code>public Light2D sun;</code> and two <code>public Vector3</code> fields, <code>sunrise</code> and <code>sunset</code>, and add these lines to <code>Update</code>:
+<pre tabindex="0" translate="no"><code>sun.transform.position = Vector3.Lerp(sunrise, sunset, Mathf.InverseLerp(0.25f, 0.75f, time));
+sun.intensity = 1f - night.Evaluate(time);</code></pre>
+</li>
+<li>Drag the light to <strong>Sun</strong>. Set <strong>Sunrise</strong> to a position at one side of the view and <strong>Sunset</strong> to one at the other side.</li>
+</ol>
+<p>Unity's sample game Happy Harvest lights its day with such a light. Normal maps and a light this large both take GPU time, so test the scene on your slowest device.</p>
+<p>The sun's shadows need a method of their own. <a href="/guide/unity/2d-shadows-top-down/">Unity 2D shadows for top-down and side-view games</a> compares them.</p>
+<p><a href="/guide/sunforge/en/time-of-day/">Sun Forge</a>, a paid Asset Store package, lights sprites with a sun that has a direction. Its height and color follow one value, the hour, and at night the moon lights the scene.</p>
+<h2 id="unity-2d-cloud-shadows">Cloud shadows</h2>
+<p>Pick by whether the clouds may darken lamps and glowing sprites.</p>
+<p><strong>A dark overlay</strong> darkens everything below it, glows included.</p>
+<ol>
+<li>Import a soft cloud texture that tiles. Set its <strong>Wrap Mode</strong> to <strong>Repeat</strong> and <strong>Mesh Type</strong> to <strong>Full Rect</strong>.</li>
+<li>Put it on a Sprite Renderer that sorts above the ground. Set <strong>Material</strong> to <strong>Sprite-Unlit-Default</strong>, <strong>Draw Mode</strong> to <strong>Tiled</strong>, and <strong>Color</strong> to black with a low alpha.</li>
+<li>Center it on the view and make its <strong>Size</strong> two tiles wider than the view. Move it from a script, where <code>start</code> is its first position, <code>speed</code> is in units a second and <code>tileWidth</code> is the width of one tile in units:
+<pre tabindex="0" translate="no"><code>transform.position = start + Vector3.right * Mathf.Repeat(Time.time * speed, tileWidth);</code></pre>
+</li>
+</ol>
+<p><strong>A light that subtracts</strong> darkens only lit sprites, so windows and flames stay bright.</p>
+<ol>
+<li>Select the 2D Renderer asset. Under <strong>Light Blend Styles</strong>, set the <strong>Blend Mode</strong> of a style you do not use to <strong>Subtractive</strong>.</li>
+<li>Choose <strong>GameObject &gt; Light &gt; Sprite Light 2D</strong>, give it the cloud sprite, and set <strong>Blend Style</strong> in its <strong>Blending</strong> section to that one.</li>
+<li>Move the light with the same line of script, where <code>tileWidth</code> is how far the light travels before it starts again.</li>
+</ol>
+<p>With either way, fade the clouds out at night, or their shadows are as dark at midnight as at noon.</p>
+<h2 id="traps-in-a-2d-day-and-night-cycle">When it looks wrong</h2>
+<h3 id="the-color-jumps-at-midnight">The color jumps at midnight</h3>
+<p>There the script's time goes from 1 back to 0. Give both ends of the gradient the same color, and both ends of the curve the same value.</p>
+<h3 id="a-glow-fades-at-night">A window or a flame goes dark at night</h3>
+<p>The global light darkens it with the rest. Set its <strong>Material</strong> to <strong>Sprite-Unlit-Default</strong>, and keep <strong>Post Exposure</strong> and <strong>Color Filter</strong> as they were.</p>
+<h3 id="pale-walls-glow-by-day">Pale walls glow by day</h3>
+<p>They are bright enough for Bloom. Raise its <strong>Threshold</strong>, or fade the Volume out by day with <code>nightVolume.weight</code>.</p>
+<h2 id="unity-manual">In Unity's manual</h2>
+<ul>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2d-index/2dlight-properties">Light 2D component reference for URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/post-processing-and-full-screen-effects/urp/add-post-processing">Add post-processing in URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/post-processing-and-full-screen-effects/urp/effect-list/color-adjustments">Color Adjustments Volume Override reference for URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/post-processing-and-full-screen-effects/urp/effect-list/bloom">Bloom Volume Override reference for URP</a></li>
+<li><a target="_blank" href="https://docs.unity.com/en-us/engine/current/manual/unity2d/2d-urp/2drenderer-data-overview">Renderer 2D asset reference for URP</a></li>
+</ul></article><div class="doors read-next"><a class="door" href="/guide/unity/2d-fog-and-mist/"><span class="label">Lighting</span><b>Fog and mist</b><span>A scrolling sprite, particles, a full-screen pass or tinted layers, and how to fix fog that covers too much.</span></a></div></div></div></div>
+<footer class="foot">
+<a class="brand" href="/#top" aria-label="Sun Forge home"><i class="mark"></i><span class="wordmark" translate="no"><b>SUN</b> FORGE</span></a>
+<nav aria-label="Footer">
+<a href="/guide/sunforge/en/">Guide</a>
+<span class="address" ondblclick="getSelection().selectAllChildren(this)" translate="no">support@sunforgetools.com</span>
+<a target="_blank" href="https://assetstore.unity.com/packages/tools/sun-forge-real-time-2d-lighting-and-shadows-3d-to-2d-sprite-sheet-baker-1675437">Buy</a>
+<a target="_blank" href="https://x.com/KonradRzonca">X</a>
+<a href="/credits/">Credits</a><span class="languages" role="group" aria-label="Language"><a href="/guide/unity/2d-day-night-cycle/" lang="en" hreflang="en" translate="no" aria-current=true>English</a><a href="/ja/guide/unity/2d-day-night-cycle/" lang="ja" hreflang="ja" translate="no">日本語</a><a href="/ko/guide/unity/2d-day-night-cycle/" lang="ko" hreflang="ko" translate="no">한국어</a><a href="/zh-hans/guide/unity/2d-day-night-cycle/" lang="zh-Hans" hreflang="zh-Hans" translate="no">简体中文</a></span>
+</nav>
+</footer>
+</main>
+<script src="/guide.js" data-index="/guide/sunforge/en/search.js" data-part="unity"></script>
+<script>{let b=document.body,p,s,f=()=>{if(!s&&p&&document.readyState=='complete'&&(!document.querySelector('.hero,img[elementtiming]')||b.classList.contains('is-released'))){m.disconnect();s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon='{"token":"30d32d881b1643b3b5d164fa25e41edd","spa":false}';b.append(s)}},m=new MutationObserver(f);m.observe(b,{attributeFilter:['class']});addEventListener('load',f);new PerformanceObserver((_,o)=>{o.disconnect();p=1;f()}).observe({type:'paint',buffered:true})}</script>
+</body>
+</html>
